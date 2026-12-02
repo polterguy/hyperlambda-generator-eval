@@ -173,10 +173,10 @@ three runs each:
 | gpt-6.2-sol | Python | 94.3% (261.3) |
 | Kimi K3 | Python | 93.0% (257.7) |
 | **Our round 9** | **Hyperlambda** | **92.7% (256.7)** |
-| gpt-6-luna | Python | 91.4% (253.3) |
+| gpt-6-luna | Python | 91.5% (253.3) |
 
-The method of the Python comparison is described for round 8 in
-[Python 91.5%, Hyperlambda 88.8%: Frontier Results From a Small Lab](https://hyperlambda.dev/blog/python-91-5-percent-hyperlambda-88-8-percent-frontier-results-from-a-small-lab).
+The method, the results per area and the failures on both sides are in
+[Hyperlambda 92.7%, Python 91.5%: Our 4B-Active Model Overtakes gpt-6-luna](https://hyperlambda.dev/blog/hyperlambda-92-7-percent-python-91-5-percent-our-4b-active-model-overtakes-gpt-6-luna).
 We wrote the tests ourselves. These scores were judged on the test files as they were before the change of
 2026-11-24 ([CHANGELOG.md](CHANGELOG.md)), which reworded the prompts of block F; scores on the files in this
 repository are not directly comparable with them.
