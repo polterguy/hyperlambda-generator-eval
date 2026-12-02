@@ -156,15 +156,26 @@ token. A call is judged with the same keys as a case.
 
 ## Results
 
-Round 8 of our fine-tune of Google's Gemma 4 26B-A4B (about 4B active parameters per token), average of three runs:
+Round 9 of our fine-tune of Google's Gemma 4 26B-A4B (about 4B active parameters per token), tested on 29 November
+2026, average of three runs:
 
 | Tests | Passed |
 |---|---|
-| All 401 | 79.2% (317.7) |
-| 277 Python-comparable | 88.8% (246.0), against 91.5% (253.3) for gpt-6-luna writing Python with the same prompts and the same judge |
-| 124 Magic-only | 58% |
+| All 401 | 85.5% (342.7) |
+| 277 Python-comparable | 92.7% (256.7) |
+| 124 Magic-only | 69.4% (86.0) |
 
-The method and the failures on both sides are in
+On the 277 Python-comparable tests, frontier models writing Python got the same prompts and the same judge, also
+three runs each:
+
+| Model | Language | Passed |
+|---|---|---|
+| gpt-6.2-sol | Python | 94.3% (261.3) |
+| Kimi K3 | Python | 93.0% (257.7) |
+| **Our round 9** | **Hyperlambda** | **92.7% (256.7)** |
+| gpt-6-luna | Python | 91.4% (253.3) |
+
+The method of the Python comparison is described for round 8 in
 [Python 91.5%, Hyperlambda 88.8%: Frontier Results From a Small Lab](https://hyperlambda.dev/blog/python-91-5-percent-hyperlambda-88-8-percent-frontier-results-from-a-small-lab).
 We wrote the tests ourselves. These scores were judged on the test files as they were before the change of
 2026-11-24 ([CHANGELOG.md](CHANGELOG.md)), which reworded the prompts of block F; scores on the files in this
