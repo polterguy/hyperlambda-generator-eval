@@ -1,0 +1,4 @@
+{
+ "314": "IntegrityError: UNIQUE constraint failed: stock_levels.product, stock_levels.warehouse",
+ "346": "AttributeError: 'EmailMessage' object has no attribute 'get_parts'"
+}

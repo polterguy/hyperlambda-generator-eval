@@ -1,0 +1,4 @@
+{
+ "180": "ValueError: could not convert string to float: '\u00c2\u00a351.77'",
+ "314": "IntegrityError: UNIQUE constraint failed: stock_levels.product, stock_levels.warehouse"
+}

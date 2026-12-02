@@ -1,0 +1,53 @@
+{
+ "run": "luna-python-3",
+ "core": "253/277",
+ "sets": {
+  "python-comparable": "253/277"
+ },
+ "blocks": {
+  "A": "22/23",
+  "C": "18/19",
+  "D": "4/4",
+  "E": "11/12",
+  "F": "37/38",
+  "G": "19/21",
+  "H": "28/31",
+  "I": "9/10",
+  "J": "9/9",
+  "K": "13/15",
+  "L": "2/5",
+  "M": "9/12",
+  "N": "12/12",
+  "O": "10/11",
+  "S": "14/15",
+  "U": "8/10",
+  "W": "13/14",
+  "X": "15/16"
+ },
+ "failed": {
+  "013": "average: want 21",
+  "069": "label: want \"Alpine Bearings (Switzerland)\"",
+  "100": "average: want 57",
+  "136": "case {'date': '2026-01-01T00:00:00Z', 'days': 10}: crashed: date must be a valid ISO 8601 date",
+  "149": "type: want \"electric\"",
+  "156": "price: want \"\u00a351.77\"",
+  "165": "currency: want \"EUR\"",
+  "180": "count: want 8; file expensive-books.json: 0 records",
+  "188": "crashed: Guru meditation, come back when Universe is in order!",
+  "193": "unordered: want [{\"ArtistId\": 22, \"albums\": 14}, {\"ArtistId\": 50, \"albums\": ",
+  "214": "valueSet: want [\"/modules/fine-tune-hyperlambda/generator-eval/workdir/io/a",
+  "222": "case {'path': '/etc/reports/2026/summary.pdf'}: value: want \"/etc/reports/2026/\"",
+  "227": "value: want \"* Unpack the archive\\n* Run `setup`\\n* Open the [docs](http",
+  "228": "value: want 6",
+  "229": "value: want \"# Release notes\\n\\nVersion **2.4** is out.\\n\\n* Faster impo",
+  "232": "case {'id': 7}: id: want \"7\"",
+  "233": "case {'token': 's3cret', 'name': 'Widget'}: authorization: want \"Bearer s3cret\"",
+  "238": "page: want 2; a: want 1",
+  "269": "json: want \"{\\\"app_name\\\": \\\"Workflow Demo\\\", \\\"currency\\\": \\\"EUR\\\", \\\"",
+  "316": "case {'product': 'Bolt', 'from': 'OSL', 'to': 'BER', 'qty': 4}: from: want 6; to: want 21",
+  "343": "case {'text': 'hello', 'size': 5}: value: want 145",
+  "344": "parts: want 2",
+  "378": "case {'a': 10, 'b': 0}: error: want \"Cannot divide by zero\"",
+  "393": "crashed: Could not download page: 404 Client Error: Not Found for url: https://crawler-test.com/links/nofollo"
+ }
+}

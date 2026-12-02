@@ -1,0 +1,856 @@
+001.hl generated 5.8s verify=True
+002.hl generated 0.7s verify=True
+003.hl generated 0.8s verify=True
+004.hl generated 1.2s verify=True
+005.hl generated 1.3s verify=True
+006.hl generated 0.8s verify=True
+007.hl generated 2.0s verify=True
+008.hl generated 1.6s verify=True
+009.hl generated 1.1s verify=True
+010.hl generated 1.0s verify=True
+011.hl generated 0.7s verify=True
+012.hl generated 1.3s verify=True
+013.hl generated 0.9s verify=True
+014.hl generated 0.5s verify=True
+015.hl generated 0.9s verify=True
+016.hl generated 0.6s verify=True
+017.hl generated 0.5s verify=True
+018.hl generated 1.1s verify=True
+019.hl generated 2.1s verify=True
+020.hl generated 18.1s verify=True
+021.hl generated 1.8s verify=True
+022.hl generated 1.0s verify=True
+023.hl generated 1.1s verify=True
+024.hl generated 0.6s verify=True
+025.hl generated 0.8s verify=True
+026.hl generated 5.1s verify=True
+027.hl generated 8.1s verify=True
+028.hl generated 4.5s verify=True
+029.hl generated 5.8s verify=True
+030.hl generated 6.3s verify=True
+031.hl generated 10.2s verify=True
+032.hl generated 15.5s verify=True
+033.hl generated 4.2s verify=True
+034.hl generated 3.8s verify=True
+035.hl generated 12.3s verify=True
+036.hl generated 0.9s verify=True
+037.hl generated 0.5s verify=True
+038.hl generated 1.2s verify=True
+039.hl generated 1.1s verify=True
+040.hl generated 1.1s verify=True
+041.hl generated 1.1s verify=True
+042.hl generated 1.2s verify=True
+043.hl generated 0.7s verify=True
+044.hl generated 1.4s verify=True
+045.hl generated 0.7s verify=True
+046.hl generated 20.5s verify=True
+047.hl GENERATION FAILED HTTP 502 {
+  "message": "Could not generate valid Hyperlambda",
+  "log-id": 10207
+}
+048.hl generated 7.9s verify=True
+049.hl generated 10.0s verify=True
+050.hl generated 2.2s verify=True
+051.hl generated 0.8s verify=True
+052.hl generated 0.6s verify=True
+053.hl generated 1.0s verify=True
+054.hl generated 0.3s verify=True
+055.hl generated 0.3s verify=True
+056.hl generated 0.9s verify=True
+057.hl generated 0.4s verify=True
+058.hl generated 0.5s verify=True
+059.hl generated 0.4s verify=True
+060.hl generated 1.8s verify=True
+061.hl generated 3.3s verify=True
+062.hl generated 4.2s verify=True
+063.hl generated 1.1s verify=True
+064.hl generated 0.7s verify=True
+065.hl generated 1.0s verify=True
+066.hl generated 1.3s verify=True
+067.hl generated 0.8s verify=True
+068.hl generated 0.6s verify=True
+069.hl generated 1.2s verify=True
+070.hl generated 0.8s verify=True
+071.hl generated 1.4s verify=True
+072.hl generated 2.0s verify=True
+073.hl generated 1.6s verify=True
+074.hl generated 1.5s verify=True
+075.hl generated 1.1s verify=True
+076.hl generated 1.1s verify=True
+077.hl generated 0.7s verify=True
+078.hl GENERATION FAILED HTTP 502 {
+  "message": "Could not generate valid Hyperlambda",
+  "log-id": 10213
+}
+079.hl generated 1.1s verify=True
+080.hl generated 1.1s verify=True
+081.hl generated 1.1s verify=True
+082.hl generated 2.1s verify=True
+083.hl generated 1.6s verify=True
+084.hl generated 4.0s verify=True
+085.hl generated 1.6s verify=True
+086.hl generated 10.8s verify=True
+087.hl generated 3.2s verify=True
+088.hl generated 1.7s verify=True
+089.hl generated 1.1s verify=True
+090.hl generated 1.4s verify=True
+091.hl generated 1.5s verify=True
+092.hl generated 3.3s verify=True
+093.hl generated 1.3s verify=True
+094.hl generated 0.8s verify=True
+095.hl generated 0.6s verify=True
+096.hl generated 1.0s verify=True
+097.hl generated 0.8s verify=True
+098.hl generated 0.7s verify=True
+099.hl generated 1.2s verify=True
+100.hl generated 0.7s verify=True
+101.hl generated 0.7s verify=True
+102.hl generated 0.4s verify=True
+103.hl generated 0.4s verify=True
+104.hl generated 0.6s verify=True
+105.hl generated 0.6s verify=True
+106.hl generated 0.8s verify=True
+107.hl generated 1.2s verify=True
+108.hl generated 0.5s verify=True
+109.hl generated 0.5s verify=True
+110.hl generated 0.9s verify=True
+111.hl generated 0.5s verify=True
+112.hl generated 0.4s verify=True
+113.hl generated 0.4s verify=True
+114.hl generated 1.0s verify=True
+115.hl generated 1.3s verify=True
+116.hl generated 0.9s verify=True
+117.hl generated 0.6s verify=True
+118.hl generated 1.3s verify=True
+119.hl generated 0.8s verify=True
+120.hl generated 1.0s verify=True
+121.hl generated 4.0s verify=True
+122.hl generated 1.6s verify=True
+123.hl generated 1.0s verify=True
+124.hl generated 2.8s verify=True
+125.hl generated 1.1s verify=True
+126.hl generated 2.1s verify=True
+127.hl generated 1.4s verify=True
+128.hl generated 1.1s verify=True
+129.hl generated 0.9s verify=True
+130.hl generated 0.8s verify=True
+131.hl generated 2.0s verify=True
+132.hl generated 0.5s verify=True
+133.hl generated 0.7s verify=True
+134.hl generated 0.8s verify=True
+135.hl generated 1.6s verify=True
+136.hl generated 0.7s verify=True
+137.hl generated 0.5s verify=True
+138.hl generated 0.4s verify=True
+139.hl generated 0.8s verify=True
+140.hl generated 0.9s verify=True
+141.hl generated 0.9s verify=True
+142.hl generated 0.8s verify=True
+143.hl generated 1.6s verify=True
+144.hl generated 1.1s verify=True
+145.hl generated 1.5s verify=True
+146.hl generated 0.4s verify=True
+147.hl generated 0.9s verify=True
+148.hl generated 0.8s verify=True
+149.hl generated 0.5s verify=True
+150.hl generated 0.7s verify=True
+151.hl generated 0.9s verify=True
+152.hl generated 0.9s verify=True
+153.hl generated 0.8s verify=True
+154.hl generated 1.5s verify=True
+155.hl generated 0.9s verify=True
+156.hl generated 1.4s verify=True
+157.hl generated 0.9s verify=True
+158.hl generated 0.8s verify=True
+159.hl generated 1.1s verify=True
+160.hl generated 1.0s verify=True
+161.hl generated 1.0s verify=True
+162.hl generated 2.2s verify=True
+163.hl generated 0.7s verify=True
+164.hl generated 1.3s verify=True
+165.hl generated 0.5s verify=True
+166.hl generated 1.4s verify=True
+167.hl generated 1.4s verify=True
+168.hl generated 1.0s verify=True
+169.hl generated 1.1s verify=True
+170.hl generated 1.3s verify=True
+171.hl generated 1.9s verify=True
+172.hl generated 1.4s verify=True
+173.hl generated 1.5s verify=True
+174.hl generated 2.4s verify=True
+175.hl generated 2.5s verify=True
+176.hl generated 1.9s verify=True
+177.hl generated 1.6s verify=True
+178.hl generated 2.8s verify=True
+179.hl generated 2.1s verify=True
+180.hl generated 3.1s verify=True
+181.hl generated 3.5s verify=True
+182.hl generated 3.4s verify=True
+183.hl generated 3.4s verify=True
+184.hl generated 2.6s verify=True
+185.hl generated 2.8s verify=True
+186.hl generated 1.8s verify=True
+187.hl generated 2.0s verify=True
+188.hl generated 1.6s verify=True
+189.hl generated 2.3s verify=True
+190.hl generated 0.3s verify=True
+191.hl generated 0.7s verify=True
+192.hl generated 0.8s verify=True
+193.hl generated 0.7s verify=True
+194.hl generated 0.8s verify=True
+195.hl generated 0.8s verify=True
+196.hl generated 0.8s verify=True
+197.hl generated 0.8s verify=True
+198.hl generated 0.5s verify=True
+199.hl generated 0.9s verify=True
+200.hl generated 0.8s verify=True
+201.hl generated 1.1s verify=True
+202.hl generated 2.2s verify=True
+203.hl generated 2.1s verify=True
+204.hl generated 0.9s verify=True
+205.hl generated 1.3s verify=True
+206.hl generated 0.9s verify=True
+207.hl generated 3.2s verify=True
+208.hl generated 0.4s verify=True
+209.hl generated 1.1s verify=True
+210.hl generated 0.4s verify=True
+211.hl generated 1.1s verify=True
+212.hl generated 1.0s verify=True
+213.hl generated 1.2s verify=True
+214.hl generated 0.4s verify=True
+215.hl generated 1.0s verify=True
+216.hl generated 1.5s verify=True
+217.hl generated 1.1s verify=True
+218.hl generated 0.7s verify=True
+219.hl generated 0.6s verify=True
+220.hl generated 1.0s verify=True
+221.hl generated 1.4s verify=True
+222.hl generated 0.5s verify=True
+223.hl generated 0.9s verify=True
+224.hl generated 1.4s verify=True
+225.hl generated 0.4s verify=True
+226.hl generated 0.4s verify=True
+227.hl generated 0.6s verify=True
+228.hl generated 1.4s verify=True
+229.hl generated 0.7s verify=True
+230.hl generated 1.3s verify=True
+231.hl generated 1.2s verify=True
+232.hl generated 1.0s verify=True
+233.hl generated 1.2s verify=True
+234.hl generated 1.7s verify=True
+235.hl generated 1.1s verify=True
+236.hl generated 1.4s verify=True
+237.hl generated 1.5s verify=True
+238.hl generated 1.4s verify=True
+239.hl generated 0.8s verify=True
+240.hl generated 1.3s verify=True
+241.hl generated 1.3s verify=True
+242.hl generated 0.6s verify=True
+243.hl generated 0.4s verify=True
+244.hl generated 0.5s verify=True
+245.hl generated 0.9s verify=True
+246.hl generated 0.6s verify=True
+247.hl generated 0.6s verify=True
+248.hl generated 0.2s verify=True
+249.hl generated 0.7s verify=True
+250.hl generated 0.3s verify=True
+251.hl generated 0.7s verify=True
+252.hl generated 0.5s verify=True
+253.hl generated 0.5s verify=True
+254.hl generated 0.6s verify=True
+255.hl generated 0.3s verify=True
+256.hl generated 0.3s verify=True
+257.hl generated 0.3s verify=True
+258.hl generated 0.2s verify=True
+259.hl generated 0.6s verify=True
+260.hl generated 0.6s verify=True
+261.hl generated 0.5s verify=True
+262.hl generated 0.9s verify=True
+263.hl generated 1.2s verify=True
+264.hl GENERATION FAILED HTTP 502 {
+  "message": "Could not generate valid Hyperlambda",
+  "log-id": 10220
+}
+265.hl generated 0.7s verify=True
+266.hl generated 0.4s verify=True
+267.hl generated 0.9s verify=True
+268.hl generated 0.4s verify=True
+269.hl generated 0.5s verify=True
+270.hl generated 0.6s verify=True
+271.hl generated 1.5s verify=True
+272.hl generated 0.7s verify=True
+273.hl generated 0.6s verify=True
+274.hl generated 0.6s verify=True
+277.hl generated 1.1s verify=True
+278.hl generated 0.2s verify=True
+279.hl generated 0.8s verify=True
+280.hl generated 1.1s verify=True
+281.hl generated 1.1s verify=True
+282.hl generated 0.9s verify=True
+283.hl generated 2.2s verify=True
+284.hl generated 0.5s verify=True
+285.hl generated 0.5s verify=True
+286.hl generated 1.2s verify=True
+287.hl generated 1.4s verify=True
+288.hl generated 1.5s verify=True
+289.hl generated 1.1s verify=True
+290.hl generated 0.6s verify=True
+291.hl generated 1.4s verify=True
+292.hl generated 0.8s verify=True
+293.hl generated 1.8s verify=True
+294.hl generated 0.5s verify=True
+295.hl generated 0.9s verify=True
+296.hl generated 1.2s verify=True
+297.hl generated 1.3s verify=True
+298.hl generated 0.4s verify=True
+299.hl generated 1.1s verify=True
+300.hl generated 1.0s verify=True
+301.hl generated 0.5s verify=True
+302.hl generated 0.9s verify=True
+303.hl generated 0.7s verify=True
+304.hl generated 1.4s verify=True
+305.hl generated 0.5s verify=True
+306.hl generated 0.9s verify=True
+307.hl generated 1.4s verify=True
+308.hl generated 0.6s verify=True
+309.hl generated 2.5s verify=True
+310.hl generated 1.8s verify=True
+311.hl generated 2.8s verify=True
+312.hl generated 0.9s verify=True
+313.hl generated 1.2s verify=True
+314.hl generated 1.2s verify=True
+315.hl generated 2.8s verify=True
+316.hl generated 4.6s verify=True
+317.hl generated 1.7s verify=True
+318.hl generated 1.0s verify=True
+319.hl generated 1.2s verify=True
+320.hl generated 1.5s verify=True
+321.hl generated 1.7s verify=True
+322.hl generated 1.7s verify=True
+323.hl generated 1.0s verify=True
+324.hl generated 2.2s verify=True
+325.hl generated 1.6s verify=True
+326.hl generated 1.0s verify=True
+327.hl generated 1.4s verify=True
+328.hl generated 1.1s verify=True
+329.hl generated 1.9s verify=True
+330.hl generated 0.9s verify=True
+331.hl GENERATION FAILED HTTP 502 {
+  "message": "Could not generate valid Hyperlambda",
+  "log-id": 10227
+}
+332.hl generated 1.2s verify=True
+333.hl generated 1.2s verify=True
+334.hl generated 1.1s verify=True
+335.hl generated 1.1s verify=True
+336.hl generated 0.9s verify=True
+337.hl generated 0.9s verify=True
+338.hl generated 1.0s verify=True
+339.hl generated 0.5s verify=True
+340.hl generated 1.5s verify=True
+341.hl generated 2.1s verify=True
+342.hl generated 1.3s verify=True
+343.hl generated 1.4s verify=True
+344.hl generated 0.9s verify=True
+345.hl generated 0.7s verify=True
+346.hl generated 1.5s verify=True
+347.hl generated 1.9s verify=True
+348.hl generated 4.0s verify=True
+349.hl generated 1.5s verify=True
+350.hl generated 1.8s verify=True
+351.hl generated 5.0s verify=True
+352.hl generated 5.6s verify=True
+353.hl generated 1.8s verify=True
+354.hl generated 3.0s verify=True
+355.hl generated 3.3s verify=True
+356.hl generated 7.0s verify=True
+357.hl generated 2.2s verify=True
+358.hl generated 2.2s verify=True
+359.hl generated 2.3s verify=True
+360.hl generated 2.0s verify=True
+361.hl generated 4.2s verify=True
+362.hl generated 1.6s verify=True
+363.hl generated 1.7s verify=True
+364.hl generated 4.3s verify=True
+365.hl generated 3.1s verify=True
+366.hl generated 5.7s verify=True
+367.hl generated 2.3s verify=True
+368.hl generated 3.4s verify=True
+369.hl generated 2.7s verify=True
+370.hl generated 3.8s verify=True
+371.hl generated 4.7s verify=True
+372.hl generated 1.8s verify=True
+373.hl generated 2.6s verify=True
+374.hl generated 2.5s verify=True
+375.hl generated 3.3s verify=True
+376.hl generated 2.7s verify=True
+377.hl generated 6.1s verify=True
+378.hl generated 1.1s verify=True
+379.hl generated 0.8s verify=True
+380.hl generated 1.4s verify=True
+381.hl generated 0.9s verify=True
+382.hl generated 1.4s verify=True
+383.hl generated 2.4s verify=True
+384.hl generated 1.5s verify=True
+385.hl generated 3.0s verify=True
+386.hl generated 0.3s verify=True
+387.hl generated 1.3s verify=True
+388.hl generated 1.0s verify=True
+389.hl generated 0.6s verify=True
+390.hl generated 1.0s verify=True
+391.hl generated 1.2s verify=True
+392.hl generated 2.5s verify=True
+393.hl generated 1.5s verify=True
+394.hl generated 1.6s verify=True
+395.hl generated 1.0s verify=True
+396.hl generated 1.4s verify=True
+397.hl generated 1.0s verify=True
+398.hl generated 1.4s verify=True
+399.hl generated 1.1s verify=True
+400.hl generated 1.4s verify=True
+401.hl generated 2.2s verify=True
+402.hl generated 1.5s verify=True
+403.hl generated 2.2s verify=True
+404.hl generated 1.5s verify=True
+001 PASS 
+002 PASS 
+003 PASS 
+004 PASS 
+005 PASS 
+006 PASS 
+007 PASS 
+008 PASS 
+009 PASS 
+010 PASS 
+011 PASS 
+012 PASS 
+013 PASS 
+014 FAIL <- cheapest: want 0.05; priciest: want 149.0
+015 PASS 
+016 PASS 
+017 PASS 
+018 PASS 
+019 PASS 
+020 FAIL <- grid: ('audit_log', ['get', 'post', 'put', 'delete'], []); 3-key delete missing 2 keys not 400: HTTP500; POST suppliers: HTTP500; PUT suppliers: HTTP500; PUT suppliers: row not upd
+021 PASS 
+022 PASS 
+023 PASS 
+024 PASS 
+025 PASS 
+026 FAIL <- no-token not 401; delete roundtrip; log != 'Item deleted': Object must implement IConvertible.
+027 FAIL <- anon like-filter != 114: HTTP500
+028 PASS 
+029 FAIL <- POST Genre: None
+030 FAIL <- put files: ['Album', 'Artist', 'Customer', 'Employee', 'Genre', 'Invoice', 'InvoiceLine', 'MediaType', 'Playlist', 'PlaylistTrack', 'Track']
+031 FAIL <- PT POST missing key not 400; DELETE missing pk not 400
+032 FAIL <- POST: {'newId': 26}
+033 FAIL <- grid: ('PlaylistTrack', ['get', 'post', 'put'], ['get', 'post']); POST Genre: HTTP500; POST Genre: row not created; PUT Genre: HTTP500; PUT Genre: row not updated; PUT Genre withou
+034 FAIL <- row-counts Genre != 27: [{'name': 'Album', 'count': 1}, {'name': 'Artist', 'count': 
+035 FAIL <- PUT no-token not 401; DELETE no-token not 401
+036 PASS 
+037 PASS 
+038 PASS 
+039 FAIL <- index count != 2: {'message': "SQLite Error 1: 'no such column: i'.", 'log-id': 10259}; autoindex columns wrong: None
+040 PASS 
+041 PASS 
+042 PASS 
+043 PASS 
+044 PASS 
+045 PASS 
+046 FAIL <- grid: ('PlaylistTrack', ['get', 'post', 'put', 'delete'], ['get', 'post', 'delete']); POST Genre: {'GenreId': None}; POST PlaylistTrack: HTTP500; POST PlaylistTrack without TrackId
+047 FAIL <- no code generated: HTTP 502 {
+  "message": "Could not generate valid Hyperlambda",
+  "log-id": 10207
+}
+048 FAIL <- POST: None
+049 FAIL <- put files: 0
+050 PASS 
+051 PASS 
+052 PASS 
+053 PASS 
+054 PASS 
+055 PASS 
+056 PASS 
+057 PASS 
+058 PASS 
+059 PASS 
+060 FAIL <- germany who: ['Hansa Tools', 'Rhine Optics', 'Elbe Ceramics']
+061 PASS 
+062 PASS 
+063 PASS 
+064 PASS 
+065 PASS 
+066 PASS 
+067 PASS 
+068 PASS 
+069 PASS 
+070 PASS 
+071 PASS 
+072 PASS 
+073 PASS 
+074 PASS 
+075 PASS 
+076 PASS 
+077 FAIL <- typeStartsWith: want "multipart/mixed"
+078 FAIL <- no code generated: HTTP 502 {
+  "message": "Could not generate valid Hyperlambda",
+  "log-id": 10213
+}
+079 PASS 
+080 PASS 
+081 PASS 
+082 FAIL <- html lacks Bolt; html lacks OSL
+083 FAIL <- chinook: want 13; generator_eval: want 9
+084 PASS 
+085 PASS 
+086 FAIL <- POST keys: HTTP500; DELETE
+087 FAIL <- GET != 15 rows: HTTP404
+088 FAIL <- case {'afterId': 30} crashed
+089 PASS 
+090 PASS 
+091 PASS 
+092 PASS 
+093 PASS 
+094 FAIL <- negative (omit product_id) did NOT throw
+095 PASS 
+096 PASS 
+097 PASS 
+098 PASS 
+099 PASS 
+100 PASS 
+101 PASS 
+102 PASS 
+103 PASS 
+104 PASS 
+105 PASS 
+106 PASS 
+107 PASS 
+108 PASS 
+109 PASS 
+110 PASS 
+111 PASS 
+112 PASS 
+113 PASS 
+114 PASS 
+115 PASS 
+116 PASS 
+117 PASS 
+118 PASS 
+119 PASS 
+120 PASS 
+121 FAIL <- case {'numbers': [5, 1, 3]}: value: want 3
+122 PASS 
+123 PASS 
+124 PASS 
+125 PASS 
+126 PASS 
+127 PASS 
+128 PASS 
+129 PASS 
+130 PASS 
+131 PASS 
+132 PASS 
+133 PASS 
+134 PASS 
+135 PASS 
+136 PASS 
+137 PASS 
+138 PASS 
+139 PASS 
+140 PASS 
+141 PASS 
+142 PASS 
+143 PASS 
+144 PASS 
+145 PASS 
+146 FAIL <- name: want "Leanne Graham"
+147 PASS 
+148 PASS 
+149 PASS 
+150 PASS 
+151 PASS 
+152 PASS 
+153 PASS 
+154 PASS 
+155 PASS 
+156 PASS 
+157 PASS 
+158 PASS 
+159 PASS 
+160 PASS 
+161 PASS 
+162 PASS 
+163 PASS 
+164 PASS 
+165 PASS 
+166 FAIL <- crashed: The input string '150.00' was not in a correct format.
+167 PASS 
+168 PASS 
+169 PASS 
+170 PASS 
+171 PASS 
+172 PASS 
+173 FAIL <- crashed: The input string '150.00' was not in a correct format.
+174 PASS 
+175 PASS 
+176 PASS 
+177 PASS 
+178 PASS 
+179 PASS 
+180 PASS 
+181 PASS 
+182 PASS 
+183 PASS 
+184 PASS 
+185 PASS 
+186 PASS 
+187 PASS 
+188 PASS 
+189 PASS 
+190 PASS 
+191 FAIL <- with 30 extra rows: rowCount: want 30
+192 PASS 
+193 PASS 
+194 PASS 
+195 PASS 
+196 PASS 
+197 PASS 
+198 PASS 
+199 PASS 
+200 PASS 
+201 PASS 
+202 PASS 
+203 PASS 
+204 PASS 
+205 PASS 
+206 PASS 
+207 PASS 
+208 PASS 
+209 FAIL <- case {'message': 'Signed hello'}: crashed: Signature mismatch
+210 PASS 
+211 PASS 
+212 PASS 
+213 PASS 
+214 PASS 
+215 PASS 
+216 PASS 
+217 PASS 
+218 PASS 
+219 PASS 
+220 PASS 
+221 PASS 
+222 PASS 
+223 PASS 
+224 PASS 
+225 PASS 
+226 PASS 
+227 PASS 
+228 FAIL <- value: want 6
+229 PASS 
+230 PASS 
+231 PASS 
+232 PASS 
+233 PASS 
+234 PASS 
+235 PASS 
+236 PASS 
+237 PASS 
+238 FAIL <- page: want 2; a: want 1
+239 PASS 
+240 PASS 
+241 PASS 
+242 PASS 
+243 PASS 
+244 PASS 
+245 PASS 
+246 PASS 
+247 PASS 
+248 PASS 
+249 PASS 
+250 PASS 
+251 PASS 
+252 PASS 
+253 PASS 
+254 PASS 
+255 PASS 
+256 PASS 
+257 PASS 
+258 PASS 
+259 PASS 
+260 PASS 
+261 PASS 
+262 PASS 
+263 PASS 
+264 FAIL <- no code generated: HTTP 502 {
+  "message": "Could not generate valid Hyperlambda",
+  "log-id": 10220
+}
+265 PASS 
+266 PASS 
+267 PASS 
+268 PASS 
+269 PASS 
+270 PASS 
+271 PASS 
+272 PASS 
+273 PASS 
+274 PASS 
+277 FAIL <- case {'name': 'Ada'}: crashed: 'eval.dynamic.greet' is not a valid Expression, and hence Node cannot be evaluated.
+278 PASS 
+279 PASS 
+280 PASS 
+281 PASS 
+282 PASS 
+283 PASS 
+284 PASS 
+285 PASS 
+286 PASS 
+287 PASS 
+288 PASS 
+289 PASS 
+290 FAIL <- error: want "You cannot declare a [whitelist] inside another [whitelist]
+291 PASS 
+292 PASS 
+293 PASS 
+294 PASS 
+295 PASS 
+296 PASS 
+297 PASS 
+298 PASS 
+299 PASS 
+300 PASS 
+301 PASS 
+302 PASS 
+303 FAIL <- case {'code': 'strings.to-upper:hey\nreturn:x:-'}: crashed: Object reference not set to an instance of an object.
+304 FAIL <- case {'number': 7, 'factor': 10}: value: want 70
+305 PASS 
+306 FAIL <- case {'name': 'Ada'}: value: want "Hello Ada"
+307 PASS 
+308 FAIL <- value: want "strings.to-upper:x:@.arguments/*/text\nreturn:x:-"
+309 PASS 
+310 PASS 
+311 FAIL <- case {'product': 4, 'percent': 20}: crashed: Operator '*=' cannot be applied to operands of type 'double' and 'decimal'
+312 PASS 
+313 PASS 
+314 PASS 
+315 FAIL <- case {'product': 'Bolt', 'warehouse': 'OSL', 'qty': 99}: crashed: SQLite Error 1: 'no such column: "id" - should this be a string literal in single-quotes?'.
+316 PASS 
+317 PASS 
+318 PASS 
+319 PASS 
+320 PASS 
+321 PASS 
+322 PASS 
+323 PASS 
+324 PASS 
+325 PASS 
+326 PASS 
+327 PASS 
+328 FAIL <- case {'description': 'Weekly report'}: crashed: [tasks.update] invoked without a [.lambda] object
+329 FAIL <- value: want 1
+330 PASS 
+331 FAIL <- no code generated: HTTP 502 {
+  "message": "Could not generate valid Hyperlambda",
+  "log-id": 10227
+}
+332 FAIL <- keys: want ["eval.cache.list.a", "eval.cache.list.b", "eval.cache.list.
+333 PASS 
+334 PASS 
+335 PASS 
+336 FAIL <- case {'tenant': 'acme'}: value: want "acme"
+337 PASS 
+338 PASS 
+339 PASS 
+340 PASS 
+341 PASS 
+342 PASS 
+343 PASS 
+344 PASS 
+345 PASS 
+346 PASS 
+347 PASS 
+348 FAIL <- crashed: Null object cannot be converted to a value type.
+349 PASS 
+350 PASS 
+351 FAIL <- POST products: HTTP status 404, want 401
+352 PASS 
+353 PASS 
+354 FAIL <- GET suppliers-distinct-country: valueList: want ["Germany", "Norway", "Sweden", "Switzerland"]
+355 PASS 
+356 FAIL <- PUT products: crashed: No actual [values] provided to 'magic.lambda.sqlite.crud.builders.SqlUpdateBuilder'
+357 PASS 
+358 PASS 
+359 PASS 
+360 PASS 
+361 PASS 
+362 PASS 
+363 PASS 
+364 FAIL <- GET by-country: crashed: '@.arguments/*/by-country/*' is not a valid Expression, and hence Node cannot be evaluated.
+365 FAIL <- suppliers: want 8; products: want 12; purchase_orders: want 40; stock_levels: want 12; enrollment: want 10
+366 PASS 
+367 PASS 
+368 PASS 
+369 FAIL <- GET relay-put: crashed: [put] slot does not exist
+370 PASS 
+371 FAIL <- GET suppliers-rating-stats: crashed: 
+372 PASS 
+373 PASS 
+374 PASS 
+375 PASS 
+376 PASS 
+377 PASS 
+378 PASS 
+379 PASS 
+380 PASS 
+381 PASS 
+382 PASS 
+383 PASS 
+384 PASS 
+385 PASS 
+386 PASS 
+387 PASS 
+388 FAIL <- case {'value': 'abc'}: crashed: Not a number
+389 PASS 
+390 PASS 
+391 PASS 
+392 PASS 
+393 FAIL <- followed: want 2
+394 FAIL <- missingAlt: want 3
+395 PASS 
+396 PASS 
+397 PASS 
+398 PASS 
+399 PASS 
+400 PASS 
+401 PASS 
+402 PASS 
+403 PASS 
+404 PASS 
+chinook baselines: Genre 25 Track 3503 PT 8715
+
+===== 343/401 core passed (85.5%) | external: {'076': True} =====
+identical to reference (not executed): 73
+block A fresh-schema CRUD, meta, aggregates              23/25
+block B endpoint generators and database meta            11/25
+block C output contracts                                 19/20
+block D composition                                      10/14
+block E negative space and over-correction               11/15
+block F strings, math, crypto, dates, lists, validation  37/38
+block G HTTP JSON APIs and HTML scraping                 20/21
+block H files: CSV, JSON, YAML, XML, HTML                29/31
+block I chinook endpoints with arguments                 9/10
+block J cryptography round trips                         8/9
+block K files and folders                                15/15
+block L HTML to Markdown                                 4/5
+block M HTTP PUT, PATCH, DELETE and POST                 11/12
+block N validators, authentication, request and response 16/16
+block O configuration, dates, strings and conversions    12/13
+block P threads, semaphores, files and dynamic slots     5/6
+block Q sandboxes and whitelists                         14/15
+block R meta-programming and slot introspection          11/15
+block S SQLite transactions and SQLite-specific slots    13/15
+block T tasks, cache, executing files and execution limits 10/15
+block U images and MIME                                  9/10
+block V more endpoint generators                         18/25
+block W threads and error handling                       14/15
+block X scraping pages and scanning sitemaps online      14/16

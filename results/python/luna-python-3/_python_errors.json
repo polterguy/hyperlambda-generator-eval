@@ -1,0 +1,5 @@
+{
+ "188": "SyntaxError: invalid syntax (188.hl, line 1)",
+ "314": "IntegrityError: UNIQUE constraint failed: stock_levels.product, stock_levels.warehouse",
+ "322": "IntegrityError: UNIQUE constraint failed: enrollment.course_id, enrollment.student_id"
+}

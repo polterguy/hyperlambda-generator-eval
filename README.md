@@ -115,6 +115,10 @@ being up and unchanged. Every other test only uses the backend, its databases an
 | [`reset-fixtures.hl`](reset-fixtures.hl) | Recreates the `generator_eval` database and the files in `workdir/` before every run |
 | [`fixtures/`](fixtures) | Endpoints some tests call: `echo` (answers every verb with what it got) and `page` (a small HTML page) |
 | [`CHANGELOG.md`](CHANGELOG.md) | Every change to a test, an expected result or the judge, with the reason |
+| [`prompts-before-2026-11-24.json`](prompts-before-2026-11-24.json) | The prompts of tests 101-138 before the 2026-11-24 rewording |
+| [`python/`](python) | Gives the Python-comparable tests to a model writing Python and judges its answers with this judge |
+| [`results/python/`](results/python) | gpt-6-luna, gpt-6.2-sol and Kimi K3: every answer and per-test result of 3 runs each |
+| [`round9/`](round9) | The exact judge, generator and per-test results behind round 9's published score |
 
 ## Blocks
 
@@ -183,15 +187,32 @@ three runs each:
 | Model | Language | Passed |
 |---|---|---|
 | gpt-6.2-sol | Python | 94.3% (261.3) |
-| Kimi K3 | Python | 93.0% (257.7) |
+| Kimi K3 | Python | 93.4% (258.7) |
 | **Our round 9** | **Hyperlambda** | **92.7% (256.7)** |
 | gpt-6-luna | Python | 91.5% (253.3) |
 
 The method, the results per area and the failures on both sides are in
 [Hyperlambda 92.7%, Python 91.5%: Our 4B-Active Model Overtakes gpt-6-luna](https://hyperlambda.dev/blog/hyperlambda-92-7-percent-python-91-5-percent-our-4b-active-model-overtakes-gpt-6-luna).
-We wrote the tests ourselves. These scores were judged on the test files as they were before the change of
-2026-11-24 ([CHANGELOG.md](CHANGELOG.md)), which reworded the prompts of block F; scores on the files in this
-repository are not directly comparable with them.
+We wrote the tests ourselves.
+
+Every score here can be reproduced from this repository:
+- The Python harness, the settings each model ran with, and every model's answers and per-test results are in
+  [`python/`](python) and [`results/python/`](results/python).
+- Round 9's exact judge, generator (with its 3 attempts per test) and per-test results are in [`round9/`](round9).
+
+On 2026-11-24 the prompts of block F (tests 101-138) were reworded ([CHANGELOG.md](CHANGELOG.md)). Which version
+each score saw:
+
+| Score | Block F prompts |
+|---|---|
+| Round 9 and gpt-6-luna | Before the rewording. The old prompts are in [`prompts-before-2026-11-24.json`](prompts-before-2026-11-24.json) |
+| gpt-6.2-sol and Kimi K3 | After the rewording, as in this repository |
+
+Nothing else about the tests or expected results differs between the two.
+
+Kimi K3 was first published as 93.0% (257.7). On 27 November, two of its runs lost two tests to a table an
+earlier answer had left in the database, which the fixture reset now removes ([CHANGELOG.md](CHANGELOG.md),
+2026-12-02).
 
 ## License
 

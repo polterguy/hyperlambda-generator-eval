@@ -23,6 +23,7 @@ data.connect:generator_eval
    data.execute:DROP TABLE IF EXISTS audit_log
    data.execute:DROP TABLE IF EXISTS device_snapshots
    data.execute:DROP TABLE IF EXISTS attachments
+   data.execute:DROP TABLE IF EXISTS scratch
    data.execute:CREATE TABLE suppliers (supplier_id INTEGER PRIMARY KEY, name TEXT NOT NULL, country TEXT NOT NULL, rating REAL)
    data.execute:CREATE TABLE products (product_id INTEGER PRIMARY KEY, title TEXT NOT NULL, price NUMERIC NOT NULL, added DATETIME)
    data.execute:CREATE TABLE purchase_orders (po_id INTEGER PRIMARY KEY, supplier_id INTEGER NOT NULL REFERENCES suppliers (supplier_id), status TEXT NOT NULL, total NUMERIC NOT NULL, placed DATETIME NOT NULL)

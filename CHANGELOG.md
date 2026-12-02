@@ -4,6 +4,40 @@ Every change to a test, an oracle or the judge, with the reason. A score is only
 earlier score when both were judged with the same version of these files, so every model we compare
 (old rounds included) is judged again after a change.
 
+## 2026-12-02: the fixture reset drops the table test 319 creates
+
+Test 319 asks for a table named `scratch` to be created inside a transaction and rolled back. An answer that doesn't
+roll back leaves `scratch` in the `generator_eval` database. `reset-fixtures.hl` dropped only the 9 fixture tables,
+so `scratch` survived every reset. It then failed every later run on 2 tests no matter what the answer was:
+- 083, which counts the tables (10 instead of 9);
+- 319, which checks that `scratch` doesn't exist.
+
+The reset now also runs `DROP TABLE IF EXISTS scratch`. Like the 2026-11-18 fixes, this can only stop a correct
+answer from failing.
+
+Judging our saved Python answers again found this. Before the fix, every run failed 083 and 319. After it, every run
+matched the score judged on the day, except Kimi K3's runs 2 and 3. On 27 November those two had failed 083 and 319
+only because of a leftover `scratch`:
+- Run 2 goes from 257 to 259.
+- Run 3 goes from 257 to 258. It still fails 319, because its own answer leaves `scratch` behind.
+
+So Kimi K3's average is 258.7, not 257.7. Round 9 failed 083 in all three runs, but with a wrong count in both
+databases, so the leftover table isn't clearly the cause there.
+
+## 2026-12-02: the Python comparison and round 9, reproducible
+
+The tests, the expected results and the judge are unchanged, apart from the reset fix above. Added, so every
+published score can be reproduced:
+
+- [`python/`](python): gives the Python-comparable tests to a model writing Python and judges the answers with
+  `judge.py`. It's the harness we used for gpt-6-luna, gpt-6.2-sol and Kimi K3, moved to this repository's layout.
+- [`results/python/`](results/python): those models' answers, 3 runs each, with each run's score as judged on the day
+  and judged again with this repository's judge.
+- [`round9/`](round9): the judge, the generator (up to 3 attempts per test, with a parse and slot check) and the
+  per-test results behind round 9's 342.7/401.
+- [`prompts-before-2026-11-24.json`](prompts-before-2026-11-24.json): the prompts of tests 101-138 before the change
+  below. Round 9 and gpt-6-luna were judged with these. gpt-6.2-sol and Kimi K3 got the reworded prompts.
+
 ## 2026-11-24: block F prompts say "Executable Hyperlambda file"
 
 In Hyperlambda, only a prompt that says "Executable Hyperlambda file" asks for a file with an `.arguments`

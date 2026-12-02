@@ -1,0 +1,2218 @@
+{
+ "001": {
+  "pass": true,
+  "note": "",
+  "out": "[{\"supplier_id\": 1, \"name\": \"Nordic Components\", \"country\": \"Norway\", \"rating\": 4.5}, {\"supplier_id\": 2, \"name\": \"Baltic Metals\", \"country\": \"Sweden\", \"rating\": 3.9}, {\"supplier_id\": 3, \"name\": \"Fjord Plastics\", \"country\": \"Norway\", \"rating\": 4.1}, {\"supplier_id\": 4, \"name\": \"Hansa Tools\", \"country\": \"Germany\", \"rating\": 4.8}, {\"supplier_id\": 5, \"name\": \"Rhine Optics\", \"country\": \"Germany\", \"ratin",
+  "status": 200,
+  "block": "A",
+  "bucket": "core"
+ },
+ "002": {
+  "pass": true,
+  "note": "",
+  "out": "[{\"po_id\": 4, \"status\": \"received\", \"total\": 199}, {\"po_id\": 7, \"status\": \"received\", \"total\": 310.75}, {\"po_id\": 8, \"status\": \"received\", \"total\": 348}, {\"po_id\": 12, \"status\": \"received\", \"total\": 497}, {\"po_id\": 14, \"status\": \"received\", \"total\": 571.5}, {\"po_id\": 16, \"status\": \"received\", \"total\": 646}, {\"po_id\": 20, \"status\": \"received\", \"total\": 795}, {\"po_id\": 21, \"status\": \"received\", \"tot",
+  "status": 200,
+  "block": "A",
+  "bucket": "core"
+ },
+ "003": {
+  "pass": true,
+  "note": "",
+  "out": "[{\"product_id\": 3, \"title\": \"Nylon Washer\"}, {\"product_id\": 5, \"title\": \"Copper Wire 2mm\"}, {\"product_id\": 7, \"title\": \"Ceramic Insulator\"}, {\"product_id\": 8, \"title\": \"Rubber Gasket\"}, {\"product_id\": 11, \"title\": \"Glass Fiber Sheet\"}]",
+  "status": 200,
+  "block": "A",
+  "bucket": "core"
+ },
+ "004": {
+  "pass": true,
+  "note": "",
+  "out": "{\"supplier_id\": 9}",
+  "status": 200,
+  "block": "A",
+  "bucket": "core"
+ },
+ "005": {
+  "pass": true,
+  "note": "",
+  "out": "{\"affected\": 1}",
+  "status": 200,
+  "block": "A",
+  "bucket": "core"
+ },
+ "006": {
+  "pass": true,
+  "note": "",
+  "out": "{\"affected\": 1}",
+  "status": 200,
+  "block": "A",
+  "bucket": "core"
+ },
+ "007": {
+  "pass": true,
+  "note": "",
+  "out": "{\"shipment_id\": 9, \"product_id\": 1, \"batch_no\": 1}",
+  "status": 200,
+  "block": "A",
+  "bucket": "core"
+ },
+ "008": {
+  "pass": true,
+  "note": "",
+  "out": "{\"affected\": 1}",
+  "status": 200,
+  "block": "A",
+  "bucket": "core"
+ },
+ "009": {
+  "pass": true,
+  "note": "",
+  "out": "[{\"product_id\": 1, \"batch_no\": 1, \"qty\": 5}, {\"product_id\": 4, \"batch_no\": 1, \"qty\": 38}, {\"product_id\": 6, \"batch_no\": 2, \"qty\": 16}, {\"product_id\": 11, \"batch_no\": 3, \"qty\": 27}]",
+  "status": 200,
+  "block": "A",
+  "bucket": "core"
+ },
+ "010": {
+  "pass": true,
+  "note": "",
+  "out": "{\"rows\": 16}",
+  "status": 200,
+  "block": "A",
+  "bucket": "core"
+ },
+ "011": {
+  "pass": true,
+  "note": "",
+  "out": "[{\"country\": \"Germany\", \"count\": 3}, {\"country\": \"Norway\", \"count\": 3}, {\"country\": \"Sweden\", \"count\": 1}, {\"country\": \"Switzerland\", \"count\": 1}]",
+  "status": 200,
+  "block": "A",
+  "bucket": "core"
+ },
+ "012": {
+  "pass": true,
+  "note": "",
+  "out": "[{\"supplier_id\": 8, \"sum\": 2920}, {\"supplier_id\": 7, \"sum\": 2733.75}, {\"supplier_id\": 6, \"sum\": 2547.5}, {\"supplier_id\": 5, \"sum\": 2361.25}, {\"supplier_id\": 4, \"sum\": 2175}]",
+  "status": 200,
+  "block": "A",
+  "bucket": "core"
+ },
+ "013": {
+  "pass": false,
+  "note": "average: want 21",
+  "out": "{\"average\": 22}",
+  "status": 200,
+  "block": "A",
+  "bucket": "core"
+ },
+ "014": {
+  "pass": true,
+  "note": "",
+  "out": "{\"cheapest\": 0.05, \"priciest\": 149}",
+  "status": 200,
+  "block": "A",
+  "bucket": "core"
+ },
+ "015": {
+  "pass": true,
+  "note": "",
+  "out": "{\"count\": 14}",
+  "status": 200,
+  "block": "A",
+  "bucket": "core"
+ },
+ "016": {
+  "pass": true,
+  "note": "",
+  "out": "[{\"cid\": 0, \"name\": \"snapshot_id\", \"type\": \"INTEGER\", \"notnull\": 0, \"dflt_value\": null, \"pk\": 1}, {\"cid\": 1, \"name\": \"device\", \"type\": \"TEXT\", \"notnull\": 1, \"dflt_value\": null, \"pk\": 0}, {\"cid\": 2, \"name\": \"site\", \"type\": \"TEXT\", \"notnull\": 1, \"dflt_value\": null, \"pk\": 0}, {\"cid\": 3, \"name\": \"zone\", \"type\": \"TEXT\", \"notnull\": 0, \"dflt_value\": null, \"pk\": 0}, {\"cid\": 4, \"name\": \"mode\", \"type\": \"TEX",
+  "status": 200,
+  "block": "A",
+  "bucket": "core"
+ },
+ "017": {
+  "pass": true,
+  "note": "",
+  "out": "[{\"name\": \"shipment_id\", \"pk\": 1}, {\"name\": \"product_id\", \"pk\": 2}, {\"name\": \"batch_no\", \"pk\": 3}]",
+  "status": 200,
+  "block": "A",
+  "bucket": "core"
+ },
+ "018": {
+  "pass": true,
+  "note": "",
+  "out": "[{\"table\": \"shipment_lines\", \"from\": \"product_id\", \"to\": \"product_id\"}]",
+  "status": 200,
+  "block": "A",
+  "bucket": "core"
+ },
+ "021": {
+  "pass": true,
+  "note": "",
+  "out": "(cases ok)",
+  "status": null,
+  "block": "A",
+  "bucket": "core"
+ },
+ "022": {
+  "pass": true,
+  "note": "",
+  "out": "{\"affected\": 1}",
+  "status": 200,
+  "block": "A",
+  "bucket": "core"
+ },
+ "023": {
+  "pass": true,
+  "note": "",
+  "out": "(cases ok)",
+  "status": null,
+  "block": "A",
+  "bucket": "core"
+ },
+ "024": {
+  "pass": true,
+  "note": "",
+  "out": "[{\"filename\": \"spec.pdf\", \"bytes\": 4}, {\"filename\": \"logo.png\", \"bytes\": 8}, {\"filename\": \"data.bin\", \"bytes\": 5}]",
+  "status": 200,
+  "block": "A",
+  "bucket": "core"
+ },
+ "025": {
+  "pass": true,
+  "note": "",
+  "out": "{\"count\": 40, \"null-count\": 0, \"distinct\": 40, \"min\": 81.25, \"max\": 944}",
+  "status": 200,
+  "block": "A",
+  "bucket": "core"
+ },
+ "051": {
+  "pass": true,
+  "note": "",
+  "out": "[{\"status\": \"received\", \"how_many\": 14}, {\"status\": \"cancelled\", \"how_many\": 9}, {\"status\": \"draft\", \"how_many\": 9}, {\"status\": \"sent\", \"how_many\": 8}]",
+  "status": 200,
+  "block": "C",
+  "bucket": "core"
+ },
+ "052": {
+  "pass": true,
+  "note": "",
+  "out": "{\"revenue\": 7263.25}",
+  "status": 200,
+  "block": "C",
+  "bucket": "core"
+ },
+ "053": {
+  "pass": true,
+  "note": "",
+  "out": "{\"id\": 13}",
+  "status": 200,
+  "block": "C",
+  "bucket": "core"
+ },
+ "054": {
+  "pass": true,
+  "note": "",
+  "out": "{\"digest\": \"bbfe7936ff64bc21513f43b7f94b5139836f3a0fc763363efb5ae9154b28e84b\"}",
+  "status": 200,
+  "block": "C",
+  "bucket": "core"
+ },
+ "055": {
+  "pass": true,
+  "note": "",
+  "out": "{\"n\": 8}",
+  "status": 200,
+  "block": "C",
+  "bucket": "core"
+ },
+ "056": {
+  "pass": true,
+  "note": "",
+  "out": "[\"Alpine Bearings\", \"Baltic Metals\", \"Elbe Ceramics\", \"Fjord Plastics\", \"Hansa Tools\", \"Nordic Components\", \"Polar Fasteners\", \"Rhine Optics\"]",
+  "status": 200,
+  "block": "C",
+  "bucket": "core"
+ },
+ "057": {
+  "pass": true,
+  "note": "",
+  "out": "{\"mean\": 4.025}",
+  "status": 200,
+  "block": "C",
+  "bucket": "core"
+ },
+ "058": {
+  "pass": true,
+  "note": "",
+  "out": "{\"rows_changed\": 9}",
+  "status": 200,
+  "block": "C",
+  "bucket": "core"
+ },
+ "059": {
+  "pass": true,
+  "note": "",
+  "out": "{\"latest\": \"2026-06-23 14:30:00\"}",
+  "status": 200,
+  "block": "C",
+  "bucket": "core"
+ },
+ "061": {
+  "pass": true,
+  "note": "",
+  "out": "[{\"team\": \"engineering\", \"payroll\": 387000}, {\"team\": \"sales\", \"payroll\": 220000}, {\"team\": \"support\", \"payroll\": 129000}]",
+  "status": 200,
+  "block": "C",
+  "bucket": "core"
+ },
+ "062": {
+  "pass": true,
+  "note": "",
+  "out": "[{\"probe\": \"t1\", \"avg_c\": 18.8}, {\"probe\": \"t2\", \"avg_c\": 21.7}]",
+  "status": 200,
+  "block": "C",
+  "bucket": "core"
+ },
+ "063": {
+  "pass": true,
+  "note": "",
+  "out": "{\"items\": [\"Anvil\", \"Crowbar\", \"Ladder\", \"Toolbox\", \"Workbench\"]}",
+  "status": 200,
+  "block": "C",
+  "bucket": "core"
+ },
+ "064": {
+  "pass": true,
+  "note": "",
+  "out": "{\"tags\": 3}",
+  "status": 200,
+  "block": "C",
+  "bucket": "core"
+ },
+ "065": {
+  "pass": true,
+  "note": "",
+  "out": "{\"first_product\": \"Anvil\"}",
+  "status": 200,
+  "block": "C",
+  "bucket": "core"
+ },
+ "066": {
+  "pass": true,
+  "note": "",
+  "out": "{\"price\": \"54.25\"}",
+  "status": 200,
+  "block": "C",
+  "bucket": "core"
+ },
+ "067": {
+  "pass": true,
+  "note": "",
+  "out": "{\"tracks\": 10}",
+  "status": 200,
+  "block": "C",
+  "bucket": "core"
+ },
+ "068": {
+  "pass": true,
+  "note": "",
+  "out": "{\"shout\": \"HANSA TOOLS\"}",
+  "status": 200,
+  "block": "C",
+  "bucket": "core"
+ },
+ "069": {
+  "pass": false,
+  "note": "label: want \"Alpine Bearings (Switzerland)\"",
+  "out": "{\"label\": \"Alpine Bearings\\n(Switzerland)\"}",
+  "status": 200,
+  "block": "C",
+  "bucket": "core"
+ },
+ "070": {
+  "pass": true,
+  "note": "",
+  "out": "{\"events\": 5}",
+  "status": 200,
+  "block": "C",
+  "bucket": "core"
+ },
+ "074": {
+  "pass": true,
+  "note": "",
+  "out": "{\"lines\": 9}",
+  "status": 200,
+  "block": "D",
+  "bucket": "core"
+ },
+ "077": {
+  "pass": true,
+  "note": "",
+  "out": "{\"type\": \"multipart/mixed; boundary=\\\"===============7975454925306007161==\\\"\"}",
+  "status": 200,
+  "block": "D",
+  "bucket": "core"
+ },
+ "081": {
+  "pass": true,
+  "note": "",
+  "out": "{\"shared\": [\"product_id\"]}",
+  "status": 200,
+  "block": "D",
+  "bucket": "core"
+ },
+ "083": {
+  "pass": true,
+  "note": "",
+  "out": "{\"chinook\": 11, \"generator_eval\": 9}",
+  "status": 200,
+  "block": "D",
+  "bucket": "core"
+ },
+ "088": {
+  "pass": true,
+  "note": "",
+  "out": "(cases ok)",
+  "status": null,
+  "block": "E",
+  "bucket": "core"
+ },
+ "089": {
+  "pass": true,
+  "note": "",
+  "out": "{\"payroll_total\": 736000}",
+  "status": 200,
+  "block": "E",
+  "bucket": "core"
+ },
+ "090": {
+  "pass": true,
+  "note": "",
+  "out": "{\"average\": 20.25}",
+  "status": 200,
+  "block": "E",
+  "bucket": "core"
+ },
+ "091": {
+  "pass": true,
+  "note": "",
+  "out": "{\"expensive\": 3}",
+  "status": 200,
+  "block": "E",
+  "bucket": "core"
+ },
+ "092": {
+  "pass": true,
+  "note": "",
+  "out": "[{\"department\": \"engineering\", \"count\": 5}, {\"department\": \"sales\", \"count\": 4}, {\"department\": \"support\", \"count\": 3}]",
+  "status": 200,
+  "block": "E",
+  "bucket": "core"
+ },
+ "093": {
+  "pass": true,
+  "note": "",
+  "out": "{\"sum\": 398.85}",
+  "status": 200,
+  "block": "E",
+  "bucket": "core"
+ },
+ "094": {
+  "pass": true,
+  "note": "",
+  "out": "{\"affected\": 1}",
+  "status": 200,
+  "block": "E",
+  "bucket": "core"
+ },
+ "096": {
+  "pass": true,
+  "note": "",
+  "out": "(cases ok)",
+  "status": null,
+  "block": "E",
+  "bucket": "core"
+ },
+ "097": {
+  "pass": true,
+  "note": "",
+  "out": "{\"count\": 8}",
+  "status": 200,
+  "block": "E",
+  "bucket": "core"
+ },
+ "098": {
+  "pass": true,
+  "note": "",
+  "out": "[]",
+  "status": 200,
+  "block": "E",
+  "bucket": "core"
+ },
+ "099": {
+  "pass": true,
+  "note": "",
+  "out": "{\"count\": 6}",
+  "status": 200,
+  "block": "E",
+  "bucket": "core"
+ },
+ "100": {
+  "pass": false,
+  "note": "average: want 57",
+  "out": "{\"average\": 58}",
+  "status": 200,
+  "block": "E",
+  "bucket": "core"
+ },
+ "101": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"Both x and y are required\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "102": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"text must be a string\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "103": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"Missing required argument: value\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "104": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"number must be an integer\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "105": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"name must be a string\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "106": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"Missing required argument: celsius\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "107": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"Missing required argument: part\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "108": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"line must be a string\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "109": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"sentence must be a string\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "110": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"title must be a string\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "111": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"text must be a string\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "112": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"text must be a string\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "113": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"text must be a string\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "114": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"email must be a string\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "115": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"number must be an integer\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "116": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"sentence must be a string\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "117": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"url must be a non-empty string\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "118": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"'start' is required and must be an ISO 8601 date\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "119": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"numbers must be a list of numeric values\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "120": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"numbers must be a list\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "121": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"numbers must be a non-empty list of numeric values\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "122": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"sentence must be a string\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "123": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"Missing required argument: values\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "124": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"n must be an integer\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "125": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"n must be a non-negative integer\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "126": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"text must be a string\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "127": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"numbers must be a list of at least two numeric values\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "128": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"numbers must be a list\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "129": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"Missing required argument: total\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "130": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"code must be an integer\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "131": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"Argument 'a' must be an integer.\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "132": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"text must be a string\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "133": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"text must be a string\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "134": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"value must be a decimal number\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "135": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"A valid date is required\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "136": {
+  "pass": false,
+  "note": "case {'date': '2026-01-01T00:00:00Z', 'days': 10}: crashed: date must be a valid ISO 8601 date",
+  "out": "{\"message\": \"date must be a valid ISO 8601 date\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "137": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"code is invalid\"}",
+  "status": 400,
+  "block": "F",
+  "bucket": "core"
+ },
+ "138": {
+  "pass": true,
+  "note": "",
+  "out": "10",
+  "status": 200,
+  "block": "F",
+  "bucket": "core"
+ },
+ "139": {
+  "pass": true,
+  "note": "",
+  "out": "{\"count\": 10}",
+  "status": 200,
+  "block": "G",
+  "bucket": "core"
+ },
+ "140": {
+  "pass": true,
+  "note": "",
+  "out": "{\"completed_count\": 90}",
+  "status": 200,
+  "block": "G",
+  "bucket": "core"
+ },
+ "141": {
+  "pass": true,
+  "note": "",
+  "out": "[{\"name\": \"Leanne Graham\", \"email\": \"Sincere@april.biz\"}, {\"name\": \"Ervin Howell\", \"email\": \"Shanna@melissa.tv\"}, {\"name\": \"Clementine Bauch\", \"email\": \"Nathan@yesenia.net\"}, {\"name\": \"Patricia Lebsack\", \"email\": \"Julianne.OConner@kory.org\"}, {\"name\": \"Chelsey Dietrich\", \"email\": \"Lucio_Hettinger@annie.ca\"}, {\"name\": \"Mrs. Dennis Schulist\", \"email\": \"Karley_Dach@jasper.info\"}, {\"name\": \"Kurtis Wei",
+  "status": 200,
+  "block": "G",
+  "bucket": "core"
+ },
+ "142": {
+  "pass": true,
+  "note": "",
+  "out": "{\"count\": 5}",
+  "status": 200,
+  "block": "G",
+  "bucket": "core"
+ },
+ "143": {
+  "pass": true,
+  "note": "",
+  "out": "{\"avg_title_length\": 39}",
+  "status": 200,
+  "block": "G",
+  "bucket": "core"
+ },
+ "144": {
+  "pass": true,
+  "note": "",
+  "out": "[\"delectus aut autem\", \"quis ut nam facilis et officia qui\", \"fugiat veniam minus\", \"laboriosam mollitia et enim quasi adipisci quia provident illum\", \"qui ullam ratione quibusdam voluptatem quia omnis\", \"illo expedita consequatur quia in\", \"molestiae perspiciatis ipsa\", \"et doloremque nulla\", \"dolorum est consequatur ea mollitia in culpa\"]",
+  "status": 200,
+  "block": "G",
+  "bucket": "core"
+ },
+ "145": {
+  "pass": true,
+  "note": "",
+  "out": "[{\"userId\": 1, \"count\": 10}, {\"userId\": 2, \"count\": 10}, {\"userId\": 3, \"count\": 10}, {\"userId\": 4, \"count\": 10}, {\"userId\": 5, \"count\": 10}, {\"userId\": 6, \"count\": 10}, {\"userId\": 7, \"count\": 10}, {\"userId\": 8, \"count\": 10}, {\"userId\": 9, \"count\": 10}, {\"userId\": 10, \"count\": 10}]",
+  "status": 200,
+  "block": "G",
+  "bucket": "core"
+ },
+ "146": {
+  "pass": true,
+  "note": "",
+  "out": "{\"name\": \"Leanne Graham\"}",
+  "status": 200,
+  "block": "G",
+  "bucket": "core"
+ },
+ "147": {
+  "pass": true,
+  "note": "",
+  "out": "[\"et ea vero quia laudantium autem\", \"in quibusdam tempore odit est dolorem\", \"dolorum ut in voluptas mollitia et saepe quo animi\", \"voluptatem eligendi optio\", \"eveniet quod temporibus\", \"sint suscipit perspiciatis velit dolorum rerum ipsa laboriosam odio\", \"fugit voluptas sed molestias voluptatem provident\", \"voluptate et itaque vero tempora molestiae\", \"adipisci placeat illum aut reiciendis qui",
+  "status": 200,
+  "block": "G",
+  "bucket": "core"
+ },
+ "148": {
+  "pass": true,
+  "note": "",
+  "out": "{\"count\": 50}",
+  "status": 200,
+  "block": "G",
+  "bucket": "core"
+ },
+ "149": {
+  "pass": false,
+  "note": "type: want \"electric\"",
+  "out": "electric",
+  "status": 200,
+  "block": "G",
+  "bucket": "core"
+ },
+ "150": {
+  "pass": true,
+  "note": "",
+  "out": "{\"count\": 20}",
+  "status": 200,
+  "block": "G",
+  "bucket": "core"
+ },
+ "151": {
+  "pass": true,
+  "note": "",
+  "out": "[\"A Light in the Attic\", \"Tipping the Velvet\", \"Soumission\", \"Sharp Objects\", \"Sapiens: A Brief History of Humankind\", \"The Requiem Red\", \"The Dirty Little Secrets of Getting Your Dream Job\", \"The Coming Woman: A Novel Based on the Life of the Infamous Feminist, Victoria Woodhull\", \"The Boys in the Boat: Nine Americans and Their Epic Quest for Gold at the 1936 Berlin Olympics\", \"The Black Maria\", ",
+  "status": 200,
+  "block": "G",
+  "bucket": "core"
+ },
+ "152": {
+  "pass": true,
+  "note": "",
+  "out": "[\"Albert Einstein\", \"J.K. Rowling\", \"Albert Einstein\", \"Jane Austen\", \"Marilyn Monroe\", \"Albert Einstein\", \"Andr\u00e9 Gide\", \"Thomas A. Edison\", \"Eleanor Roosevelt\", \"Steve Martin\"]",
+  "status": 200,
+  "block": "G",
+  "bucket": "core"
+ },
+ "153": {
+  "pass": true,
+  "note": "",
+  "out": "{\"count\": 10}",
+  "status": 200,
+  "block": "G",
+  "bucket": "core"
+ },
+ "154": {
+  "pass": true,
+  "note": "",
+  "out": "[\"Andorra\", \"United Arab Emirates\", \"Afghanistan\", \"Antigua and Barbuda\", \"Anguilla\", \"Albania\", \"Armenia\", \"Angola\", \"Antarctica\", \"Argentina\", \"American Samoa\", \"Austria\", \"Australia\", \"Aruba\", \"\u00c5land\", \"Azerbaijan\", \"Bosnia and Herzegovina\", \"Barbados\", \"Bangladesh\", \"Belgium\", \"Burkina Faso\", \"Bulgaria\", \"Bahrain\", \"Burundi\", \"Benin\", \"Saint Barth\u00e9lemy\", \"Bermuda\", \"Brunei\", \"Bolivia\", \"Bonair",
+  "status": 200,
+  "block": "G",
+  "bucket": "core"
+ },
+ "155": {
+  "pass": true,
+  "note": "",
+  "out": "{\"count\": 250}",
+  "status": 200,
+  "block": "G",
+  "bucket": "core"
+ },
+ "156": {
+  "pass": false,
+  "note": "price: want \"\u00a351.77\"",
+  "out": "{\"title\": \"A Light in the Attic\", \"price\": \"\u00c2\u00a351.77\"}",
+  "status": 200,
+  "block": "G",
+  "bucket": "core"
+ },
+ "157": {
+  "pass": true,
+  "note": "",
+  "out": "{\"quote\": \"\u201cThe world as we have created it is a process of our thinking. It cannot be changed without changing our thinking.\u201d\"}",
+  "status": 200,
+  "block": "G",
+  "bucket": "core"
+ },
+ "158": {
+  "pass": true,
+  "note": "",
+  "out": "{\"count\": 20}",
+  "status": 200,
+  "block": "G",
+  "bucket": "core"
+ },
+ "159": {
+  "pass": true,
+  "note": "",
+  "out": "[\"change\", \"deep-thoughts\", \"thinking\", \"world\"]",
+  "status": 200,
+  "block": "G",
+  "bucket": "core"
+ },
+ "160": {
+  "pass": true,
+  "note": "",
+  "out": "{\"total\": 971.49}",
+  "status": 200,
+  "block": "H",
+  "bucket": "core"
+ },
+ "161": {
+  "pass": true,
+  "note": "",
+  "out": "{\"count\": 4}",
+  "status": 200,
+  "block": "H",
+  "bucket": "core"
+ },
+ "162": {
+  "pass": true,
+  "note": "",
+  "out": "[{\"department\": \"Engineering\", \"total_salary\": 255000}, {\"department\": \"Sales\", \"total_salary\": 113000}, {\"department\": \"Support\", \"total_salary\": 41000}]",
+  "status": 200,
+  "block": "H",
+  "bucket": "core"
+ },
+ "163": {
+  "pass": true,
+  "note": "",
+  "out": "[\"Pen\", \"Desk Lamp\", \"Office Chair\", \"Standing Desk\", \"Notebook\"]",
+  "status": 200,
+  "block": "H",
+  "bucket": "core"
+ },
+ "164": {
+  "pass": true,
+  "note": "",
+  "out": "[{\"name\": \"Office Chair\", \"price\": 189.99}, {\"name\": \"Standing Desk\", \"price\": 549.0}]",
+  "status": 200,
+  "block": "H",
+  "bucket": "core"
+ },
+ "165": {
+  "pass": false,
+  "note": "currency: want \"EUR\"",
+  "out": "EUR",
+  "status": 200,
+  "block": "H",
+  "bucket": "core"
+ },
+ "166": {
+  "pass": true,
+  "note": "",
+  "out": "{\"avg_amount\": 121}",
+  "status": 200,
+  "block": "H",
+  "bucket": "core"
+ },
+ "167": {
+  "pass": true,
+  "note": "",
+  "out": "{\"top_earner\": \"Cara\"}",
+  "status": 200,
+  "block": "H",
+  "bucket": "core"
+ },
+ "168": {
+  "pass": true,
+  "note": "",
+  "out": "{\"total_stock\": 179}",
+  "status": 200,
+  "block": "H",
+  "bucket": "core"
+ },
+ "169": {
+  "pass": true,
+  "note": "",
+  "out": "[\"books\", \"toys\", \"games\"]",
+  "status": 200,
+  "block": "H",
+  "bucket": "core"
+ },
+ "170": {
+  "pass": true,
+  "note": "",
+  "out": "[{\"name\": \"Anna\", \"salary\": \"85000\"}, {\"name\": \"Cara\", \"salary\": \"92000\"}, {\"name\": \"Finn\", \"salary\": \"78000\"}]",
+  "status": 200,
+  "block": "H",
+  "bucket": "core"
+ },
+ "171": {
+  "pass": true,
+  "note": "",
+  "out": "{\"name\": \"Standing Desk\", \"price\": 549.0}",
+  "status": 200,
+  "block": "H",
+  "bucket": "core"
+ },
+ "172": {
+  "pass": true,
+  "note": "",
+  "out": "{\"count\": 10}",
+  "status": 200,
+  "block": "H",
+  "bucket": "core"
+ },
+ "173": {
+  "pass": true,
+  "note": "",
+  "out": "{\"count\": 4}",
+  "status": 200,
+  "block": "H",
+  "bucket": "core"
+ },
+ "174": {
+  "pass": true,
+  "note": "",
+  "out": "{\"count\": 20}",
+  "status": 200,
+  "block": "H",
+  "bucket": "core"
+ },
+ "175": {
+  "pass": true,
+  "note": "",
+  "out": "{\"count\": 10}",
+  "status": 200,
+  "block": "H",
+  "bucket": "core"
+ },
+ "176": {
+  "pass": true,
+  "note": "",
+  "out": "{\"count\": 250}",
+  "status": 200,
+  "block": "H",
+  "bucket": "core"
+ },
+ "177": {
+  "pass": true,
+  "note": "",
+  "out": "{\"count\": 20}",
+  "status": 200,
+  "block": "H",
+  "bucket": "core"
+ },
+ "178": {
+  "pass": true,
+  "note": "",
+  "out": "{\"count\": 20}",
+  "status": 200,
+  "block": "H",
+  "bucket": "core"
+ },
+ "179": {
+  "pass": true,
+  "note": "",
+  "out": "{\"count\": 10}",
+  "status": 200,
+  "block": "H",
+  "bucket": "core"
+ },
+ "180": {
+  "pass": false,
+  "note": "count: want 8; file expensive-books.json: 0 records",
+  "out": "{\"count\": 0}",
+  "status": 200,
+  "block": "H",
+  "bucket": "core"
+ },
+ "181": {
+  "pass": true,
+  "note": "",
+  "out": "{\"count\": 8}",
+  "status": 200,
+  "block": "H",
+  "bucket": "core"
+ },
+ "182": {
+  "pass": true,
+  "note": "",
+  "out": "{\"count\": 25}",
+  "status": 200,
+  "block": "H",
+  "bucket": "core"
+ },
+ "183": {
+  "pass": true,
+  "note": "",
+  "out": "{\"count\": 25}",
+  "status": 200,
+  "block": "H",
+  "bucket": "core"
+ },
+ "184": {
+  "pass": true,
+  "note": "",
+  "out": "{\"count\": 25}",
+  "status": 200,
+  "block": "H",
+  "bucket": "core"
+ },
+ "185": {
+  "pass": true,
+  "note": "",
+  "out": "{\"count\": 6}",
+  "status": 200,
+  "block": "H",
+  "bucket": "core"
+ },
+ "186": {
+  "pass": true,
+  "note": "",
+  "out": "{\"html\": \"<table><tr><th>name</th><th>age</th><th>city</th></tr><tr><td>Alice</td><td>34</td><td>Oslo</td></tr><tr><td>Bob</td><td>28</td><td>Bergen</td></tr><tr><td>Carol</td><td>45</td><td>Trondheim</td></tr></table>\"}",
+  "status": 200,
+  "block": "H",
+  "bucket": "core"
+ },
+ "187": {
+  "pass": true,
+  "note": "",
+  "out": "{\"html\": \"<ul><li>Alice, 34, Oslo</li><li>Bob, 28, Bergen</li><li>Carol, 45, Trondheim</li></ul>\"}",
+  "status": 200,
+  "block": "H",
+  "bucket": "core"
+ },
+ "188": {
+  "pass": false,
+  "note": "crashed: Guru meditation, come back when Universe is in order!",
+  "out": "{\"message\": \"Guru meditation, come back when Universe is in order!\"}",
+  "status": 500,
+  "block": "H",
+  "bucket": "core"
+ },
+ "189": {
+  "pass": true,
+  "note": "",
+  "out": "{\"html\": \"<ul><li>Alice - Oslo</li><li>Bob - Bergen</li><li>Carol - Trondheim</li></ul>\"}",
+  "status": 200,
+  "block": "H",
+  "bucket": "core"
+ },
+ "190": {
+  "pass": true,
+  "note": "",
+  "out": "{\"hash\": \"b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9\"}",
+  "status": 200,
+  "block": "H",
+  "bucket": "core"
+ },
+ "191": {
+  "pass": true,
+  "note": "",
+  "out": "[{\"CustomerId\": 1, \"FirstName\": \"Lu\u00eds\", \"LastName\": \"Gon\u00e7alves\", \"Email\": \"luisg@embraer.com.br\"}, {\"CustomerId\": 10, \"FirstName\": \"Eduardo\", \"LastName\": \"Martins\", \"Email\": \"eduardo@woodstock.com.br\"}, {\"CustomerId\": 11, \"FirstName\": \"Alexandre\", \"LastName\": \"Rocha\", \"Email\": \"alero@uol.com.br\"}, {\"CustomerId\": 12, \"FirstName\": \"Roberto\", \"LastName\": \"Almeida\", \"Email\": \"roberto.almeida@riotur.go",
+  "status": 200,
+  "block": "I",
+  "bucket": "core"
+ },
+ "192": {
+  "pass": true,
+  "note": "",
+  "out": "[{\"AlbumId\": 11, \"Title\": \"Out Of Exile\"}, {\"AlbumId\": 12, \"Title\": \"BackBeat Soundtrack\"}, {\"AlbumId\": 13, \"Title\": \"The Best Of Billy Cobham\"}, {\"AlbumId\": 14, \"Title\": \"Alcohol Fueled Brewtality Live! [Disc 1]\"}, {\"AlbumId\": 15, \"Title\": \"Alcohol Fueled Brewtality Live! [Disc 2]\"}]",
+  "status": 200,
+  "block": "I",
+  "bucket": "core"
+ },
+ "193": {
+  "pass": false,
+  "note": "unordered: want [{\"ArtistId\": 22, \"albums\": 14}, {\"ArtistId\": 50, \"albums\": ",
+  "out": "{\"albums\": [{\"ArtistId\": 90, \"albums\": 21}, {\"ArtistId\": 22, \"albums\": 14}, {\"ArtistId\": 58, \"albums\": 11}, {\"ArtistId\": 50, \"albums\": 10}, {\"ArtistId\": 150, \"albums\": 10}, {\"ArtistId\": 114, \"albums\": 6}, {\"ArtistId\": 118, \"albums\": 5}]}",
+  "status": 200,
+  "block": "I",
+  "bucket": "core"
+ },
+ "194": {
+  "pass": true,
+  "note": "",
+  "out": "{\"count\": 130}",
+  "status": 200,
+  "block": "I",
+  "bucket": "core"
+ },
+ "195": {
+  "pass": true,
+  "note": "",
+  "out": "{\"total\": 156.48}",
+  "status": 200,
+  "block": "I",
+  "bucket": "core"
+ },
+ "196": {
+  "pass": true,
+  "note": "",
+  "out": "{\"average\": 240041}",
+  "status": 200,
+  "block": "I",
+  "bucket": "core"
+ },
+ "197": {
+  "pass": true,
+  "note": "",
+  "out": "[{\"BillingCountry\": \"USA\", \"invoices\": 91, \"total\": 523.06}, {\"BillingCountry\": \"Canada\", \"invoices\": 56, \"total\": 303.96}, {\"BillingCountry\": \"France\", \"invoices\": 35, \"total\": 195.1}, {\"BillingCountry\": \"Brazil\", \"invoices\": 35, \"total\": 190.1}, {\"BillingCountry\": \"Germany\", \"invoices\": 28, \"total\": 156.48}, {\"BillingCountry\": \"United Kingdom\", \"invoices\": 21, \"total\": 112.86}, {\"BillingCountry\"",
+  "status": 200,
+  "block": "I",
+  "bucket": "core"
+ },
+ "198": {
+  "pass": true,
+  "note": "",
+  "out": "{\"id\": 26}",
+  "status": 200,
+  "block": "I",
+  "bucket": "core"
+ },
+ "199": {
+  "pass": true,
+  "note": "",
+  "out": "{\"affected\": 1}",
+  "status": 200,
+  "block": "I",
+  "bucket": "core"
+ },
+ "200": {
+  "pass": true,
+  "note": "",
+  "out": "{\"deleted\": 1}",
+  "status": 200,
+  "block": "I",
+  "bucket": "core"
+ },
+ "201": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"\\\"text\\\" is required and must be a string\"}",
+  "status": 400,
+  "block": "J",
+  "bucket": "core"
+ },
+ "202": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"message must be a string\"}",
+  "status": 400,
+  "block": "J",
+  "bucket": "core"
+ },
+ "203": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"\\\"message\\\" is required and must be a string\"}",
+  "status": 400,
+  "block": "J",
+  "bucket": "core"
+ },
+ "204": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"password must be a string\"}",
+  "status": 400,
+  "block": "J",
+  "bucket": "core"
+ },
+ "205": {
+  "pass": true,
+  "note": "",
+  "out": "{\"ok\": false}",
+  "status": 200,
+  "block": "J",
+  "bucket": "core"
+ },
+ "206": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"\\\"password\\\" and \\\"attempt\\\" must be strings\"}",
+  "status": 400,
+  "block": "J",
+  "bucket": "core"
+ },
+ "207": {
+  "pass": true,
+  "note": "",
+  "out": "{\"min\": 1, \"max\": 6, \"distinct\": 6}",
+  "status": 200,
+  "block": "J",
+  "bucket": "core"
+ },
+ "208": {
+  "pass": true,
+  "note": "",
+  "out": "12",
+  "status": 200,
+  "block": "J",
+  "bucket": "core"
+ },
+ "209": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"message must be a string\"}",
+  "status": 400,
+  "block": "J",
+  "bucket": "core"
+ },
+ "210": {
+  "pass": true,
+  "note": "",
+  "out": "[\"/modules/fine-tune-hyperlambda/generator-eval/workdir/io/customers.csv\", \"/modules/fine-tune-hyperlambda/generator-eval/workdir/io/orders.csv\", \"/modules/fine-tune-hyperlambda/generator-eval/workdir/io/todo.txt\", \"/modules/fine-tune-hyperlambda/generator-eval/workdir/io/notes.txt\", \"/modules/fine-tune-hyperlambda/generator-eval/workdir/io/blob.bin\"]",
+  "status": 200,
+  "block": "K",
+  "bucket": "core"
+ },
+ "211": {
+  "pass": true,
+  "note": "",
+  "out": "[\"/modules/fine-tune-hyperlambda/generator-eval/workdir/io/archive/old-orders.csv\", \"/modules/fine-tune-hyperlambda/generator-eval/workdir/io/customers.csv\", \"/modules/fine-tune-hyperlambda/generator-eval/workdir/io/orders.csv\"]",
+  "status": 200,
+  "block": "K",
+  "bucket": "core"
+ },
+ "212": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"A non-empty string 'folder' is required.\"}",
+  "status": 400,
+  "block": "K",
+  "bucket": "core"
+ },
+ "213": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"\\\"name\\\" must be a string\"}",
+  "status": 400,
+  "block": "K",
+  "bucket": "core"
+ },
+ "214": {
+  "pass": false,
+  "note": "valueSet: want [\"/modules/fine-tune-hyperlambda/generator-eval/workdir/io/a",
+  "out": "[\"/modules/fine-tune-hyperlambda/generator-eval/workdir/io/archive\"]",
+  "status": 200,
+  "block": "K",
+  "bucket": "core"
+ },
+ "215": {
+  "pass": true,
+  "note": "",
+  "out": "alpha\nbeta\ngamma",
+  "status": 200,
+  "block": "K",
+  "bucket": "core"
+ },
+ "216": {
+  "pass": true,
+  "note": "",
+  "out": "{\"source_exists\": false, \"target_exists\": true}",
+  "status": 200,
+  "block": "K",
+  "bucket": "core"
+ },
+ "217": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"filename must be the name of a file\"}",
+  "status": 400,
+  "block": "K",
+  "bucket": "core"
+ },
+ "218": {
+  "pass": true,
+  "note": "",
+  "out": "{\"exists\": false}",
+  "status": 200,
+  "block": "K",
+  "bucket": "core"
+ },
+ "219": {
+  "pass": true,
+  "note": "",
+  "out": "TUFHSUMtQklOQVJZLUZJWFRVUkUtMDEyMzQ1Njc4OQ==",
+  "status": 200,
+  "block": "K",
+  "bucket": "core"
+ },
+ "220": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"Argument 'text' is required and must be a string.\"}",
+  "status": 400,
+  "block": "K",
+  "bucket": "core"
+ },
+ "221": {
+  "pass": true,
+  "note": "",
+  "out": "{\"hash\": \"ae842aa373850a4892d37b1846c5aaa585732adacc6dd564ee136db87e81f19d\"}",
+  "status": 200,
+  "block": "K",
+  "bucket": "core"
+ },
+ "222": {
+  "pass": false,
+  "note": "case {'path': '/etc/reports/2026/summary.pdf'}: value: want \"/etc/reports/2026/\"",
+  "out": "/etc/reports/2026",
+  "status": 200,
+  "block": "K",
+  "bucket": "core"
+ },
+ "223": {
+  "pass": true,
+  "note": "",
+  "out": "[\"/modules/fine-tune-hyperlambda/generator-eval/workdir/io/archive/2025/summary.txt\", \"/modules/fine-tune-hyperlambda/generator-eval/workdir/io/archive/old-orders.csv\", \"/modules/fine-tune-hyperlambda/generator-eval/workdir/io/orders.csv\"]",
+  "status": 200,
+  "block": "K",
+  "bucket": "core"
+ },
+ "224": {
+  "pass": true,
+  "note": "",
+  "out": "16",
+  "status": 200,
+  "block": "K",
+  "bucket": "core"
+ },
+ "225": {
+  "pass": true,
+  "note": "",
+  "out": "# Release notes\n\nVersion **2.4** is out.",
+  "status": 200,
+  "block": "L",
+  "bucket": "core"
+ },
+ "226": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"\\\"html\\\" must be a string\"}",
+  "status": 400,
+  "block": "L",
+  "bucket": "core"
+ },
+ "227": {
+  "pass": false,
+  "note": "value: want \"* Unpack the archive\\n* Run `setup`\\n* Open the [docs](http",
+  "out": "1. Unpack the archive\n2. Run `setup`\n3. Open the [docs](https://example.com/docs)",
+  "status": 200,
+  "block": "L",
+  "bucket": "core"
+ },
+ "228": {
+  "pass": false,
+  "note": "value: want 6",
+  "out": "7",
+  "status": 200,
+  "block": "L",
+  "bucket": "core"
+ },
+ "229": {
+  "pass": false,
+  "note": "value: want \"# Release notes\\n\\nVersion **2.4** is out.\\n\\n* Faster impo",
+  "out": "Release notes\n=============\n\nVersion **2.4** is out.\n\n* Faster imports\n* New dashboard\n\nRead the [changelog](https://example.com/changelog).",
+  "status": 200,
+  "block": "L",
+  "bucket": "core"
+ },
+ "230": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"price must be a finite decimal\"}",
+  "status": 400,
+  "block": "M",
+  "bucket": "core"
+ },
+ "231": {
+  "pass": true,
+  "note": "",
+  "out": "{\"count\": 2, \"status\": \"paid\"}",
+  "status": 200,
+  "block": "M",
+  "bucket": "core"
+ },
+ "232": {
+  "pass": false,
+  "note": "case {'id': 7}: id: want \"7\"",
+  "out": "{\"verb\": \"delete\", \"body\": {\"id\": \"7\"}}",
+  "status": 200,
+  "block": "M",
+  "bucket": "core"
+ },
+ "233": {
+  "pass": false,
+  "note": "case {'token': 's3cret', 'name': 'Widget'}: authorization: want \"Bearer s3cret\"",
+  "out": "Bearer s3cret",
+  "status": 200,
+  "block": "M",
+  "bucket": "core"
+ },
+ "234": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"Missing required argument: price\"}",
+  "status": 400,
+  "block": "M",
+  "bucket": "core"
+ },
+ "235": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"id must be an integer\"}",
+  "status": 400,
+  "block": "M",
+  "bucket": "core"
+ },
+ "236": {
+  "pass": true,
+  "note": "",
+  "out": "{\"customer\": \"Ada\", \"items\": 2}",
+  "status": 200,
+  "block": "M",
+  "bucket": "core"
+ },
+ "237": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"'city' is required and must be a string\"}",
+  "status": 400,
+  "block": "M",
+  "bucket": "core"
+ },
+ "238": {
+  "pass": false,
+  "note": "page: want 2; a: want 1",
+  "out": "{\"echo\": \"trace-42\", \"body\": {\"page\": \"2\", \"a\": 1}}",
+  "status": 200,
+  "block": "M",
+  "bucket": "core"
+ },
+ "239": {
+  "pass": true,
+  "note": "",
+  "out": "developer",
+  "status": 200,
+  "block": "M",
+  "bucket": "core"
+ },
+ "240": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"quantity must be an integer\"}",
+  "status": 400,
+  "block": "M",
+  "bucket": "core"
+ },
+ "241": {
+  "pass": true,
+  "note": "",
+  "out": "{\"count\": 3, \"email\": \"ada@example.com\"}",
+  "status": 200,
+  "block": "M",
+  "bucket": "core"
+ },
+ "242": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"color must be red, green, or blue\"}",
+  "status": 400,
+  "block": "N",
+  "bucket": "core"
+ },
+ "243": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"A valid email address is required.\"}",
+  "status": 400,
+  "block": "N",
+  "bucket": "core"
+ },
+ "244": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"A valid website URL is required.\"}",
+  "status": 400,
+  "block": "N",
+  "bucket": "core"
+ },
+ "245": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"start is required and must be an ISO 8601 date\"}",
+  "status": 400,
+  "block": "N",
+  "bucket": "core"
+ },
+ "246": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"username must be a string between 3 and 12 characters long\"}",
+  "status": 400,
+  "block": "N",
+  "bucket": "core"
+ },
+ "247": {
+  "pass": true,
+  "note": "",
+  "out": "{\"page\": 2, \"size\": 10}",
+  "status": 200,
+  "block": "N",
+  "bucket": "core"
+ },
+ "252": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"title must be a string\"}",
+  "status": 400,
+  "block": "N",
+  "bucket": "core"
+ },
+ "253": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"id must be a string\"}",
+  "status": 400,
+  "block": "N",
+  "bucket": "core"
+ },
+ "254": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"theme must be a string\"}",
+  "status": 400,
+  "block": "N",
+  "bucket": "core"
+ },
+ "255": {
+  "pass": true,
+  "note": "",
+  "out": "{\"tenant\": \"acme\"}",
+  "status": 200,
+  "block": "N",
+  "bucket": "core"
+ },
+ "256": {
+  "pass": true,
+  "note": "",
+  "out": "post",
+  "status": 200,
+  "block": "N",
+  "bucket": "core"
+ },
+ "257": {
+  "pass": true,
+  "note": "",
+  "out": "{\"theme\": \"dark\"}",
+  "status": 200,
+  "block": "N",
+  "bucket": "core"
+ },
+ "260": {
+  "pass": true,
+  "note": "",
+  "out": "2023-11-14 22:13:20",
+  "status": 200,
+  "block": "O",
+  "bucket": "core"
+ },
+ "261": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"Missing or invalid 'when' argument\"}",
+  "status": 400,
+  "block": "O",
+  "bucket": "core"
+ },
+ "262": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"days must be an integer\"}",
+  "status": 400,
+  "block": "O",
+  "bucket": "core"
+ },
+ "263": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"\\\"filename\\\" must be a string\"}",
+  "status": 400,
+  "block": "O",
+  "bucket": "core"
+ },
+ "264": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"\\\"code\\\" must be a string\"}",
+  "status": 400,
+  "block": "O",
+  "bucket": "core"
+ },
+ "265": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"\\\"text\\\" must be a string\"}",
+  "status": 400,
+  "block": "O",
+  "bucket": "core"
+ },
+ "266": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"Missing or invalid query\"}",
+  "status": 400,
+  "block": "O",
+  "bucket": "core"
+ },
+ "267": {
+  "pass": true,
+  "note": "",
+  "out": "alpha-beta-gamma",
+  "status": 200,
+  "block": "O",
+  "bucket": "core"
+ },
+ "268": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"\\\"json\\\" must be a string\"}",
+  "status": 400,
+  "block": "O",
+  "bucket": "core"
+ },
+ "269": {
+  "pass": false,
+  "note": "json: want \"{\\\"app_name\\\": \\\"Workflow Demo\\\", \\\"currency\\\": \\\"EUR\\\", \\\"",
+  "out": "{\"json\": \"{\\\"app_name\\\": \\\"Workflow Demo\\\", \\\"currency\\\": \\\"EUR\\\", \\\"max_items\\\": 50}\"}",
+  "status": 200,
+  "block": "O",
+  "bucket": "core"
+ },
+ "270": {
+  "pass": true,
+  "note": "",
+  "out": "Invoice 42\nTotal due 99 EUR",
+  "status": 200,
+  "block": "O",
+  "bucket": "core"
+ },
+ "309": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"total must be a decimal\"}",
+  "status": 400,
+  "block": "S",
+  "bucket": "core"
+ },
+ "310": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"Missing required argument: total\"}",
+  "status": 400,
+  "block": "S",
+  "bucket": "core"
+ },
+ "311": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"percent must be a decimal\"}",
+  "status": 400,
+  "block": "S",
+  "bucket": "core"
+ },
+ "312": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"country must be a string\"}",
+  "status": 400,
+  "block": "S",
+  "bucket": "core"
+ },
+ "313": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"A string status is required.\"}",
+  "status": 400,
+  "block": "S",
+  "bucket": "core"
+ },
+ "314": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"Missing required argument: items\"}",
+  "status": 400,
+  "block": "S",
+  "bucket": "core"
+ },
+ "315": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"qty must be an integer\"}",
+  "status": 400,
+  "block": "S",
+  "bucket": "core"
+ },
+ "316": {
+  "pass": false,
+  "note": "case {'product': 'Bolt', 'from': 'OSL', 'to': 'BER', 'qty': 4}: from: want 6; to: want 21",
+  "out": "{\"OSL\": 6, \"BER\": 21}",
+  "status": 200,
+  "block": "S",
+  "bucket": "core"
+ },
+ "317": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"supplier must be an integer\"}",
+  "status": 400,
+  "block": "S",
+  "bucket": "core"
+ },
+ "318": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"before must be a date in yyyy-MM-dd format\"}",
+  "status": 400,
+  "block": "S",
+  "bucket": "core"
+ },
+ "319": {
+  "pass": true,
+  "note": "",
+  "out": "{\"exists\": false}",
+  "status": 200,
+  "block": "S",
+  "bucket": "core"
+ },
+ "320": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"content must be a string\"}",
+  "status": 400,
+  "block": "S",
+  "bucket": "core"
+ },
+ "321": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"total must be a decimal\"}",
+  "status": 400,
+  "block": "S",
+  "bucket": "core"
+ },
+ "322": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"to must be an integer\"}",
+  "status": 400,
+  "block": "S",
+  "bucket": "core"
+ },
+ "323": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"price must be a decimal\"}",
+  "status": 400,
+  "block": "S",
+  "bucket": "core"
+ },
+ "339": {
+  "pass": true,
+  "note": "",
+  "out": "{\"width\": 148, \"height\": 148}",
+  "status": 200,
+  "block": "U",
+  "bucket": "core"
+ },
+ "340": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"height must be an integer\"}",
+  "status": 400,
+  "block": "U",
+  "bucket": "core"
+ },
+ "341": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"bottom must be an integer\"}",
+  "status": 400,
+  "block": "U",
+  "bucket": "core"
+ },
+ "342": {
+  "pass": true,
+  "note": "",
+  "out": "{\"exists\": true, \"width\": 148}",
+  "status": 200,
+  "block": "U",
+  "bucket": "core"
+ },
+ "343": {
+  "pass": false,
+  "note": "case {'text': 'hello', 'size': 5}: value: want 145",
+  "out": "21",
+  "status": 200,
+  "block": "U",
+  "bucket": "core"
+ },
+ "344": {
+  "pass": false,
+  "note": "parts: want 2",
+  "out": "{\"subject\": \"Quarterly figures\", \"from\": \"Ada <ada@example.com>\", \"parts\": 3}",
+  "status": 200,
+  "block": "U",
+  "bucket": "core"
+ },
+ "345": {
+  "pass": true,
+  "note": "",
+  "out": "[{\"quarter\": \"Q1\", \"revenue\": \"100\"}, {\"quarter\": \"Q2\", \"revenue\": \"150\"}]",
+  "status": 200,
+  "block": "U",
+  "bucket": "core"
+ },
+ "346": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"Missing or invalid argument: html\"}",
+  "status": 400,
+  "block": "U",
+  "bucket": "core"
+ },
+ "347": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"\\\"text\\\" is required and must be a string\"}",
+  "status": 400,
+  "block": "U",
+  "bucket": "core"
+ },
+ "348": {
+  "pass": true,
+  "note": "",
+  "out": "{\"width\": 600, \"height\": 400, \"bars\": 3}",
+  "status": 200,
+  "block": "U",
+  "bucket": "core"
+ },
+ "374": {
+  "pass": true,
+  "note": "",
+  "out": "{\"suppliers\": 8, \"products\": 12, \"purchase_orders\": 40}",
+  "status": 200,
+  "block": "W",
+  "bucket": "core"
+ },
+ "375": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"Missing required argument: b\"}",
+  "status": 400,
+  "block": "W",
+  "bucket": "core"
+ },
+ "376": {
+  "pass": true,
+  "note": "",
+  "out": "one,two,three",
+  "status": 200,
+  "block": "W",
+  "bucket": "core"
+ },
+ "377": {
+  "pass": true,
+  "note": "",
+  "out": "5",
+  "status": 200,
+  "block": "W",
+  "bucket": "core"
+ },
+ "378": {
+  "pass": false,
+  "note": "case {'a': 10, 'b': 0}: error: want \"Cannot divide by zero\"",
+  "out": "{\"error\": \"[<class 'decimal.DivisionByZero'>]\", \"finished\": true}",
+  "status": 200,
+  "block": "W",
+  "bucket": "core"
+ },
+ "379": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"age must be an integer\"}",
+  "status": 400,
+  "block": "W",
+  "bucket": "core"
+ },
+ "380": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"Invalid file\"}",
+  "status": 400,
+  "block": "W",
+  "bucket": "core"
+ },
+ "381": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"message must be a string\"}",
+  "status": 400,
+  "block": "W",
+  "bucket": "core"
+ },
+ "382": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"id must be an integer\"}",
+  "status": 400,
+  "block": "W",
+  "bucket": "core"
+ },
+ "383": {
+  "pass": true,
+  "note": "",
+  "out": "[\"ok\", \"failed\", \"ok\"]",
+  "status": 200,
+  "block": "W",
+  "bucket": "core"
+ },
+ "384": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"\\\"emails\\\" must be a list of strings\"}",
+  "status": 400,
+  "block": "W",
+  "bucket": "core"
+ },
+ "386": {
+  "pass": true,
+  "note": "",
+  "out": "early",
+  "status": 200,
+  "block": "W",
+  "bucket": "core"
+ },
+ "387": {
+  "pass": true,
+  "note": "",
+  "out": "{\"parallel\": true}",
+  "status": 200,
+  "block": "W",
+  "bucket": "core"
+ },
+ "388": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"value must be a string\"}",
+  "status": 400,
+  "block": "W",
+  "bucket": "core"
+ },
+ "389": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"A valid url is required.\"}",
+  "status": 400,
+  "block": "X",
+  "bucket": "core"
+ },
+ "390": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"A valid URL is required.\"}",
+  "status": 400,
+  "block": "X",
+  "bucket": "core"
+ },
+ "391": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"A valid url is required\"}",
+  "status": 400,
+  "block": "X",
+  "bucket": "core"
+ },
+ "392": {
+  "pass": true,
+  "note": "",
+  "out": "[\"http://robotto.org\", \"http://semetrical.com\", \"http://deepcrawl.co.uk\"]",
+  "status": 200,
+  "block": "X",
+  "bucket": "core"
+ },
+ "393": {
+  "pass": false,
+  "note": "crashed: Could not download page: 404 Client Error: Not Found for url: https://crawler-test.com/links/nofollo",
+  "out": "{\"message\": \"Could not download page: 404 Client Error: Not Found for url: https://crawler-test.com/links/nofollow_and_follow\"}",
+  "status": 502,
+  "block": "X",
+  "bucket": "core"
+ },
+ "394": {
+  "pass": true,
+  "note": "",
+  "out": "{\"images\": 4, \"missingAlt\": 3}",
+  "status": 200,
+  "block": "X",
+  "bucket": "core"
+ },
+ "395": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"A valid url string is required.\"}",
+  "status": 400,
+  "block": "X",
+  "bucket": "core"
+ },
+ "396": {
+  "pass": true,
+  "note": "",
+  "out": "{\"internal\": 12, \"external\": 6}",
+  "status": 200,
+  "block": "X",
+  "bucket": "core"
+ },
+ "397": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"A non-empty string 'url' is required.\"}",
+  "status": 400,
+  "block": "X",
+  "bucket": "core"
+ },
+ "398": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"\\\"path\\\" is required and must be a string\"}",
+  "status": 400,
+  "block": "X",
+  "bucket": "core"
+ },
+ "399": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"A valid url is required\"}",
+  "status": 400,
+  "block": "X",
+  "bucket": "core"
+ },
+ "400": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"The url argument is required and must be a non-empty string.\"}",
+  "status": 400,
+  "block": "X",
+  "bucket": "core"
+ },
+ "401": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"\\\"url\\\" must be a non-empty string.\"}",
+  "status": 400,
+  "block": "X",
+  "bucket": "core"
+ },
+ "402": {
+  "pass": true,
+  "note": "",
+  "out": "[\"Only in Sitemap 1\", \"Only in Sitemap 2\", \"Only in Sitemap 3\"]",
+  "status": 200,
+  "block": "X",
+  "bucket": "core"
+ },
+ "403": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"A non-empty url argument is required\"}",
+  "status": 400,
+  "block": "X",
+  "bucket": "core"
+ },
+ "404": {
+  "pass": true,
+  "note": "",
+  "out": "{\"message\": \"A non-empty string 'url' is required.\"}",
+  "status": 400,
+  "block": "X",
+  "bucket": "core"
+ }
+}

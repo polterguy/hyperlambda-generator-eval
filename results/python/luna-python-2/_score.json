@@ -1,0 +1,53 @@
+{
+ "run": "luna-python-2",
+ "core": "253/277",
+ "sets": {
+  "python-comparable": "253/277"
+ },
+ "blocks": {
+  "A": "23/23",
+  "C": "19/19",
+  "D": "3/4",
+  "E": "11/12",
+  "F": "37/38",
+  "G": "19/21",
+  "H": "28/31",
+  "I": "10/10",
+  "J": "9/9",
+  "K": "13/15",
+  "L": "1/5",
+  "M": "9/12",
+  "N": "11/12",
+  "O": "10/11",
+  "S": "14/15",
+  "U": "8/10",
+  "W": "13/14",
+  "X": "15/16"
+ },
+ "failed": {
+  "077": "typeStartsWith: want \"multipart/mixed\"",
+  "100": "average: want 57",
+  "136": "case {'date': '2026-01-01T00:00:00Z', 'days': 10}: crashed: date must be a valid ISO 8601 date",
+  "149": "type: want \"electric\"",
+  "156": "price: want \"\u00a351.77\"",
+  "165": "currency: want \"EUR\"",
+  "167": "crashed: Missing required argument: top_earner",
+  "180": "count: want 8; file expensive-books.json: 0 records",
+  "214": "valueSet: want [\"/modules/fine-tune-hyperlambda/generator-eval/workdir/io/a",
+  "222": "case {'path': '/etc/reports/2026/summary.pdf'}: value: want \"/etc/reports/2026/\"",
+  "225": "value: want \"# Release notes\\n\\nVersion **2.4** is out.\"",
+  "227": "value: want \"* Unpack the archive\\n* Run `setup`\\n* Open the [docs](http",
+  "228": "value: want 6",
+  "229": "value: want \"# Release notes\\n\\nVersion **2.4** is out.\\n\\n* Faster impo",
+  "232": "case {'id': 7}: id: want \"7\"",
+  "233": "case {'token': 's3cret', 'name': 'Widget'}: authorization: want \"Bearer s3cret\"",
+  "238": "page: want 2; a: want 1",
+  "242": "case {'color': 'green'}: color: want \"green\"",
+  "269": "json: want \"{\\\"app_name\\\": \\\"Workflow Demo\\\", \\\"currency\\\": \\\"EUR\\\", \\\"",
+  "316": "case {'product': 'Bolt', 'from': 'OSL', 'to': 'BER', 'qty': 4}: from: want 6; to: want 21",
+  "343": "case {'text': 'hello', 'size': 5}: value: want 145",
+  "344": "parts: want 2",
+  "378": "case {'a': 10, 'b': 0}: error: want \"Cannot divide by zero\"",
+  "404": "case {'url': 'https://crawler-test.com/test_sitemap.xml'}: pages: want 18; secure: want 12"
+ }
+}

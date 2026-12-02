@@ -1,0 +1,23 @@
+import sqlite3
+
+from runtime import HttpError, db_path
+
+
+def handle(args, request, response):
+    album_id = args.get("albumId")
+    if album_id is None:
+        raise HttpError(400, "Missing required argument: albumId")
+    if isinstance(album_id, bool) or not isinstance(album_id, int):
+        raise HttpError(400, "Invalid argument: albumId must be a long integer")
+
+    conn = sqlite3.connect(db_path("chinook"))
+    try:
+        cursor = conn.execute(
+            'SELECT COUNT(*) FROM "Track" WHERE "AlbumId" = ?',
+            (album_id,),
+        )
+        count = cursor.fetchone()[0]
+    finally:
+        conn.close()
+
+    return {"tracks": count}
