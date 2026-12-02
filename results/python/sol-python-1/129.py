@@ -1,0 +1,23 @@
+from decimal import Decimal, InvalidOperation
+
+from runtime import HttpError
+
+
+def handle(args, request, response):
+    value = args.get("total")
+    if isinstance(value, bool) or not isinstance(value, (str, int, float)):
+        raise HttpError(400, "total is required and must be a finite decimal")
+
+    try:
+        total = Decimal(str(value))
+    except InvalidOperation:
+        raise HttpError(400, "total must be a finite decimal") from None
+
+    if not total.is_finite():
+        raise HttpError(400, "total must be a finite decimal")
+
+    if total < 100:
+        return 0
+    if total < 500:
+        return 5
+    return 10

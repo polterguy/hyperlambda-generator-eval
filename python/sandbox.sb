@@ -1,0 +1,10 @@
+(version 1)
+; Generated answers may read anything and use the network (the tests call localhost:5000 and public test sites),
+; but may only write to the Magic files folder and temporary folders.
+(allow default)
+(deny file-write*)
+(allow file-write*
+  (subpath (param "FILES"))
+  (subpath "/private/tmp")
+  (subpath "/private/var/folders")
+  (subpath "/dev"))

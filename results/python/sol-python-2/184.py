@@ -1,0 +1,29 @@
+import xml.etree.ElementTree as ET
+
+import requests
+from bs4 import BeautifulSoup
+from runtime import HttpError, path
+
+
+def handle(args, request, response):
+    url = "https://www.scrapethissite.com/pages/forms/"
+    try:
+        with requests.get(url, timeout=30) as page:
+            page.raise_for_status()
+            soup = BeautifulSoup(page.content, "html.parser")
+    except requests.RequestException as exc:
+        raise HttpError(502, "Could not fetch the hockey teams page.") from exc
+
+    teams = ET.Element("teams")
+    for row in soup.select("tr.team"):
+        name = row.select_one("td.name")
+        wins = row.select_one("td.wins")
+        if name is None or wins is None:
+            raise HttpError(502, "A team row is missing its name or wins.")
+        team = ET.SubElement(teams, "team")
+        ET.SubElement(team, "name").text = name.get_text().strip()
+        ET.SubElement(team, "wins").text = wins.get_text().strip()
+
+    output = path("/modules/fine-tune-hyperlambda/generator-eval/workdir/hockey.xml")
+    ET.ElementTree(teams).write(output, encoding="utf-8", xml_declaration=True)
+    return {"count": len(teams)}

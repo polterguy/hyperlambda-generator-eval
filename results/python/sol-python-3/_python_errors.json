@@ -1,0 +1,4 @@
+{
+ "215": "TypeError: Path.read_text() got an unexpected keyword argument 'newline'",
+ "314": "IntegrityError: UNIQUE constraint failed: stock_levels.product, stock_levels.warehouse"
+}

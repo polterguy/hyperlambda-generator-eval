@@ -1,0 +1,12 @@
+import sqlite3
+from runtime import db_path
+
+
+def handle(args, request, response):
+    conn = sqlite3.connect(db_path("generator_eval"))
+    try:
+        cur = conn.execute("SELECT COUNT(*) FROM suppliers")
+        n = cur.fetchone()[0]
+    finally:
+        conn.close()
+    return {"n": n}

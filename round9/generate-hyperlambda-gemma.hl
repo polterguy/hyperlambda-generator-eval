@@ -1,0 +1,233 @@
+
+/*
+ * Generate or change Hyperlambda code
+ *
+ * This function allows you to generate Hyperlambda code, or to change existing code by passing it
+ * as [old_code]. On a change the file keeps the comment it already had, since [query] then
+ * describes the change rather than what the file does.
+ *
+ * Local copy of the production generator, used by the automated tests. Loads the training system
+ * message of this module as its system instruction, and does not store requests in a database.
+ */
+.arguments
+
+   /*
+    * Mandatory. For new code, describes the Hyperlambda you want generated. When [old_code] is
+    * supplied, describes only the change to apply to it.
+    */
+   query:string
+
+   // Optional argument being code you want the AI function to change.
+   old_code:string
+
+try
+
+   // Sanity checking invocation.
+   validators.mandatory:x:@.arguments/*/query
+
+   // Retrieving OpenAI API token from configuration settings.
+   .token
+   set-value:x:@.token
+      strings.concat
+         .:"Bearer "
+         config.get:"magic:openai:key"
+
+   // Checking if caller provided [old_code] that needs to be modified.
+   if
+      and
+         exists:x:@.arguments/*/old_code
+         not-null:x:@.arguments/*/old_code
+      .lambda
+
+         // Adding [context].
+         strings.concat
+            .:"Modify the following code according to my instructions in the next message and return the COMPLETE code, including its modifications:\n\n"
+            get-value:x:@.arguments/*/old_code
+         unwrap:x:+/*/*/*
+         insert-after:x:../*/try/*/while/*/.lambda/*/http.post/*/payload/*/messages/0
+            .
+               .
+                  role:user
+                  content:x:@strings.concat
+
+   // Loading system instruction.
+   .instruction
+   set-value:x:@.instruction
+      io.file.load:/modules/fine-tune-hyperlambda/system-message.md
+
+   // Generating, verifying the result parses as Hyperlambda, and retrying up to 3 times.
+   .attempt:int:0
+   .ok:bool:false
+   .completion
+   while
+      and
+         eq:x:@.ok
+            .:bool:false
+         lt:x:@.attempt
+            .:int:3
+      .lambda
+
+         // First attempt is deterministic, retries explore with a higher temperature.
+         math.increment:x:@.attempt
+         .temperature:decimal:0.0
+         if
+            mt:x:@.attempt
+               .:int:1
+            .lambda
+               set-value:x:@.temperature
+                  .:decimal:0.5
+
+         // Invokes OpenAI.
+         http.post:"http://172.18.0.1:8011/v1/chat/completions"
+            convert:bool:true
+            timeout:int:180
+            headers
+               Authorization:x:@.token
+               Content-Type:application/json
+            payload
+               model:hl
+               max_tokens:int:4096
+               temperature:x:@.temperature
+               top_p:decimal:1
+               messages
+                  .
+                     role:system
+                     content:x:@.instruction
+                  .
+                     role:user
+                     content:x:@.arguments/*/query
+
+         // Sanity checking above invocation.
+         if
+            not
+               and
+                  mte:x:@http.post
+                     .:int:200
+                  lt:x:@http.post
+                     .:int:300
+            .lambda
+
+               // Oops, error - Logging error and throwing to caller.
+               log.error:Something went wrong while invoking OpenAI
+                  message:x:@http.post/*/content/*/error/*/message
+                  status:x:@http.post
+               throw:Something went wrong while invoking OpenAI
+                  message:x:@http.post/*/content/*/error/*/message
+                  status:x:@http.post
+
+         /*
+          * Removing Markdown code fences if the model added any, trimming, and verifying
+          * the result actually parses as Hyperlambda before accepting it - retrying otherwise.
+          */
+         try
+            strings.replace:x:@http.post/*/content/*/choices/0/*/message/*/content
+               .:"```hyperlambda"
+               .:
+            strings.replace:x:@strings.replace
+               .:"```"
+               .:
+            strings.trim:x:@strings.replace
+            hyper2lambda:x:@strings.trim
+            if
+               not-exists:x:@hyper2lambda/*
+               .lambda
+                  throw:Empty completion
+
+            // Verifying every slot at the root and inside [.lambda] blocks actually exists.
+            hyperlambda.verify-slots:x:@strings.trim
+            if
+               eq:x:@hyperlambda.verify-slots
+                  .:bool:false
+               .lambda
+                  strings.join:x:@hyperlambda.verify-slots/*
+                     .:", "
+                  strings.concat
+                     .:"Generated Hyperlambda references non-existing slots: "
+                     get-value:x:@strings.join
+                  throw:x:@strings.concat
+
+            set-value:x:@.completion
+               get-value:x:@strings.trim
+            set-value:x:@.ok
+               .:bool:true
+         .catch
+            log.info:Generated Hyperlambda failed verification, retrying
+               attempt:x:@.attempt
+               error:x:@.arguments/*/message
+
+   // Verifying we ended up with code that parses.
+   if
+      eq:x:@.ok
+         .:bool:false
+      .lambda
+
+         // Oops ...!!
+         log.error:Model could not produce parseable Hyperlambda
+            prompt:x:@.arguments/*/query
+         throw:Could not generate valid Hyperlambda
+            status:int:502
+            public:bool:true
+
+   /*
+    * Figuring out which comment the generated file should carry.
+    *
+    * Normally that is the prompt, since the prompt describes what the file does. On a change
+    * request it is not: there the prompt describes the change ("add paging to this endpoint"),
+    * while the file still does what it always did - so the comment the old code already carried
+    * is kept, and only replaced by the prompt when the old code had no comment to preserve.
+    */
+   .comment
+   set-value:x:@.comment
+      get-value:x:@.arguments/*/query
+   if
+      and
+         exists:x:@.arguments/*/old_code
+         not-null:x:@.arguments/*/old_code
+      .lambda
+         hyper2lambda:x:@.arguments/*/old_code
+            comments:true
+         if
+            eq
+               get-name:x:@hyper2lambda/0
+               .:..
+            .lambda
+               set-value:x:@.comment
+                  get-value:x:@hyper2lambda/0
+
+   /*
+    * Replacing any comment the model produced with a single top-level file comment: parsing WITH
+    * comments so a leading model comment can be dropped, then inserting the comment resolved
+    * above as the file comment before re-serializing.
+    */
+   hyper2lambda:x:@.completion
+      comments:true
+   if
+      eq
+         get-name:x:@hyper2lambda/0
+         .:..
+      .lambda
+         remove-nodes:x:@hyper2lambda/0
+   unwrap:x:+/*/*
+   insert-before:x:@hyper2lambda/0
+      .
+         ..:x:@.comment
+   lambda2hyper:x:@hyper2lambda/*
+      comments:true
+   set-value:x:@.completion
+      strings.trim:x:@lambda2hyper
+
+   // Returns the result of your last action.
+   yield
+      new_code:x:@.completion
+
+.catch
+
+   // Logging and passing the error on to caller, preserving its status code.
+   log.error:x:@.arguments/*/message
+      status:x:@.arguments/*/status
+   get-first-value
+      get-value:x:@.arguments/*/status
+      .:int:500
+   throw:x:@.arguments/*/message
+      status:x:@get-first-value
+      public:bool:true

@@ -1,0 +1,5 @@
+{
+ "212": "TypeError: Path.is_dir() got an unexpected keyword argument 'follow_symlinks'",
+ "314": "IntegrityError: UNIQUE constraint failed: stock_levels.product, stock_levels.warehouse",
+ "380": "TypeError: Path.read_text() got an unexpected keyword argument 'newline'"
+}
