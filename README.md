@@ -1,6 +1,6 @@
 # Hyperlambda generator eval
 
-401 plain-English programming tasks that measure a model writing [Hyperlambda](https://github.com/polterguy/magic) by
+401 plain-English programming tasks that measure a model writing [Hyperlambda](https://hyperlambda.dev) by
 **executing** what it writes. The judge sends each task to the model, deploys the answer as a real HTTP endpoint on a
 [Magic](https://github.com/polterguy/magic) backend, invokes it with typed arguments, and compares the result with the
 expected result. A task passes only when the code runs and returns the right answer. Nothing is judged by reading the
