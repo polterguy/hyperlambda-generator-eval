@@ -1,0 +1,6 @@
+/*
+ * Executable Hyperlambda file that returns the roles of the authenticated caller as a list of plain
+ * values.
+ */
+auth.ticket.get
+return-nodes:x:@auth.ticket.get/*/roles/*

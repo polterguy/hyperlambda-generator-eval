@@ -1,0 +1,35 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "role". For each of the
+ * tables "suppliers" and "products" in the "generator_eval" database, it creates the HTTP GET endpoint
+ * "modules/fine-tune-hyperlambda/generator-eval/endpoints/" followed by the table name, whose folder
+ * already exists. Each endpoint requires the caller to be authenticated and in the role [role], takes no
+ * arguments, and returns every row of its table with all its columns. It returns [result] as "ok".
+ */
+.arguments
+   role:string
+validators.mandatory:x:@.arguments/*/role
+.tables
+   .:suppliers
+   .:products
+for-each:x:@.tables/*
+   .endpoint
+      auth.ticket.verify
+      data.connect:generator_eval
+         data.read
+            table
+            limit:long:-1
+         return-nodes:x:@data.read/*
+   set-value:x:@.endpoint/*/auth.ticket.verify
+      get-value:x:@.arguments/*/role
+   set-value:x:@.endpoint/*/data.connect/*/data.read/*/table
+      get-value:x:@.dp/#
+   .file
+   set-value:x:@.file
+      strings.concat
+         .:/modules/fine-tune-hyperlambda/generator-eval/endpoints/
+         get-value:x:@.dp/#
+         .:.get.hl
+   io.file.save:x:@.file
+      lambda2hyper:x:@.endpoint/*
+return
+   result:ok

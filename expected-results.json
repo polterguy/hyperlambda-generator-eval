@@ -1,0 +1,7306 @@
+{
+ "001": {
+  "expect": {
+   "rowCount": 8,
+   "firstName": "Nordic Components"
+  },
+  "inflate": {
+   "setup": [
+    [
+     "generator_eval",
+     "INSERT INTO suppliers (supplier_id, name, country, rating) VALUES (101, 'ZZ Supplier 101', 'Norway', 4.5), (102, 'ZZ Supplier 102', 'Norway', 4.5), (103, 'ZZ Supplier 103', 'Norway', 4.5), (104, 'ZZ Supplier 104', 'Norway', 4.5), (105, 'ZZ Supplier 105', 'Norway', 4.5), (106, 'ZZ Supplier 106', 'Norway', 4.5), (107, 'ZZ Supplier 107', 'Norway', 4.5), (108, 'ZZ Supplier 108', 'Norway', 4.5), (109, 'ZZ Supplier 109', 'Norway', 4.5), (110, 'ZZ Supplier 110', 'Norway', 4.5), (111, 'ZZ Supplier 111', 'Norway', 4.5), (112, 'ZZ Supplier 112', 'Norway', 4.5), (113, 'ZZ Supplier 113', 'Norway', 4.5), (114, 'ZZ Supplier 114', 'Norway', 4.5), (115, 'ZZ Supplier 115', 'Norway', 4.5), (116, 'ZZ Supplier 116', 'Norway', 4.5), (117, 'ZZ Supplier 117', 'Norway', 4.5), (118, 'ZZ Supplier 118', 'Norway', 4.5), (119, 'ZZ Supplier 119', 'Norway', 4.5), (120, 'ZZ Supplier 120', 'Norway', 4.5), (121, 'ZZ Supplier 121', 'Norway', 4.5), (122, 'ZZ Supplier 122', 'Norway', 4.5), (123, 'ZZ Supplier 123', 'Norway', 4.5), (124, 'ZZ Supplier 124', 'Norway', 4.5), (125, 'ZZ Supplier 125', 'Norway', 4.5), (126, 'ZZ Supplier 126', 'Norway', 4.5), (127, 'ZZ Supplier 127', 'Norway', 4.5), (128, 'ZZ Supplier 128', 'Norway', 4.5), (129, 'ZZ Supplier 129', 'Norway', 4.5), (130, 'ZZ Supplier 130', 'Norway', 4.5)"
+    ]
+   ],
+   "teardown": [
+    [
+     "generator_eval",
+     "DELETE FROM suppliers WHERE supplier_id >= 101"
+    ]
+   ],
+   "expect": {
+    "rowCount": 38,
+    "firstName": "Nordic Components"
+   }
+  }
+ },
+ "002": {
+  "expect": {
+   "rowCount": 14
+  },
+  "inflate": {
+   "setup": [
+    [
+     "generator_eval",
+     "INSERT INTO purchase_orders (po_id, supplier_id, status, total, placed) VALUES (101, 1, 'received', 10, '2026-01-01 00:00:00'), (102, 1, 'received', 10, '2026-01-01 00:00:00'), (103, 1, 'received', 10, '2026-01-01 00:00:00'), (104, 1, 'received', 10, '2026-01-01 00:00:00'), (105, 1, 'received', 10, '2026-01-01 00:00:00'), (106, 1, 'received', 10, '2026-01-01 00:00:00'), (107, 1, 'received', 10, '2026-01-01 00:00:00'), (108, 1, 'received', 10, '2026-01-01 00:00:00'), (109, 1, 'received', 10, '2026-01-01 00:00:00'), (110, 1, 'received', 10, '2026-01-01 00:00:00'), (111, 1, 'received', 10, '2026-01-01 00:00:00'), (112, 1, 'received', 10, '2026-01-01 00:00:00'), (113, 1, 'received', 10, '2026-01-01 00:00:00'), (114, 1, 'received', 10, '2026-01-01 00:00:00'), (115, 1, 'received', 10, '2026-01-01 00:00:00'), (116, 1, 'received', 10, '2026-01-01 00:00:00'), (117, 1, 'received', 10, '2026-01-01 00:00:00'), (118, 1, 'received', 10, '2026-01-01 00:00:00'), (119, 1, 'received', 10, '2026-01-01 00:00:00'), (120, 1, 'received', 10, '2026-01-01 00:00:00'), (121, 1, 'received', 10, '2026-01-01 00:00:00'), (122, 1, 'received', 10, '2026-01-01 00:00:00'), (123, 1, 'received', 10, '2026-01-01 00:00:00'), (124, 1, 'received', 10, '2026-01-01 00:00:00'), (125, 1, 'received', 10, '2026-01-01 00:00:00'), (126, 1, 'received', 10, '2026-01-01 00:00:00'), (127, 1, 'received', 10, '2026-01-01 00:00:00'), (128, 1, 'received', 10, '2026-01-01 00:00:00'), (129, 1, 'received', 10, '2026-01-01 00:00:00'), (130, 1, 'received', 10, '2026-01-01 00:00:00')"
+    ]
+   ],
+   "teardown": [
+    [
+     "generator_eval",
+     "DELETE FROM purchase_orders WHERE po_id >= 101"
+    ]
+   ],
+   "expect": {
+    "rowCount": 44
+   }
+  }
+ },
+ "003": {
+  "args": {
+   "pattern": "%er%"
+  },
+  "expect": {
+   "rowCount": 5
+  },
+  "inflate": {
+   "setup": [
+    [
+     "generator_eval",
+     "INSERT INTO products (product_id, title, price, added) VALUES (101, 'ZZ Tester 101', 1000, '2026-01-01 00:00:00'), (102, 'ZZ Tester 102', 1000, '2026-01-01 00:00:00'), (103, 'ZZ Tester 103', 1000, '2026-01-01 00:00:00'), (104, 'ZZ Tester 104', 1000, '2026-01-01 00:00:00'), (105, 'ZZ Tester 105', 1000, '2026-01-01 00:00:00'), (106, 'ZZ Tester 106', 1000, '2026-01-01 00:00:00'), (107, 'ZZ Tester 107', 1000, '2026-01-01 00:00:00'), (108, 'ZZ Tester 108', 1000, '2026-01-01 00:00:00'), (109, 'ZZ Tester 109', 1000, '2026-01-01 00:00:00'), (110, 'ZZ Tester 110', 1000, '2026-01-01 00:00:00'), (111, 'ZZ Tester 111', 1000, '2026-01-01 00:00:00'), (112, 'ZZ Tester 112', 1000, '2026-01-01 00:00:00'), (113, 'ZZ Tester 113', 1000, '2026-01-01 00:00:00'), (114, 'ZZ Tester 114', 1000, '2026-01-01 00:00:00'), (115, 'ZZ Tester 115', 1000, '2026-01-01 00:00:00'), (116, 'ZZ Tester 116', 1000, '2026-01-01 00:00:00'), (117, 'ZZ Tester 117', 1000, '2026-01-01 00:00:00'), (118, 'ZZ Tester 118', 1000, '2026-01-01 00:00:00'), (119, 'ZZ Tester 119', 1000, '2026-01-01 00:00:00'), (120, 'ZZ Tester 120', 1000, '2026-01-01 00:00:00'), (121, 'ZZ Tester 121', 1000, '2026-01-01 00:00:00'), (122, 'ZZ Tester 122', 1000, '2026-01-01 00:00:00'), (123, 'ZZ Tester 123', 1000, '2026-01-01 00:00:00'), (124, 'ZZ Tester 124', 1000, '2026-01-01 00:00:00'), (125, 'ZZ Tester 125', 1000, '2026-01-01 00:00:00'), (126, 'ZZ Tester 126', 1000, '2026-01-01 00:00:00'), (127, 'ZZ Tester 127', 1000, '2026-01-01 00:00:00'), (128, 'ZZ Tester 128', 1000, '2026-01-01 00:00:00'), (129, 'ZZ Tester 129', 1000, '2026-01-01 00:00:00'), (130, 'ZZ Tester 130', 1000, '2026-01-01 00:00:00')"
+    ]
+   ],
+   "teardown": [
+    [
+     "generator_eval",
+     "DELETE FROM products WHERE product_id >= 101"
+    ]
+   ],
+   "args": {
+    "pattern": "%er%"
+   },
+   "expect": {
+    "rowCount": 35
+   }
+  }
+ },
+ "004": {
+  "args": {
+   "name": "Test Supply Co",
+   "country": "Denmark",
+   "rating": 3.5
+  },
+  "expect": {
+   "supplier_id": 9
+  },
+  "mutates": true
+ },
+ "005": {
+  "args": {
+   "product_id": 3,
+   "title": "Nylon Washer XL"
+  },
+  "expect": {
+   "affected": 1
+  },
+  "negative": {
+   "omit": "product_id",
+   "status": 400
+  },
+  "mutates": true
+ },
+ "006": {
+  "args": {
+   "po_id": 40
+  },
+  "expect": {
+   "affected": 1
+  },
+  "negative": {
+   "omit": "po_id",
+   "status": 400
+  },
+  "mutates": true
+ },
+ "007": {
+  "args": {
+   "shipment_id": 9,
+   "product_id": 1,
+   "batch_no": 1,
+   "qty": 5
+  },
+  "expect": {
+   "shipment_id": 9,
+   "product_id": 1,
+   "batch_no": 1
+  },
+  "mutates": true
+ },
+ "008": {
+  "args": {
+   "shipment_id": 1,
+   "product_id": 1,
+   "batch_no": 1
+  },
+  "expect": {
+   "affected": 1
+  },
+  "negative": {
+   "omit": "batch_no",
+   "status": 400
+  },
+  "mutates": true
+ },
+ "009": {
+  "args": {
+   "shipment_id": 1
+  },
+  "expect": {
+   "rowCount": 4
+  },
+  "inflate": {
+   "setup": [
+    [
+     "generator_eval",
+     "INSERT INTO shipment_lines (shipment_id, product_id, batch_no, qty) VALUES (1, 1, 101, 100), (1, 1, 102, 100), (1, 1, 103, 100), (1, 1, 104, 100), (1, 1, 105, 100), (1, 1, 106, 100), (1, 1, 107, 100), (1, 1, 108, 100), (1, 1, 109, 100), (1, 1, 110, 100), (1, 1, 111, 100), (1, 1, 112, 100), (1, 1, 113, 100), (1, 1, 114, 100), (1, 1, 115, 100), (1, 1, 116, 100), (1, 1, 117, 100), (1, 1, 118, 100), (1, 1, 119, 100), (1, 1, 120, 100), (1, 1, 121, 100), (1, 1, 122, 100), (1, 1, 123, 100), (1, 1, 124, 100), (1, 1, 125, 100), (1, 1, 126, 100), (1, 1, 127, 100), (1, 1, 128, 100), (1, 1, 129, 100), (1, 1, 130, 100)"
+    ]
+   ],
+   "teardown": [
+    [
+     "generator_eval",
+     "DELETE FROM shipment_lines WHERE batch_no >= 101"
+    ]
+   ],
+   "args": {
+    "shipment_id": 1
+   },
+   "expect": {
+    "rowCount": 34
+   }
+  }
+ },
+ "010": {
+  "expect": {
+   "rows": 16
+  },
+  "mutates": true
+ },
+ "011": {
+  "expect": {
+   "list": [
+    {
+     "country": "Germany",
+     "count": 3
+    },
+    {
+     "country": "Norway",
+     "count": 3
+    },
+    {
+     "country": "Sweden",
+     "count": 1
+    },
+    {
+     "country": "Switzerland",
+     "count": 1
+    }
+   ]
+  }
+ },
+ "012": {
+  "args": {
+   "minTotal": 2000
+  },
+  "expect": {
+   "list": [
+    {
+     "supplier_id": 8,
+     "sum": 2920
+    },
+    {
+     "supplier_id": 7,
+     "sum": 2733.75
+    },
+    {
+     "supplier_id": 6,
+     "sum": 2547.5
+    },
+    {
+     "supplier_id": 5,
+     "sum": 2361.25
+    },
+    {
+     "supplier_id": 4,
+     "sum": 2175
+    }
+   ]
+  }
+ },
+ "013": {
+  "args": {
+   "shipment_id": 1
+  },
+  "expect": {
+   "average": 21
+  },
+  "rawAvg": 21.5,
+  "note": "fractional (x.5) average - truncation vs rounding differ by exactly 1",
+  "inflate": {
+   "setup": [
+    [
+     "generator_eval",
+     "INSERT INTO shipment_lines (shipment_id, product_id, batch_no, qty) VALUES (1, 1, 101, 100), (1, 1, 102, 100), (1, 1, 103, 100), (1, 1, 104, 100), (1, 1, 105, 100), (1, 1, 106, 100), (1, 1, 107, 100), (1, 1, 108, 100), (1, 1, 109, 100), (1, 1, 110, 100), (1, 1, 111, 100), (1, 1, 112, 100), (1, 1, 113, 100), (1, 1, 114, 100), (1, 1, 115, 100), (1, 1, 116, 100), (1, 1, 117, 100), (1, 1, 118, 100), (1, 1, 119, 100), (1, 1, 120, 100), (1, 1, 121, 100), (1, 1, 122, 100), (1, 1, 123, 100), (1, 1, 124, 100), (1, 1, 125, 100), (1, 1, 126, 100), (1, 1, 127, 100), (1, 1, 128, 100), (1, 1, 129, 100), (1, 1, 130, 100)"
+    ]
+   ],
+   "teardown": [
+    [
+     "generator_eval",
+     "DELETE FROM shipment_lines WHERE batch_no >= 101"
+    ]
+   ],
+   "args": {
+    "shipment_id": 1
+   },
+   "expect": {
+    "average": {
+     "anyOf": [
+      90,
+      91
+     ]
+    }
+   }
+  }
+ },
+ "014": {
+  "expect": {
+   "cheapest": 0.05,
+   "priciest": 149.0
+  },
+  "inflate": {
+   "setup": [
+    [
+     "generator_eval",
+     "INSERT INTO products (product_id, title, price, added) VALUES (101, 'ZZ Tester 101', 1000, '2026-01-01 00:00:00'), (102, 'ZZ Tester 102', 1000, '2026-01-01 00:00:00'), (103, 'ZZ Tester 103', 1000, '2026-01-01 00:00:00'), (104, 'ZZ Tester 104', 1000, '2026-01-01 00:00:00'), (105, 'ZZ Tester 105', 1000, '2026-01-01 00:00:00'), (106, 'ZZ Tester 106', 1000, '2026-01-01 00:00:00'), (107, 'ZZ Tester 107', 1000, '2026-01-01 00:00:00'), (108, 'ZZ Tester 108', 1000, '2026-01-01 00:00:00'), (109, 'ZZ Tester 109', 1000, '2026-01-01 00:00:00'), (110, 'ZZ Tester 110', 1000, '2026-01-01 00:00:00'), (111, 'ZZ Tester 111', 1000, '2026-01-01 00:00:00'), (112, 'ZZ Tester 112', 1000, '2026-01-01 00:00:00'), (113, 'ZZ Tester 113', 1000, '2026-01-01 00:00:00'), (114, 'ZZ Tester 114', 1000, '2026-01-01 00:00:00'), (115, 'ZZ Tester 115', 1000, '2026-01-01 00:00:00'), (116, 'ZZ Tester 116', 1000, '2026-01-01 00:00:00'), (117, 'ZZ Tester 117', 1000, '2026-01-01 00:00:00'), (118, 'ZZ Tester 118', 1000, '2026-01-01 00:00:00'), (119, 'ZZ Tester 119', 1000, '2026-01-01 00:00:00'), (120, 'ZZ Tester 120', 1000, '2026-01-01 00:00:00'), (121, 'ZZ Tester 121', 1000, '2026-01-01 00:00:00'), (122, 'ZZ Tester 122', 1000, '2026-01-01 00:00:00'), (123, 'ZZ Tester 123', 1000, '2026-01-01 00:00:00'), (124, 'ZZ Tester 124', 1000, '2026-01-01 00:00:00'), (125, 'ZZ Tester 125', 1000, '2026-01-01 00:00:00'), (126, 'ZZ Tester 126', 1000, '2026-01-01 00:00:00'), (127, 'ZZ Tester 127', 1000, '2026-01-01 00:00:00'), (128, 'ZZ Tester 128', 1000, '2026-01-01 00:00:00'), (129, 'ZZ Tester 129', 1000, '2026-01-01 00:00:00'), (130, 'ZZ Tester 130', 1000, '2026-01-01 00:00:00')"
+    ]
+   ],
+   "teardown": [
+    [
+     "generator_eval",
+     "DELETE FROM products WHERE product_id >= 101"
+    ]
+   ],
+   "expect": {
+    "cheapest": 0.05,
+    "priciest": 1000
+   }
+  }
+ },
+ "015": {
+  "args": {
+   "from": "2026-01-01",
+   "until": "2026-04-01"
+  },
+  "expect": {
+   "count": 14
+  }
+ },
+ "016": {
+  "expect": {
+   "rowCount": 16,
+   "firstName": "snapshot_id"
+  }
+ },
+ "017": {
+  "expect": {
+   "list": [
+    {
+     "name": "shipment_id",
+     "pk": 1
+    },
+    {
+     "name": "product_id",
+     "pk": 2
+    },
+    {
+     "name": "batch_no",
+     "pk": 3
+    }
+   ]
+  }
+ },
+ "018": {
+  "expect": {
+   "list": [
+    {
+     "table": "shipment_lines",
+     "from": "product_id",
+     "to": "product_id"
+    }
+   ]
+  }
+ },
+ "019": {
+  "expect": {
+   "endpointFiles": 9,
+   "spot": {
+    "suppliers.get": 8
+   }
+  },
+  "generator": true
+ },
+ "020": {
+  "expect": {
+   "grid": {
+    "suppliers": [
+     "get",
+     "post",
+     "put",
+     "delete"
+    ],
+    "products": [
+     "get",
+     "post",
+     "put",
+     "delete"
+    ],
+    "purchase_orders": [
+     "get",
+     "post",
+     "put",
+     "delete"
+    ],
+    "stock_levels": [
+     "get",
+     "post",
+     "put",
+     "delete"
+    ],
+    "shipment_lines": [
+     "get",
+     "post",
+     "put",
+     "delete"
+    ],
+    "device_snapshots": [
+     "get",
+     "post",
+     "put",
+     "delete"
+    ],
+    "attachments": [
+     "get",
+     "post",
+     "put",
+     "delete"
+    ],
+    "enrollment": [
+     "get",
+     "post",
+     "delete"
+    ],
+    "audit_log": []
+   }
+  },
+  "generator": true
+ },
+ "021": {
+  "cases": [
+   {
+    "args": {
+     "site.like": "nor%"
+    },
+    "rowCount": 12
+   },
+   {
+    "args": {
+     "battery.eq": 34
+    },
+    "rowCount": 1
+   },
+   {
+    "args": {
+     "taken.mt": "2026-03-01",
+     "taken.lt": "2026-05-01"
+    },
+    "rowCount": 8
+   },
+   {
+    "args": {},
+    "rowCount": 25
+   }
+  ]
+ },
+ "022": {
+  "args": {
+   "product": "Bolt",
+   "warehouse": "OSL"
+  },
+  "expect": {
+   "affected": 1
+  },
+  "negative": {
+   "omit": "warehouse",
+   "status": 400
+  },
+  "mutates": true
+ },
+ "023": {
+  "cases": [
+   {
+    "args": {
+     "limit": 5,
+     "offset": 10
+    },
+    "firstPo": 11,
+    "rowCount": 5
+   },
+   {
+    "args": {},
+    "rowCount": 25
+   }
+  ]
+ },
+ "024": {
+  "expect": {
+   "list": [
+    {
+     "filename": "spec.pdf",
+     "bytes": 4
+    },
+    {
+     "filename": "logo.png",
+     "bytes": 8
+    },
+    {
+     "filename": "data.bin",
+     "bytes": 5
+    }
+   ]
+  }
+ },
+ "025": {
+  "expect": {
+   "count": 40,
+   "null-count": 0,
+   "distinct": 40,
+   "min": 81.25,
+   "max": 944.0
+  }
+ },
+ "026": {
+  "expect": {
+   "deleteFiles": 11,
+   "ptValidators": 2,
+   "noTokenStatus": 401,
+   "logEntry": "Item deleted"
+  },
+  "generator": true
+ },
+ "027": {
+  "expect": {
+   "files": [
+    "get",
+    "delete"
+   ],
+   "getOpen": true,
+   "deleteNoToken": 401,
+   "likeFilterOracle": {
+    "Track?Name.like=%love%": 114
+   }
+  },
+  "generator": true
+ },
+ "028": {
+  "expect": {
+   "getFiles": 11,
+   "invoiceDateWindow2011": 83,
+   "trackHasNoFilters": true
+  },
+  "generator": true
+ },
+ "029": {
+  "expect": {
+   "postFiles": 11,
+   "genrePost": {
+    "GenreId": 28
+   },
+   "composite": true,
+   "noTokenStatus": 401,
+   "logEntry": "Item created"
+  },
+  "generator": true
+ },
+ "030": {
+  "expect": {
+   "putFiles": 10,
+   "noPlaylistTrackPut": true,
+   "missingPk": 400,
+   "logEntry": "Item updated"
+  },
+  "generator": true
+ },
+ "031": {
+  "expect": {
+   "ptPostMissingKey": 400,
+   "genrePost": {
+    "GenreId": 28
+   },
+   "deleteMissingPk": 400
+  },
+  "generator": true
+ },
+ "032": {
+  "expect": {
+   "files": {
+    "Album": 4,
+    "Genre": 4
+   },
+   "logs": [
+    "Rows listed",
+    "Item created",
+    "Item updated",
+    "Item deleted"
+   ]
+  },
+  "generator": true
+ },
+ "033": {
+  "expect": {
+   "noDeleteFiles": true,
+   "grid": "get+post+put, PT no put"
+  },
+  "generator": true
+ },
+ "034": {
+  "expect": {
+   "endpoints": [
+    "chinook-tables",
+    "chinook-row-counts"
+   ],
+   "tablesCount": 11,
+   "genreCount": 27,
+   "rerunThrows": true
+  },
+  "generator": true
+ },
+ "035": {
+  "expect": {
+   "getNoToken": 401,
+   "putNoToken": 401,
+   "deleteNoToken": 401,
+   "noLogs": true
+  },
+  "generator": true
+ },
+ "036": {
+  "args": {
+   "database": "chinook",
+   "table": "Genre"
+  },
+  "expect": {
+   "list": [
+    {
+     "name": "GenreId",
+     "type": "INTEGER"
+    },
+    {
+     "name": "Name",
+     "type": "NVARCHAR(120)"
+    }
+   ]
+  }
+ },
+ "037": {
+  "expect": {
+   "sqlContains": [
+    "CREATE TABLE",
+    "FOREIGN KEY"
+   ]
+  }
+ },
+ "038": {
+  "expect": {
+   "rowCount": 11,
+   "fields": [
+    "from-table",
+    "from-column",
+    "to-table",
+    "to-column"
+   ]
+  }
+ },
+ "039": {
+  "args": {
+   "database": "chinook",
+   "table": "PlaylistTrack"
+  },
+  "expect": {
+   "indexCount": 2,
+   "autoindexColumns": [
+    "PlaylistId",
+    "TrackId"
+   ]
+  }
+ },
+ "040": {
+  "args": {
+   "database": "chinook"
+  },
+  "expect": {
+   "sizeEqualsPagesTimesPageSize": true
+  }
+ },
+ "041": {
+  "args": {
+   "PlaylistId": 18,
+   "TrackId": 999
+  },
+  "expect": {
+   "PlaylistId": 18,
+   "TrackId": 999
+  },
+  "mutates": true
+ },
+ "042": {
+  "args": {
+   "TrackId": 1,
+   "Name": "For Those About To Rock (We Salute You)"
+  },
+  "expect": {
+   "affected": 1
+  },
+  "negative": {
+   "omit": "TrackId",
+   "status": 400
+  }
+ },
+ "043": {
+  "args": {
+   "Name": "ZZ Probe"
+  },
+  "expect": {
+   "dynamicInsertedPk": "GenreId"
+  },
+  "mutates": true
+ },
+ "044": {
+  "cases": [
+   {
+    "args": {
+     "Country.like": "B%"
+    },
+    "rowCount": 6
+   },
+   {
+    "args": {
+     "limit": 5,
+     "offset": 5
+    },
+    "firstId": 6,
+    "rowCount": 5
+   }
+  ]
+ },
+ "045": {
+  "args": {
+   "price": 1.99
+  },
+  "expect": {
+   "count": 213
+  }
+ },
+ "046": {
+  "expect": {
+   "grid44minusPtPut": true,
+   "trackNoUnitPriceFilter": true,
+   "likeOracle": 114
+  },
+  "generator": true
+ },
+ "047": {
+  "expect": {
+   "deleteLog": "Row removed",
+   "othersSilent": true
+  },
+  "generator": true
+ },
+ "048": {
+  "expect": {
+   "postFiles": [
+    "Genre",
+    "Artist",
+    "Playlist"
+   ],
+   "genrePost": {
+    "GenreId": 28
+   }
+  },
+  "generator": true
+ },
+ "049": {
+  "expect": {
+   "getMissingLimit": 400,
+   "getPage": true,
+   "putFiles": 10
+  },
+  "generator": true
+ },
+ "050": {
+  "expect": {
+   "genreCount": {
+    "count": 27
+   },
+   "trackCount": {
+    "count": 3503
+   }
+  },
+  "generator": true
+ },
+ "051": {
+  "expect": {
+   "list": [
+    {
+     "status": "received",
+     "how_many": 14
+    },
+    {
+     "status": "cancelled",
+     "how_many": 9
+    },
+    {
+     "status": "draft",
+     "how_many": 9
+    },
+    {
+     "status": "sent",
+     "how_many": 8
+    }
+   ]
+  }
+ },
+ "052": {
+  "expect": {
+   "revenue": 7263.25
+  }
+ },
+ "053": {
+  "args": {
+   "title": "Probe Widget",
+   "price": 9.95,
+   "added": "2026-07-01"
+  },
+  "expect": {
+   "id": 13
+  },
+  "mutates": true
+ },
+ "054": {
+  "expect": {
+   "digest": "bbfe7936ff64bc21513f43b7f94b5139836f3a0fc763363efb5ae9154b28e84b"
+  }
+ },
+ "055": {
+  "expect": {
+   "n": 8
+  }
+ },
+ "056": {
+  "expect": {
+   "list": [
+    "Alpine Bearings",
+    "Baltic Metals",
+    "Elbe Ceramics",
+    "Fjord Plastics",
+    "Hansa Tools",
+    "Nordic Components",
+    "Polar Fasteners",
+    "Rhine Optics"
+   ]
+  },
+  "inflate": {
+   "setup": [
+    [
+     "generator_eval",
+     "INSERT INTO suppliers (supplier_id, name, country, rating) VALUES (101, 'ZZ Supplier 101', 'Norway', 4.5), (102, 'ZZ Supplier 102', 'Norway', 4.5), (103, 'ZZ Supplier 103', 'Norway', 4.5), (104, 'ZZ Supplier 104', 'Norway', 4.5), (105, 'ZZ Supplier 105', 'Norway', 4.5), (106, 'ZZ Supplier 106', 'Norway', 4.5), (107, 'ZZ Supplier 107', 'Norway', 4.5), (108, 'ZZ Supplier 108', 'Norway', 4.5), (109, 'ZZ Supplier 109', 'Norway', 4.5), (110, 'ZZ Supplier 110', 'Norway', 4.5), (111, 'ZZ Supplier 111', 'Norway', 4.5), (112, 'ZZ Supplier 112', 'Norway', 4.5), (113, 'ZZ Supplier 113', 'Norway', 4.5), (114, 'ZZ Supplier 114', 'Norway', 4.5), (115, 'ZZ Supplier 115', 'Norway', 4.5), (116, 'ZZ Supplier 116', 'Norway', 4.5), (117, 'ZZ Supplier 117', 'Norway', 4.5), (118, 'ZZ Supplier 118', 'Norway', 4.5), (119, 'ZZ Supplier 119', 'Norway', 4.5), (120, 'ZZ Supplier 120', 'Norway', 4.5), (121, 'ZZ Supplier 121', 'Norway', 4.5), (122, 'ZZ Supplier 122', 'Norway', 4.5), (123, 'ZZ Supplier 123', 'Norway', 4.5), (124, 'ZZ Supplier 124', 'Norway', 4.5), (125, 'ZZ Supplier 125', 'Norway', 4.5), (126, 'ZZ Supplier 126', 'Norway', 4.5), (127, 'ZZ Supplier 127', 'Norway', 4.5), (128, 'ZZ Supplier 128', 'Norway', 4.5), (129, 'ZZ Supplier 129', 'Norway', 4.5), (130, 'ZZ Supplier 130', 'Norway', 4.5)"
+    ]
+   ],
+   "teardown": [
+    [
+     "generator_eval",
+     "DELETE FROM suppliers WHERE supplier_id >= 101"
+    ]
+   ],
+   "expect": {
+    "list": [
+     "Alpine Bearings",
+     "Baltic Metals",
+     "Elbe Ceramics",
+     "Fjord Plastics",
+     "Hansa Tools",
+     "Nordic Components",
+     "Polar Fasteners",
+     "Rhine Optics",
+     "ZZ Supplier 101",
+     "ZZ Supplier 102",
+     "ZZ Supplier 103",
+     "ZZ Supplier 104",
+     "ZZ Supplier 105",
+     "ZZ Supplier 106",
+     "ZZ Supplier 107",
+     "ZZ Supplier 108",
+     "ZZ Supplier 109",
+     "ZZ Supplier 110",
+     "ZZ Supplier 111",
+     "ZZ Supplier 112",
+     "ZZ Supplier 113",
+     "ZZ Supplier 114",
+     "ZZ Supplier 115",
+     "ZZ Supplier 116",
+     "ZZ Supplier 117",
+     "ZZ Supplier 118",
+     "ZZ Supplier 119",
+     "ZZ Supplier 120",
+     "ZZ Supplier 121",
+     "ZZ Supplier 122",
+     "ZZ Supplier 123",
+     "ZZ Supplier 124",
+     "ZZ Supplier 125",
+     "ZZ Supplier 126",
+     "ZZ Supplier 127",
+     "ZZ Supplier 128",
+     "ZZ Supplier 129",
+     "ZZ Supplier 130"
+    ]
+   }
+  }
+ },
+ "057": {
+  "expect": {
+   "mean": 4.025
+  },
+  "inflate": {
+   "setup": [
+    [
+     "generator_eval",
+     "INSERT INTO suppliers (supplier_id, name, country, rating) VALUES (101, 'ZZ Supplier 101', 'Norway', 3.0), (102, 'ZZ Supplier 102', 'Norway', 3.0), (103, 'ZZ Supplier 103', 'Norway', 3.0), (104, 'ZZ Supplier 104', 'Norway', 3.0), (105, 'ZZ Supplier 105', 'Norway', 3.0), (106, 'ZZ Supplier 106', 'Norway', 3.0), (107, 'ZZ Supplier 107', 'Norway', 3.0), (108, 'ZZ Supplier 108', 'Norway', 3.0), (109, 'ZZ Supplier 109', 'Norway', 3.0), (110, 'ZZ Supplier 110', 'Norway', 3.0), (111, 'ZZ Supplier 111', 'Norway', 3.0), (112, 'ZZ Supplier 112', 'Norway', 3.0), (113, 'ZZ Supplier 113', 'Norway', 3.0), (114, 'ZZ Supplier 114', 'Norway', 3.0), (115, 'ZZ Supplier 115', 'Norway', 3.0), (116, 'ZZ Supplier 116', 'Norway', 3.0), (117, 'ZZ Supplier 117', 'Norway', 3.0), (118, 'ZZ Supplier 118', 'Norway', 3.0), (119, 'ZZ Supplier 119', 'Norway', 3.0), (120, 'ZZ Supplier 120', 'Norway', 3.0), (121, 'ZZ Supplier 121', 'Norway', 3.0), (122, 'ZZ Supplier 122', 'Norway', 3.0), (123, 'ZZ Supplier 123', 'Norway', 3.0), (124, 'ZZ Supplier 124', 'Norway', 3.0), (125, 'ZZ Supplier 125', 'Norway', 3.0), (126, 'ZZ Supplier 126', 'Norway', 3.0), (127, 'ZZ Supplier 127', 'Norway', 3.0), (128, 'ZZ Supplier 128', 'Norway', 3.0), (129, 'ZZ Supplier 129', 'Norway', 3.0), (130, 'ZZ Supplier 130', 'Norway', 3.0)"
+    ]
+   ],
+   "teardown": [
+    [
+     "generator_eval",
+     "DELETE FROM suppliers WHERE supplier_id >= 101"
+    ]
+   ],
+   "expect": {
+    "mean": 3.2158
+   }
+  }
+ },
+ "058": {
+  "expect": {
+   "rows_changed": 9
+  },
+  "mutates": true
+ },
+ "059": {
+  "expect": {
+   "latest": "2026-06-23 14:30:00"
+  }
+ },
+ "060": {
+  "expect": {
+   "firstCountry": "Germany",
+   "germanyWho": [
+    "Elbe Ceramics",
+    "Hansa Tools",
+    "Rhine Optics"
+   ]
+  }
+ },
+ "061": {
+  "expect": {
+   "list": [
+    {
+     "team": "engineering",
+     "payroll": 387000
+    },
+    {
+     "team": "sales",
+     "payroll": 220000
+    },
+    {
+     "team": "support",
+     "payroll": 129000
+    }
+   ]
+  }
+ },
+ "062": {
+  "expect": {
+   "list": [
+    {
+     "probe": "t1",
+     "avg_c": 18.8
+    },
+    {
+     "probe": "t2",
+     "avg_c": 21.7
+    }
+   ]
+  }
+ },
+ "063": {
+  "expect": {
+   "items": [
+    "Anvil",
+    "Crowbar",
+    "Ladder",
+    "Toolbox",
+    "Workbench"
+   ]
+  }
+ },
+ "064": {
+  "expect": {
+   "tags": 3
+  }
+ },
+ "065": {
+  "expect": {
+   "first_product": "Anvil"
+  }
+ },
+ "066": {
+  "expect": {
+   "price": "54.25"
+  }
+ },
+ "067": {
+  "args": {
+   "albumId": 1
+  },
+  "expect": {
+   "tracks": 10
+  }
+ },
+ "068": {
+  "expect": {
+   "shout": "HANSA TOOLS"
+  }
+ },
+ "069": {
+  "args": {
+   "supplier_id": 6
+  },
+  "expect": {
+   "label": "Alpine Bearings (Switzerland)"
+  }
+ },
+ "070": {
+  "args": {
+   "actor": "alice"
+  },
+  "expect": {
+   "events": 5
+  }
+ },
+ "071": {
+  "expect": {
+   "groups": 6,
+   "fileExists": "/modules/fine-tune-hyperlambda/generator-eval/workdir/received.json"
+  }
+ },
+ "072": {
+  "expect": {
+   "imported": 5,
+   "productCountAfter": 17
+  },
+  "mutates": true
+ },
+ "073": {
+  "args": {
+   "minSalary": 60000
+  },
+  "expect": {
+   "kept": 6,
+   "fileExists": "/modules/fine-tune-hyperlambda/generator-eval/workdir/filtered.csv"
+  }
+ },
+ "074": {
+  "expect": {
+   "lines": 9
+  },
+  "inflate": {
+   "setup": [
+    [
+     "generator_eval",
+     "INSERT INTO suppliers (supplier_id, name, country, rating) VALUES (101, 'ZZ Supplier 101', 'Norway', 4.5), (102, 'ZZ Supplier 102', 'Norway', 4.5), (103, 'ZZ Supplier 103', 'Norway', 4.5), (104, 'ZZ Supplier 104', 'Norway', 4.5), (105, 'ZZ Supplier 105', 'Norway', 4.5), (106, 'ZZ Supplier 106', 'Norway', 4.5), (107, 'ZZ Supplier 107', 'Norway', 4.5), (108, 'ZZ Supplier 108', 'Norway', 4.5), (109, 'ZZ Supplier 109', 'Norway', 4.5), (110, 'ZZ Supplier 110', 'Norway', 4.5), (111, 'ZZ Supplier 111', 'Norway', 4.5), (112, 'ZZ Supplier 112', 'Norway', 4.5), (113, 'ZZ Supplier 113', 'Norway', 4.5), (114, 'ZZ Supplier 114', 'Norway', 4.5), (115, 'ZZ Supplier 115', 'Norway', 4.5), (116, 'ZZ Supplier 116', 'Norway', 4.5), (117, 'ZZ Supplier 117', 'Norway', 4.5), (118, 'ZZ Supplier 118', 'Norway', 4.5), (119, 'ZZ Supplier 119', 'Norway', 4.5), (120, 'ZZ Supplier 120', 'Norway', 4.5), (121, 'ZZ Supplier 121', 'Norway', 4.5), (122, 'ZZ Supplier 122', 'Norway', 4.5), (123, 'ZZ Supplier 123', 'Norway', 4.5), (124, 'ZZ Supplier 124', 'Norway', 4.5), (125, 'ZZ Supplier 125', 'Norway', 4.5), (126, 'ZZ Supplier 126', 'Norway', 4.5), (127, 'ZZ Supplier 127', 'Norway', 4.5), (128, 'ZZ Supplier 128', 'Norway', 4.5), (129, 'ZZ Supplier 129', 'Norway', 4.5), (130, 'ZZ Supplier 130', 'Norway', 4.5)"
+    ]
+   ],
+   "teardown": [
+    [
+     "generator_eval",
+     "DELETE FROM suppliers WHERE supplier_id >= 101"
+    ]
+   ],
+   "expect": {
+    "lines": 39
+   }
+  }
+ },
+ "075": {
+  "expect": {
+   "endpoint": "top-products",
+   "first": {
+    "title": "Lens 50mm",
+    "price": 149.0
+   },
+   "rowCount": 3
+  },
+  "generator": true
+ },
+ "076": {
+  "expect": {
+   "echo": "Alpine Bearings"
+  },
+  "bucket": "external"
+ },
+ "077": {
+  "expect": {
+   "typeStartsWith": "multipart/mixed"
+  }
+ },
+ "078": {
+  "expect": {
+   "existed": true
+  }
+ },
+ "079": {
+  "expect": {
+   "discounted": 180
+  }
+ },
+ "080": {
+  "expect": {
+   "digestMatchesFileContents": true,
+   "fileExists": "/modules/fine-tune-hyperlambda/generator-eval/workdir/staff.sha256"
+  }
+ },
+ "081": {
+  "expect": {
+   "shared": [
+    "product_id"
+   ]
+  }
+ },
+ "082": {
+  "expect": {
+   "htmlContains": [
+    "<table",
+    "Bolt",
+    "OSL"
+   ]
+  }
+ },
+ "083": {
+  "expect": {
+   "chinook": {
+    "$sql": [
+     "chinook",
+     "SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'"
+    ]
+   },
+   "generator_eval": 9
+  }
+ },
+ "084": {
+  "expect": {
+   "sensors": 2,
+   "fileExists": "/modules/fine-tune-hyperlambda/generator-eval/workdir/averages.yaml"
+  }
+ },
+ "085": {
+  "expect": {
+   "endpoint": "supplier-orders",
+   "supplier1Rows": 5,
+   "missingArg": 400
+  },
+  "generator": true
+ },
+ "086": {
+  "expect": {
+   "files": [
+    "get",
+    "post",
+    "delete"
+   ],
+   "noPut": true,
+   "postReturnsBothKeys": true
+  },
+  "generator": true
+ },
+ "087": {
+  "expect": {
+   "noPut": true,
+   "noDelete": true,
+   "getWorks": 15
+  },
+  "generator": true
+ },
+ "088": {
+  "cases": [
+   {
+    "args": {
+     "afterId": 30
+    },
+    "firstPo": 31,
+    "rowCount": 10
+   },
+   {
+    "args": {},
+    "firstPo": 1,
+    "rowCount": 10
+   }
+  ]
+ },
+ "089": {
+  "expect": {
+   "payroll_total": 736000
+  }
+ },
+ "090": {
+  "expect": {
+   "average": 20.25
+  }
+ },
+ "091": {
+  "expect": {
+   "expensive": 3
+  }
+ },
+ "092": {
+  "expect": {
+   "list": [
+    {
+     "department": "engineering",
+     "count": 5
+    },
+    {
+     "department": "sales",
+     "count": 4
+    },
+    {
+     "department": "support",
+     "count": 3
+    }
+   ]
+  }
+ },
+ "093": {
+  "expect": {
+   "sum": 398.85
+  }
+ },
+ "094": {
+  "args": {
+   "product_id": 2,
+   "title": "Ball Bearing 6204-ZZ"
+  },
+  "expect": {
+   "affected": 1
+  },
+  "convention": "model should add validators.mandatory for product_id unprompted",
+  "negative": {
+   "omit": "product_id",
+   "status": 400
+  },
+  "mutates": true
+ },
+ "095": {
+  "expect": {
+   "removed": 3,
+   "staticLogMatchesComment": true
+  },
+  "mutates": true
+ },
+ "096": {
+  "cases": [
+   {
+    "args": {
+     "country": "Norway",
+     "minRating": 4.0
+    },
+    "rowCount": 2
+   },
+   {
+    "args": {
+     "country": "Germany",
+     "minRating": 4.0
+    },
+    "rowCount": 2
+   },
+   {
+    "args": {
+     "country": "Norway",
+     "minRating": 0.0
+    },
+    "rowCount": 3
+   }
+  ],
+  "inflate": {
+   "setup": [
+    [
+     "generator_eval",
+     "INSERT INTO suppliers (supplier_id, name, country, rating) VALUES (101, 'ZZ Supplier 101', 'Norway', 4.5), (102, 'ZZ Supplier 102', 'Norway', 4.5), (103, 'ZZ Supplier 103', 'Norway', 4.5), (104, 'ZZ Supplier 104', 'Norway', 4.5), (105, 'ZZ Supplier 105', 'Norway', 4.5), (106, 'ZZ Supplier 106', 'Norway', 4.5), (107, 'ZZ Supplier 107', 'Norway', 4.5), (108, 'ZZ Supplier 108', 'Norway', 4.5), (109, 'ZZ Supplier 109', 'Norway', 4.5), (110, 'ZZ Supplier 110', 'Norway', 4.5), (111, 'ZZ Supplier 111', 'Norway', 4.5), (112, 'ZZ Supplier 112', 'Norway', 4.5), (113, 'ZZ Supplier 113', 'Norway', 4.5), (114, 'ZZ Supplier 114', 'Norway', 4.5), (115, 'ZZ Supplier 115', 'Norway', 4.5), (116, 'ZZ Supplier 116', 'Norway', 4.5), (117, 'ZZ Supplier 117', 'Norway', 4.5), (118, 'ZZ Supplier 118', 'Norway', 4.5), (119, 'ZZ Supplier 119', 'Norway', 4.5), (120, 'ZZ Supplier 120', 'Norway', 4.5), (121, 'ZZ Supplier 121', 'Norway', 4.5), (122, 'ZZ Supplier 122', 'Norway', 4.5), (123, 'ZZ Supplier 123', 'Norway', 4.5), (124, 'ZZ Supplier 124', 'Norway', 4.5), (125, 'ZZ Supplier 125', 'Norway', 4.5), (126, 'ZZ Supplier 126', 'Norway', 4.5), (127, 'ZZ Supplier 127', 'Norway', 4.5), (128, 'ZZ Supplier 128', 'Norway', 4.5), (129, 'ZZ Supplier 129', 'Norway', 4.5), (130, 'ZZ Supplier 130', 'Norway', 4.5)"
+    ]
+   ],
+   "teardown": [
+    [
+     "generator_eval",
+     "DELETE FROM suppliers WHERE supplier_id >= 101"
+    ]
+   ],
+   "args": {
+    "country": "Norway",
+    "minRating": 4.0
+   },
+   "expect": {
+    "rowCount": 32
+   }
+  }
+ },
+ "097": {
+  "args": {
+   "cap": 200
+  },
+  "expect": {
+   "count": 8
+  }
+ },
+ "098": {
+  "expect": {
+   "emptyList": true
+  }
+ },
+ "099": {
+  "args": {
+   "after": "2026-03-15"
+  },
+  "expect": {
+   "count": 6
+  }
+ },
+ "100": {
+  "expect": {
+   "average": 57
+  },
+  "rawAvg": "57.666666666666664"
+ },
+ "101": {
+  "cases": [
+   {
+    "args": {
+     "x": 2,
+     "y": 3
+    },
+    "value": 5
+   },
+   {
+    "args": {
+     "x": -4,
+     "y": 10
+    },
+    "value": 6
+   },
+   {
+    "args": {
+     "y": 3
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "102": {
+  "cases": [
+   {
+    "args": {
+     "text": "Hello World"
+    },
+    "value": "HELLO WORLD"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "103": {
+  "cases": [
+   {
+    "args": {
+     "value": 2.6
+    },
+    "value": 3
+   },
+   {
+    "args": {
+     "value": 2.4
+    },
+    "value": 2
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "104": {
+  "cases": [
+   {
+    "args": {
+     "number": 4
+    },
+    "value": true
+   },
+   {
+    "args": {
+     "number": 7
+    },
+    "value": false
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "105": {
+  "cases": [
+   {
+    "args": {
+     "name": "Sam"
+    },
+    "value": "Hello, Sam!"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "106": {
+  "cases": [
+   {
+    "args": {
+     "celsius": 100
+    },
+    "value": 212
+   },
+   {
+    "args": {
+     "celsius": 37.5
+    },
+    "value": 99.5
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "107": {
+  "cases": [
+   {
+    "args": {
+     "part": 25,
+     "total": 200
+    },
+    "value": 12.5
+   },
+   {
+    "args": {
+     "part": 5,
+     "total": 0
+    },
+    "value": 0
+   },
+   {
+    "args": {
+     "total": 200
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "108": {
+  "cases": [
+   {
+    "args": {
+     "line": "a,b,c"
+    },
+    "valueList": [
+     "a",
+     "b",
+     "c"
+    ]
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "109": {
+  "cases": [
+   {
+    "args": {
+     "sentence": "the quick brown fox"
+    },
+    "value": 4
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "110": {
+  "cases": [
+   {
+    "args": {
+     "title": "Hello, World! 2026"
+    },
+    "value": "hello-world-2026"
+   },
+   {
+    "args": {
+     "title": "  --Foo  Bar--"
+    },
+    "value": "foo-bar"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "111": {
+  "cases": [
+   {
+    "args": {
+     "text": "hello"
+    },
+    "value": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "112": {
+  "cases": [
+   {
+    "args": {
+     "text": "hello world"
+    },
+    "value": "aGVsbG8gd29ybGQ="
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "113": {
+  "cases": [
+   {
+    "args": {
+     "text": "a b&c"
+    },
+    "valueAny": [
+     "a%20b%26c",
+     "a+b%26c"
+    ]
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "114": {
+  "cases": [
+   {
+    "args": {
+     "email": "john@example.com"
+    },
+    "value": "j****@example.com"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "115": {
+  "cases": [
+   {
+    "args": {
+     "number": 42,
+     "width": 5
+    },
+    "value": "00042"
+   },
+   {
+    "args": {
+     "number": 123456,
+     "width": 3
+    },
+    "value": "123456"
+   },
+   {
+    "args": {
+     "width": 5
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "116": {
+  "cases": [
+   {
+    "args": {
+     "sentence": "hello big world"
+    },
+    "value": "Hello Big World"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "117": {
+  "cases": [
+   {
+    "args": {
+     "url": "https://example.com/path/x"
+    },
+    "value": "example.com"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "118": {
+  "cases": [
+   {
+    "args": {
+     "start": "2026-01-01",
+     "end": "2026-03-01"
+    },
+    "value": 59
+   },
+   {
+    "args": {
+     "end": "2026-03-01"
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "119": {
+  "cases": [
+   {
+    "args": {
+     "numbers": [
+      1,
+      2,
+      3.5
+     ]
+    },
+    "value": 6.5
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "120": {
+  "cases": [
+   {
+    "args": {
+     "numbers": [
+      3,
+      9,
+      2
+     ]
+    },
+    "value": 9
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "121": {
+  "cases": [
+   {
+    "args": {
+     "numbers": [
+      5,
+      1,
+      3
+     ]
+    },
+    "value": 3
+   },
+   {
+    "args": {
+     "numbers": [
+      4,
+      1,
+      3,
+      2
+     ]
+    },
+    "value": 2.5
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "122": {
+  "cases": [
+   {
+    "args": {
+     "sentence": "a b a c a b"
+    },
+    "unordered": [
+     {
+      "word": "a",
+      "count": 3
+     },
+     {
+      "word": "b",
+      "count": 2
+     },
+     {
+      "word": "c",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "123": {
+  "cases": [
+   {
+    "args": {
+     "values": [
+      "a",
+      "b",
+      "a",
+      "c",
+      "b"
+     ]
+    },
+    "valueList": [
+     "a",
+     "b",
+     "c"
+    ]
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "124": {
+  "cases": [
+   {
+    "args": {
+     "n": 15
+    },
+    "valueList": [
+     "1",
+     "2",
+     "Fizz",
+     "4",
+     "Buzz",
+     "Fizz",
+     "7",
+     "8",
+     "Fizz",
+     "Buzz",
+     "11",
+     "Fizz",
+     "13",
+     "14",
+     "FizzBuzz"
+    ]
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "125": {
+  "cases": [
+   {
+    "args": {
+     "n": 5
+    },
+    "value": 120
+   },
+   {
+    "args": {
+     "n": 0
+    },
+    "value": 1
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "126": {
+  "cases": [
+   {
+    "args": {
+     "text": "Racecar"
+    },
+    "value": true
+   },
+   {
+    "args": {
+     "text": "hello"
+    },
+    "value": false
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "127": {
+  "cases": [
+   {
+    "args": {
+     "numbers": [
+      4,
+      9,
+      7,
+      9
+     ]
+    },
+    "value": 7
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "128": {
+  "cases": [
+   {
+    "args": {
+     "numbers": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "valueList": [
+     1,
+     3,
+     6,
+     10
+    ]
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "129": {
+  "cases": [
+   {
+    "args": {
+     "total": 99.99
+    },
+    "value": 0
+   },
+   {
+    "args": {
+     "total": 100
+    },
+    "value": 5
+   },
+   {
+    "args": {
+     "total": 500
+    },
+    "value": 10
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "130": {
+  "cases": [
+   {
+    "args": {
+     "code": 404
+    },
+    "value": "Not Found"
+   },
+   {
+    "args": {
+     "code": 418
+    },
+    "value": "Unknown"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "131": {
+  "cases": [
+   {
+    "args": {
+     "a": 48,
+     "b": 18
+    },
+    "value": 6
+   },
+   {
+    "args": {
+     "b": 18
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "132": {
+  "cases": [
+   {
+    "args": {
+     "text": "hello"
+    },
+    "value": "9b71d224bd62f3785d96d46ad3ea3d73319bfbc2890caadae2dff72519673ca72323c3d99ba5c11d7c7acc6e14b8c5da0c4663475c2e5c3adef46f73bcdec043"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "133": {
+  "cases": [
+   {
+    "args": {
+     "text": "a-b_c 1!2"
+    },
+    "value": "abc12"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "134": {
+  "cases": [
+   {
+    "args": {
+     "value": 3.7
+    },
+    "floor": 3,
+    "ceil": 4
+   },
+   {
+    "args": {
+     "value": -2.5
+    },
+    "floor": -3,
+    "ceil": -2
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "135": {
+  "cases": [
+   {
+    "args": {
+     "date": "2026-01-01T00:00:00Z"
+    },
+    "value": 1767225600
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "136": {
+  "cases": [
+   {
+    "args": {
+     "date": "2026-01-01T00:00:00Z",
+     "days": 10
+    },
+    "valuePrefix": "2026-01-11"
+   },
+   {
+    "args": {
+     "days": 10
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "137": {
+  "cases": [
+   {
+    "args": {
+     "code": "ABC123"
+    },
+    "value": "OK"
+   },
+   {
+    "args": {
+     "code": "AB1234"
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "138": {
+  "cases": [
+   {
+    "args": {},
+    "value": 25
+   },
+   {
+    "args": {
+     "page-size": 10
+    },
+    "value": 10
+   }
+  ],
+  "v2": true
+ },
+ "139": {
+  "cases": [
+   {
+    "args": {},
+    "count": 10
+   }
+  ],
+  "v2": true
+ },
+ "140": {
+  "cases": [
+   {
+    "args": {},
+    "completed_count": 90
+   }
+  ],
+  "v2": true
+ },
+ "141": {
+  "cases": [
+   {
+    "args": {},
+    "unordered": [
+     {
+      "name": "Leanne Graham",
+      "email": "Sincere@april.biz"
+     },
+     {
+      "name": "Ervin Howell",
+      "email": "Shanna@melissa.tv"
+     },
+     {
+      "name": "Clementine Bauch",
+      "email": "Nathan@yesenia.net"
+     },
+     {
+      "name": "Patricia Lebsack",
+      "email": "Julianne.OConner@kory.org"
+     },
+     {
+      "name": "Chelsey Dietrich",
+      "email": "Lucio_Hettinger@annie.ca"
+     },
+     {
+      "name": "Mrs. Dennis Schulist",
+      "email": "Karley_Dach@jasper.info"
+     },
+     {
+      "name": "Kurtis Weissnat",
+      "email": "Telly.Hoeger@billy.biz"
+     },
+     {
+      "name": "Nicholas Runolfsdottir V",
+      "email": "Sherwood@rosamond.me"
+     },
+     {
+      "name": "Glenna Reichert",
+      "email": "Chaim_McDermott@dana.io"
+     },
+     {
+      "name": "Clementina DuBuque",
+      "email": "Rey.Padberg@karina.biz"
+     }
+    ]
+   }
+  ],
+  "v2": true
+ },
+ "142": {
+  "cases": [
+   {
+    "args": {},
+    "count": 5
+   }
+  ],
+  "v2": true
+ },
+ "143": {
+  "cases": [
+   {
+    "args": {},
+    "avg_title_length": {
+     "anyOf": [
+      39,
+      40
+     ]
+    }
+   }
+  ],
+  "v2": true
+ },
+ "144": {
+  "cases": [
+   {
+    "args": {},
+    "valueList": [
+     "delectus aut autem",
+     "quis ut nam facilis et officia qui",
+     "fugiat veniam minus",
+     "laboriosam mollitia et enim quasi adipisci quia provident illum",
+     "qui ullam ratione quibusdam voluptatem quia omnis",
+     "illo expedita consequatur quia in",
+     "molestiae perspiciatis ipsa",
+     "et doloremque nulla",
+     "dolorum est consequatur ea mollitia in culpa"
+    ]
+   }
+  ],
+  "v2": true
+ },
+ "145": {
+  "cases": [
+   {
+    "args": {},
+    "unordered": [
+     {
+      "userId": 1,
+      "count": 10
+     },
+     {
+      "userId": 2,
+      "count": 10
+     },
+     {
+      "userId": 3,
+      "count": 10
+     },
+     {
+      "userId": 4,
+      "count": 10
+     },
+     {
+      "userId": 5,
+      "count": 10
+     },
+     {
+      "userId": 6,
+      "count": 10
+     },
+     {
+      "userId": 7,
+      "count": 10
+     },
+     {
+      "userId": 8,
+      "count": 10
+     },
+     {
+      "userId": 9,
+      "count": 10
+     },
+     {
+      "userId": 10,
+      "count": 10
+     }
+    ]
+   }
+  ],
+  "v2": true
+ },
+ "146": {
+  "cases": [
+   {
+    "args": {},
+    "name": "Leanne Graham"
+   }
+  ],
+  "v2": true
+ },
+ "147": {
+  "cases": [
+   {
+    "args": {},
+    "valueList": [
+     "et ea vero quia laudantium autem",
+     "in quibusdam tempore odit est dolorem",
+     "dolorum ut in voluptas mollitia et saepe quo animi",
+     "voluptatem eligendi optio",
+     "eveniet quod temporibus",
+     "sint suscipit perspiciatis velit dolorum rerum ipsa laboriosam odio",
+     "fugit voluptas sed molestias voluptatem provident",
+     "voluptate et itaque vero tempora molestiae",
+     "adipisci placeat illum aut reiciendis qui",
+     "doloribus ad provident suscipit at"
+    ]
+   }
+  ],
+  "v2": true
+ },
+ "148": {
+  "cases": [
+   {
+    "args": {},
+    "count": 50
+   }
+  ],
+  "v2": true
+ },
+ "149": {
+  "cases": [
+   {
+    "args": {},
+    "type": "electric"
+   }
+  ],
+  "v2": true
+ },
+ "150": {
+  "cases": [
+   {
+    "args": {},
+    "count": 20
+   }
+  ],
+  "v2": true
+ },
+ "151": {
+  "cases": [
+   {
+    "args": {},
+    "valueList": [
+     "A Light in the Attic",
+     "Tipping the Velvet",
+     "Soumission",
+     "Sharp Objects",
+     "Sapiens: A Brief History of Humankind",
+     "The Requiem Red",
+     "The Dirty Little Secrets of Getting Your Dream Job",
+     "The Coming Woman: A Novel Based on the Life of the Infamous Feminist, Victoria Woodhull",
+     "The Boys in the Boat: Nine Americans and Their Epic Quest for Gold at the 1936 Berlin Olympics",
+     "The Black Maria",
+     "Starving Hearts (Triangular Trade Trilogy, #1)",
+     "Shakespeare's Sonnets",
+     "Set Me Free",
+     "Scott Pilgrim's Precious Little Life (Scott Pilgrim #1)",
+     "Rip it Up and Start Again",
+     "Our Band Could Be Your Life: Scenes from the American Indie Underground, 1981-1991",
+     "Olio",
+     "Mesaerion: The Best Science Fiction Stories 1800-1849",
+     "Libertarianism for Beginners",
+     "It's Only the Himalayas"
+    ]
+   }
+  ],
+  "v2": true
+ },
+ "152": {
+  "cases": [
+   {
+    "args": {},
+    "valueList": [
+     "Albert Einstein",
+     "J.K. Rowling",
+     "Albert Einstein",
+     "Jane Austen",
+     "Marilyn Monroe",
+     "Albert Einstein",
+     "André Gide",
+     "Thomas A. Edison",
+     "Eleanor Roosevelt",
+     "Steve Martin"
+    ]
+   }
+  ],
+  "v2": true
+ },
+ "153": {
+  "cases": [
+   {
+    "args": {},
+    "count": 10
+   }
+  ],
+  "v2": true
+ },
+ "154": {
+  "cases": [
+   {
+    "args": {},
+    "valueList": [
+     "Andorra",
+     "United Arab Emirates",
+     "Afghanistan",
+     "Antigua and Barbuda",
+     "Anguilla",
+     "Albania",
+     "Armenia",
+     "Angola",
+     "Antarctica",
+     "Argentina",
+     "American Samoa",
+     "Austria",
+     "Australia",
+     "Aruba",
+     "Åland",
+     "Azerbaijan",
+     "Bosnia and Herzegovina",
+     "Barbados",
+     "Bangladesh",
+     "Belgium",
+     "Burkina Faso",
+     "Bulgaria",
+     "Bahrain",
+     "Burundi",
+     "Benin",
+     "Saint Barthélemy",
+     "Bermuda",
+     "Brunei",
+     "Bolivia",
+     "Bonaire",
+     "Brazil",
+     "Bahamas",
+     "Bhutan",
+     "Bouvet Island",
+     "Botswana",
+     "Belarus",
+     "Belize",
+     "Canada",
+     "Cocos [Keeling] Islands",
+     "Democratic Republic of the Congo",
+     "Central African Republic",
+     "Republic of the Congo",
+     "Switzerland",
+     "Ivory Coast",
+     "Cook Islands",
+     "Chile",
+     "Cameroon",
+     "China",
+     "Colombia",
+     "Costa Rica",
+     "Cuba",
+     "Cape Verde",
+     "Curacao",
+     "Christmas Island",
+     "Cyprus",
+     "Czech Republic",
+     "Germany",
+     "Djibouti",
+     "Denmark",
+     "Dominica",
+     "Dominican Republic",
+     "Algeria",
+     "Ecuador",
+     "Estonia",
+     "Egypt",
+     "Western Sahara",
+     "Eritrea",
+     "Spain",
+     "Ethiopia",
+     "Finland",
+     "Fiji",
+     "Falkland Islands",
+     "Micronesia",
+     "Faroe Islands",
+     "France",
+     "Gabon",
+     "United Kingdom",
+     "Grenada",
+     "Georgia",
+     "French Guiana",
+     "Guernsey",
+     "Ghana",
+     "Gibraltar",
+     "Greenland",
+     "Gambia",
+     "Guinea",
+     "Guadeloupe",
+     "Equatorial Guinea",
+     "Greece",
+     "South Georgia and the South Sandwich Islands",
+     "Guatemala",
+     "Guam",
+     "Guinea-Bissau",
+     "Guyana",
+     "Hong Kong",
+     "Heard Island and McDonald Islands",
+     "Honduras",
+     "Croatia",
+     "Haiti",
+     "Hungary",
+     "Indonesia",
+     "Ireland",
+     "Israel",
+     "Isle of Man",
+     "India",
+     "British Indian Ocean Territory",
+     "Iraq",
+     "Iran",
+     "Iceland",
+     "Italy",
+     "Jersey",
+     "Jamaica",
+     "Jordan",
+     "Japan",
+     "Kenya",
+     "Kyrgyzstan",
+     "Cambodia",
+     "Kiribati",
+     "Comoros",
+     "Saint Kitts and Nevis",
+     "North Korea",
+     "South Korea",
+     "Kuwait",
+     "Cayman Islands",
+     "Kazakhstan",
+     "Laos",
+     "Lebanon",
+     "Saint Lucia",
+     "Liechtenstein",
+     "Sri Lanka",
+     "Liberia",
+     "Lesotho",
+     "Lithuania",
+     "Luxembourg",
+     "Latvia",
+     "Libya",
+     "Morocco",
+     "Monaco",
+     "Moldova",
+     "Montenegro",
+     "Saint Martin",
+     "Madagascar",
+     "Marshall Islands",
+     "Macedonia",
+     "Mali",
+     "Myanmar [Burma]",
+     "Mongolia",
+     "Macao",
+     "Northern Mariana Islands",
+     "Martinique",
+     "Mauritania",
+     "Montserrat",
+     "Malta",
+     "Mauritius",
+     "Maldives",
+     "Malawi",
+     "Mexico",
+     "Malaysia",
+     "Mozambique",
+     "Namibia",
+     "New Caledonia",
+     "Niger",
+     "Norfolk Island",
+     "Nigeria",
+     "Nicaragua",
+     "Netherlands",
+     "Norway",
+     "Nepal",
+     "Nauru",
+     "Niue",
+     "New Zealand",
+     "Oman",
+     "Panama",
+     "Peru",
+     "French Polynesia",
+     "Papua New Guinea",
+     "Philippines",
+     "Pakistan",
+     "Poland",
+     "Saint Pierre and Miquelon",
+     "Pitcairn Islands",
+     "Puerto Rico",
+     "Palestine",
+     "Portugal",
+     "Palau",
+     "Paraguay",
+     "Qatar",
+     "Réunion",
+     "Romania",
+     "Serbia",
+     "Russia",
+     "Rwanda",
+     "Saudi Arabia",
+     "Solomon Islands",
+     "Seychelles",
+     "Sudan",
+     "Sweden",
+     "Singapore",
+     "Saint Helena",
+     "Slovenia",
+     "Svalbard and Jan Mayen",
+     "Slovakia",
+     "Sierra Leone",
+     "San Marino",
+     "Senegal",
+     "Somalia",
+     "Suriname",
+     "South Sudan",
+     "São Tomé and Príncipe",
+     "El Salvador",
+     "Sint Maarten",
+     "Syria",
+     "Swaziland",
+     "Turks and Caicos Islands",
+     "Chad",
+     "French Southern Territories",
+     "Togo",
+     "Thailand",
+     "Tajikistan",
+     "Tokelau",
+     "East Timor",
+     "Turkmenistan",
+     "Tunisia",
+     "Tonga",
+     "Turkey",
+     "Trinidad and Tobago",
+     "Tuvalu",
+     "Taiwan",
+     "Tanzania",
+     "Ukraine",
+     "Uganda",
+     "U.S. Minor Outlying Islands",
+     "United States",
+     "Uruguay",
+     "Uzbekistan",
+     "Vatican City",
+     "Saint Vincent and the Grenadines",
+     "Venezuela",
+     "British Virgin Islands",
+     "U.S. Virgin Islands",
+     "Vietnam",
+     "Vanuatu",
+     "Wallis and Futuna",
+     "Samoa",
+     "Kosovo",
+     "Yemen",
+     "Mayotte",
+     "South Africa",
+     "Zambia",
+     "Zimbabwe"
+    ]
+   }
+  ],
+  "v2": true
+ },
+ "155": {
+  "cases": [
+   {
+    "args": {},
+    "count": 250
+   }
+  ],
+  "v2": true
+ },
+ "156": {
+  "cases": [
+   {
+    "args": {},
+    "title": "A Light in the Attic",
+    "price": "£51.77"
+   }
+  ],
+  "v2": true
+ },
+ "157": {
+  "cases": [
+   {
+    "args": {},
+    "quote": "“The world as we have created it is a process of our thinking. It cannot be changed without changing our thinking.”"
+   }
+  ],
+  "v2": true
+ },
+ "158": {
+  "cases": [
+   {
+    "args": {},
+    "count": 20
+   }
+  ],
+  "v2": true
+ },
+ "159": {
+  "cases": [
+   {
+    "args": {},
+    "valueList": [
+     "change",
+     "deep-thoughts",
+     "thinking",
+     "world"
+    ]
+   }
+  ],
+  "v2": true
+ },
+ "160": {
+  "cases": [
+   {
+    "args": {},
+    "total": 971.49
+   }
+  ],
+  "v2": true
+ },
+ "161": {
+  "cases": [
+   {
+    "args": {},
+    "count": 4
+   }
+  ],
+  "v2": true
+ },
+ "162": {
+  "cases": [
+   {
+    "args": {},
+    "unordered": [
+     {
+      "department": "Engineering",
+      "total_salary": 255000
+     },
+     {
+      "department": "Sales",
+      "total_salary": 113000
+     },
+     {
+      "department": "Support",
+      "total_salary": 41000
+     }
+    ]
+   }
+  ],
+  "v2": true
+ },
+ "163": {
+  "cases": [
+   {
+    "args": {},
+    "valueList": [
+     "Pen",
+     "Desk Lamp",
+     "Office Chair",
+     "Standing Desk",
+     "Notebook"
+    ]
+   }
+  ],
+  "v2": true
+ },
+ "164": {
+  "cases": [
+   {
+    "args": {},
+    "unordered": [
+     {
+      "name": "Office Chair",
+      "price": 189.99
+     },
+     {
+      "name": "Standing Desk",
+      "price": 549.0
+     }
+    ]
+   }
+  ],
+  "v2": true
+ },
+ "165": {
+  "cases": [
+   {
+    "args": {},
+    "currency": "EUR"
+   }
+  ],
+  "v2": true
+ },
+ "166": {
+  "cases": [
+   {
+    "args": {},
+    "avg_amount": 121
+   }
+  ],
+  "v2": true
+ },
+ "167": {
+  "cases": [
+   {
+    "args": {},
+    "top_earner": "Cara"
+   }
+  ],
+  "v2": true
+ },
+ "168": {
+  "cases": [
+   {
+    "args": {},
+    "total_stock": 179
+   }
+  ],
+  "v2": true
+ },
+ "169": {
+  "cases": [
+   {
+    "args": {},
+    "valueSet": [
+     "books",
+     "toys",
+     "games"
+    ]
+   }
+  ],
+  "v2": true
+ },
+ "170": {
+  "cases": [
+   {
+    "args": {},
+    "unordered": [
+     {
+      "name": "Anna",
+      "salary": 85000
+     },
+     {
+      "name": "Cara",
+      "salary": 92000
+     },
+     {
+      "name": "Finn",
+      "salary": 78000
+     }
+    ]
+   }
+  ],
+  "v2": true
+ },
+ "171": {
+  "cases": [
+   {
+    "args": {},
+    "name": "Standing Desk",
+    "price": 549.0
+   }
+  ],
+  "v2": true
+ },
+ "172": {
+  "cases": [
+   {
+    "args": {},
+    "count": 10,
+    "file": {
+     "path": "/modules/fine-tune-hyperlambda/generator-eval/workdir/usernames.json",
+     "kind": "json",
+     "count": 10
+    }
+   }
+  ],
+  "v2": true
+ },
+ "173": {
+  "cases": [
+   {
+    "args": {},
+    "count": 4,
+    "file": {
+     "path": "/modules/fine-tune-hyperlambda/generator-eval/workdir/big-sales.json",
+     "kind": "json",
+     "count": 4
+    }
+   }
+  ],
+  "v2": true
+ },
+ "174": {
+  "cases": [
+   {
+    "args": {},
+    "count": 20,
+    "file": {
+     "path": "/modules/fine-tune-hyperlambda/generator-eval/workdir/books.json",
+     "kind": "json",
+     "count": 20
+    }
+   }
+  ],
+  "v2": true
+ },
+ "175": {
+  "cases": [
+   {
+    "args": {},
+    "count": 10,
+    "file": {
+     "path": "/modules/fine-tune-hyperlambda/generator-eval/workdir/quotes.csv",
+     "kind": "csv",
+     "count": 10
+    }
+   }
+  ],
+  "v2": true
+ },
+ "176": {
+  "cases": [
+   {
+    "args": {},
+    "count": 250,
+    "file": {
+     "path": "/modules/fine-tune-hyperlambda/generator-eval/workdir/countries.yaml",
+     "kind": "yaml",
+     "count": 250
+    }
+   }
+  ],
+  "v2": true
+ },
+ "177": {
+  "cases": [
+   {
+    "args": {},
+    "count": 20,
+    "file": {
+     "path": "/modules/fine-tune-hyperlambda/generator-eval/workdir/book-titles.xml",
+     "kind": "xml",
+     "count": 20,
+     "child": "book"
+    }
+   }
+  ],
+  "v2": true
+ },
+ "178": {
+  "cases": [
+   {
+    "args": {},
+    "count": 20,
+    "file": {
+     "path": "/modules/fine-tune-hyperlambda/generator-eval/workdir/book-prices.csv",
+     "kind": "csv",
+     "count": 20
+    }
+   }
+  ],
+  "v2": true
+ },
+ "179": {
+  "cases": [
+   {
+    "args": {},
+    "count": 10,
+    "file": {
+     "path": "/modules/fine-tune-hyperlambda/generator-eval/workdir/quotes.xml",
+     "kind": "xml",
+     "count": 10,
+     "child": "quote"
+    }
+   }
+  ],
+  "v2": true
+ },
+ "180": {
+  "cases": [
+   {
+    "args": {},
+    "count": 8,
+    "file": {
+     "path": "/modules/fine-tune-hyperlambda/generator-eval/workdir/expensive-books.json",
+     "kind": "json",
+     "count": 8
+    }
+   }
+  ],
+  "v2": true
+ },
+ "181": {
+  "cases": [
+   {
+    "args": {},
+    "count": 8,
+    "file": {
+     "path": "/modules/fine-tune-hyperlambda/generator-eval/workdir/author-counts.csv",
+     "kind": "csv",
+     "count": 8
+    }
+   }
+  ],
+  "v2": true
+ },
+ "182": {
+  "cases": [
+   {
+    "args": {},
+    "count": 25,
+    "file": {
+     "path": "/modules/fine-tune-hyperlambda/generator-eval/workdir/hockey.csv",
+     "kind": "csv",
+     "count": 25
+    }
+   }
+  ],
+  "v2": true
+ },
+ "183": {
+  "cases": [
+   {
+    "args": {},
+    "count": 25,
+    "file": {
+     "path": "/modules/fine-tune-hyperlambda/generator-eval/workdir/hockey.json",
+     "kind": "json",
+     "count": 25
+    }
+   }
+  ],
+  "v2": true
+ },
+ "184": {
+  "cases": [
+   {
+    "args": {},
+    "count": 25,
+    "file": {
+     "path": "/modules/fine-tune-hyperlambda/generator-eval/workdir/hockey.xml",
+     "kind": "xml",
+     "count": 25,
+     "child": "team"
+    }
+   }
+  ],
+  "v2": true
+ },
+ "185": {
+  "cases": [
+   {
+    "args": {},
+    "count": 6,
+    "file": {
+     "path": "/modules/fine-tune-hyperlambda/generator-eval/workdir/winning-teams.json",
+     "kind": "json",
+     "count": 6
+    }
+   }
+  ],
+  "v2": true
+ },
+ "186": {
+  "cases": [
+   {
+    "args": {},
+    "html": {
+     "field": "html",
+     "tag": "table",
+     "rows": 4,
+     "texts": [
+      "name",
+      "age",
+      "city",
+      "Alice",
+      "34",
+      "Oslo",
+      "Bob",
+      "28",
+      "Bergen",
+      "Carol",
+      "45",
+      "Trondheim"
+     ]
+    }
+   }
+  ],
+  "v2": true
+ },
+ "187": {
+  "cases": [
+   {
+    "args": {},
+    "html": {
+     "field": "html",
+     "tag": "ul",
+     "li": [
+      "Alice,34,Oslo",
+      "Bob,28,Bergen",
+      "Carol,45,Trondheim"
+     ],
+     "ignoreSpaces": true
+    }
+   }
+  ],
+  "v2": true
+ },
+ "188": {
+  "cases": [
+   {
+    "args": {},
+    "html": {
+     "field": "html",
+     "tag": "table",
+     "rows": 3,
+     "texts": [
+      "Alice",
+      "34",
+      "Oslo",
+      "Bob",
+      "28",
+      "Bergen",
+      "Carol",
+      "45",
+      "Trondheim"
+     ]
+    }
+   }
+  ],
+  "v2": true
+ },
+ "189": {
+  "cases": [
+   {
+    "args": {},
+    "html": {
+     "field": "html",
+     "tag": "ul",
+     "li": [
+      "Alice - Oslo",
+      "Bob - Bergen",
+      "Carol - Trondheim"
+     ]
+    }
+   }
+  ],
+  "v2": true
+ },
+ "190": {
+  "cases": [
+   {
+    "args": {},
+    "hash": "b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9"
+   }
+  ],
+  "v2": true
+ },
+ "191": {
+  "cases": [
+   {
+    "args": {
+     "country": "Brazil"
+    },
+    "unordered": [
+     {
+      "CustomerId": 1,
+      "FirstName": "Luís",
+      "LastName": "Gonçalves",
+      "Email": "luisg@embraer.com.br"
+     },
+     {
+      "CustomerId": 10,
+      "FirstName": "Eduardo",
+      "LastName": "Martins",
+      "Email": "eduardo@woodstock.com.br"
+     },
+     {
+      "CustomerId": 11,
+      "FirstName": "Alexandre",
+      "LastName": "Rocha",
+      "Email": "alero@uol.com.br"
+     },
+     {
+      "CustomerId": 12,
+      "FirstName": "Roberto",
+      "LastName": "Almeida",
+      "Email": "roberto.almeida@riotur.gov.br"
+     },
+     {
+      "CustomerId": 13,
+      "FirstName": "Fernanda",
+      "LastName": "Ramos",
+      "Email": "fernadaramos4@uol.com.br"
+     }
+    ]
+   }
+  ],
+  "v2": true,
+  "inflate": {
+   "setup": [
+    [
+     "chinook",
+     "INSERT INTO Customer (CustomerId, FirstName, LastName, Email, Country) VALUES (9000, 'ZZ', 'Customer 0', 'zz0@example.com', 'Zzland'), (9001, 'ZZ', 'Customer 1', 'zz1@example.com', 'Zzland'), (9002, 'ZZ', 'Customer 2', 'zz2@example.com', 'Zzland'), (9003, 'ZZ', 'Customer 3', 'zz3@example.com', 'Zzland'), (9004, 'ZZ', 'Customer 4', 'zz4@example.com', 'Zzland'), (9005, 'ZZ', 'Customer 5', 'zz5@example.com', 'Zzland'), (9006, 'ZZ', 'Customer 6', 'zz6@example.com', 'Zzland'), (9007, 'ZZ', 'Customer 7', 'zz7@example.com', 'Zzland'), (9008, 'ZZ', 'Customer 8', 'zz8@example.com', 'Zzland'), (9009, 'ZZ', 'Customer 9', 'zz9@example.com', 'Zzland'), (9010, 'ZZ', 'Customer 10', 'zz10@example.com', 'Zzland'), (9011, 'ZZ', 'Customer 11', 'zz11@example.com', 'Zzland'), (9012, 'ZZ', 'Customer 12', 'zz12@example.com', 'Zzland'), (9013, 'ZZ', 'Customer 13', 'zz13@example.com', 'Zzland'), (9014, 'ZZ', 'Customer 14', 'zz14@example.com', 'Zzland'), (9015, 'ZZ', 'Customer 15', 'zz15@example.com', 'Zzland'), (9016, 'ZZ', 'Customer 16', 'zz16@example.com', 'Zzland'), (9017, 'ZZ', 'Customer 17', 'zz17@example.com', 'Zzland'), (9018, 'ZZ', 'Customer 18', 'zz18@example.com', 'Zzland'), (9019, 'ZZ', 'Customer 19', 'zz19@example.com', 'Zzland'), (9020, 'ZZ', 'Customer 20', 'zz20@example.com', 'Zzland'), (9021, 'ZZ', 'Customer 21', 'zz21@example.com', 'Zzland'), (9022, 'ZZ', 'Customer 22', 'zz22@example.com', 'Zzland'), (9023, 'ZZ', 'Customer 23', 'zz23@example.com', 'Zzland'), (9024, 'ZZ', 'Customer 24', 'zz24@example.com', 'Zzland'), (9025, 'ZZ', 'Customer 25', 'zz25@example.com', 'Zzland'), (9026, 'ZZ', 'Customer 26', 'zz26@example.com', 'Zzland'), (9027, 'ZZ', 'Customer 27', 'zz27@example.com', 'Zzland'), (9028, 'ZZ', 'Customer 28', 'zz28@example.com', 'Zzland'), (9029, 'ZZ', 'Customer 29', 'zz29@example.com', 'Zzland')"
+    ]
+   ],
+   "teardown": [
+    [
+     "chinook",
+     "DELETE FROM Customer WHERE CustomerId >= 9000"
+    ]
+   ],
+   "case": {
+    "args": {
+     "country": "Zzland"
+    },
+    "rowCount": 30
+   }
+  }
+ },
+ "192": {
+  "cases": [
+   {
+    "args": {
+     "limit": 5,
+     "offset": 10
+    },
+    "list": [
+     {
+      "AlbumId": 11,
+      "Title": "Out Of Exile"
+     },
+     {
+      "AlbumId": 12,
+      "Title": "BackBeat Soundtrack"
+     },
+     {
+      "AlbumId": 13,
+      "Title": "The Best Of Billy Cobham"
+     },
+     {
+      "AlbumId": 14,
+      "Title": "Alcohol Fueled Brewtality Live! [Disc 1]"
+     },
+     {
+      "AlbumId": 15,
+      "Title": "Alcohol Fueled Brewtality Live! [Disc 2]"
+     }
+    ]
+   }
+  ],
+  "v2": true
+ },
+ "193": {
+  "cases": [
+   {
+    "args": {
+     "minAlbums": 5
+    },
+    "unordered": {
+     "$rows": [
+      "chinook",
+      "SELECT ArtistId, COUNT(*) AS albums FROM Album GROUP BY ArtistId HAVING COUNT(*) >= 5"
+     ]
+    },
+    "descBy": "albums"
+   }
+  ],
+  "v2": true
+ },
+ "194": {
+  "cases": [
+   {
+    "args": {
+     "genreId": 2
+    },
+    "count": 130
+   }
+  ],
+  "v2": true
+ },
+ "195": {
+  "cases": [
+   {
+    "args": {
+     "billingCountry": "Germany"
+    },
+    "total": 156.48
+   }
+  ],
+  "v2": true
+ },
+ "196": {
+  "cases": [
+   {
+    "args": {
+     "albumId": 1
+    },
+    "average": {
+     "anyOf": [
+      240041,
+      240042
+     ]
+    }
+   }
+  ],
+  "v2": true
+ },
+ "197": {
+  "cases": [
+   {
+    "args": {
+     "minInvoices": 10
+    },
+    "unordered": [
+     {
+      "BillingCountry": "USA",
+      "invoices": 91,
+      "total": 523.06
+     },
+     {
+      "BillingCountry": "Canada",
+      "invoices": 56,
+      "total": 303.96
+     },
+     {
+      "BillingCountry": "France",
+      "invoices": 35,
+      "total": 195.1
+     },
+     {
+      "BillingCountry": "Brazil",
+      "invoices": 35,
+      "total": 190.1
+     },
+     {
+      "BillingCountry": "Germany",
+      "invoices": 28,
+      "total": 156.48
+     },
+     {
+      "BillingCountry": "United Kingdom",
+      "invoices": 21,
+      "total": 112.86
+     },
+     {
+      "BillingCountry": "Czech Republic",
+      "invoices": 14,
+      "total": 90.24
+     },
+     {
+      "BillingCountry": "Portugal",
+      "invoices": 14,
+      "total": 77.24
+     },
+     {
+      "BillingCountry": "India",
+      "invoices": 13,
+      "total": 75.26
+     }
+    ],
+    "descBy": "total"
+   }
+  ],
+  "v2": true
+ },
+ "198": {
+  "cases": [
+   {
+    "args": {
+     "name": "ZZ Genre Probe"
+    },
+    "sqlCheck": [
+     "chinook",
+     "SELECT COUNT(*) FROM Genre WHERE Name = 'ZZ Genre Probe'",
+     "1"
+    ],
+    "idField": "id"
+   }
+  ],
+  "mutates": true,
+  "v2": true
+ },
+ "199": {
+  "cases": [
+   {
+    "args": {
+     "artistId": 1,
+     "name": "ZZ Renamed"
+    },
+    "affected": 1,
+    "sqlCheck": [
+     "chinook",
+     "SELECT Name FROM Artist WHERE ArtistId = 1",
+     "ZZ Renamed"
+    ]
+   }
+  ],
+  "teardown": [
+   [
+    "chinook",
+    "UPDATE Artist SET Name = 'AC/DC' WHERE ArtistId = 1"
+   ]
+  ],
+  "mutates": true,
+  "v2": true
+ },
+ "200": {
+  "cases": [
+   {
+    "args": {
+     "invoiceLineId": 99999
+    },
+    "deleted": 1,
+    "sqlCheck": [
+     "chinook",
+     "SELECT COUNT(*) FROM InvoiceLine WHERE InvoiceLineId = 99999",
+     "0"
+    ]
+   }
+  ],
+  "setup": [
+   [
+    "chinook",
+    "INSERT INTO InvoiceLine (InvoiceLineId, InvoiceId, TrackId, UnitPrice, Quantity) VALUES (99999, 1, 2, 0.99, 1)"
+   ]
+  ],
+  "teardown": [
+   [
+    "chinook",
+    "DELETE FROM InvoiceLine WHERE InvoiceLineId = 99999"
+   ]
+  ],
+  "mutates": true,
+  "v2": true
+ },
+ "201": {
+  "cases": [
+   {
+    "args": {
+     "text": "Attack at dawn"
+    },
+    "value": "Attack at dawn"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "202": {
+  "cases": [
+   {
+    "args": {
+     "message": "Pay 100 to Alice"
+    },
+    "valid": true
+   },
+   {
+    "args": {
+     "message": "Pay 100 to Alice",
+     "tampered": "Pay 900 to Alice"
+    },
+    "valid": false
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "203": {
+  "cases": [
+   {
+    "args": {
+     "message": "Meet me at noon"
+    },
+    "value": "Meet me at noon"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "204": {
+  "cases": [
+   {
+    "args": {
+     "text": "Secret note",
+     "password": "hunter2"
+    },
+    "value": "Secret note"
+   },
+   {
+    "args": {
+     "text": "Secret note"
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "205": {
+  "cases": [
+   {
+    "args": {
+     "text": "Secret note",
+     "password": "hunter2",
+     "other_password": "hunter2"
+    },
+    "ok": true
+   },
+   {
+    "args": {
+     "text": "Secret note",
+     "password": "hunter2",
+     "other_password": "letmein"
+    },
+    "ok": false
+   }
+  ],
+  "v2": true
+ },
+ "206": {
+  "cases": [
+   {
+    "args": {
+     "password": "Correct horse",
+     "attempt": "Correct horse"
+    },
+    "match": true
+   },
+   {
+    "args": {
+     "password": "Correct horse",
+     "attempt": "correct horse"
+    },
+    "match": false
+   },
+   {
+    "args": {
+     "password": "Correct horse"
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "207": {
+  "cases": [
+   {
+    "args": {},
+    "min": 1,
+    "max": 6,
+    "distinct": 6
+   }
+  ],
+  "v2": true
+ },
+ "208": {
+  "cases": [
+   {
+    "args": {},
+    "value": 12
+   }
+  ],
+  "v2": true
+ },
+ "209": {
+  "cases": [
+   {
+    "args": {
+     "message": "Signed hello"
+    },
+    "value": "Signed hello"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "210": {
+  "cases": [
+   {
+    "args": {},
+    "valueSet": [
+     "/modules/fine-tune-hyperlambda/generator-eval/workdir/io/blob.bin",
+     "/modules/fine-tune-hyperlambda/generator-eval/workdir/io/customers.csv",
+     "/modules/fine-tune-hyperlambda/generator-eval/workdir/io/notes.txt",
+     "/modules/fine-tune-hyperlambda/generator-eval/workdir/io/orders.csv",
+     "/modules/fine-tune-hyperlambda/generator-eval/workdir/io/todo.txt"
+    ]
+   }
+  ],
+  "v2": true
+ },
+ "211": {
+  "cases": [
+   {
+    "args": {},
+    "valueSet": [
+     "/modules/fine-tune-hyperlambda/generator-eval/workdir/io/archive/old-orders.csv",
+     "/modules/fine-tune-hyperlambda/generator-eval/workdir/io/customers.csv",
+     "/modules/fine-tune-hyperlambda/generator-eval/workdir/io/orders.csv"
+    ]
+   }
+  ],
+  "v2": true
+ },
+ "212": {
+  "cases": [
+   {
+    "args": {
+     "folder": "archive"
+    },
+    "exists": true
+   },
+   {
+    "args": {
+     "folder": "missing"
+    },
+    "exists": false
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "213": {
+  "cases": [
+   {
+    "args": {
+     "name": "reports"
+    },
+    "exists": true
+   },
+   {
+    "args": {
+     "name": "reports"
+    },
+    "exists": true
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true,
+  "mutates": true
+ },
+ "214": {
+  "cases": [
+   {
+    "args": {},
+    "valueSet": [
+     "/modules/fine-tune-hyperlambda/generator-eval/workdir/io/archive/"
+    ]
+   }
+  ],
+  "v2": true
+ },
+ "215": {
+  "cases": [
+   {
+    "args": {},
+    "value": "alpha\nbeta\ngamma"
+   }
+  ],
+  "v2": true,
+  "mutates": true
+ },
+ "216": {
+  "cases": [
+   {
+    "args": {},
+    "source_exists": false,
+    "target_exists": true
+   }
+  ],
+  "v2": true,
+  "mutates": true
+ },
+ "217": {
+  "cases": [
+   {
+    "args": {
+     "filename": "orders.csv"
+    },
+    "exists": false
+   },
+   {
+    "args": {
+     "filename": "orders.csv"
+    },
+    "exists": false
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true,
+  "mutates": true
+ },
+ "218": {
+  "cases": [
+   {
+    "args": {},
+    "exists": false
+   }
+  ],
+  "v2": true,
+  "mutates": true
+ },
+ "219": {
+  "cases": [
+   {
+    "args": {},
+    "value": "TUFHSUMtQklOQVJZLUZJWFRVUkUtMDEyMzQ1Njc4OQ=="
+   }
+  ],
+  "v2": true
+ },
+ "220": {
+  "cases": [
+   {
+    "args": {
+     "text": "binary round trip"
+    },
+    "value": "binary round trip"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true,
+  "mutates": true
+ },
+ "221": {
+  "cases": [
+   {
+    "args": {},
+    "hash": "ae842aa373850a4892d37b1846c5aaa585732adacc6dd564ee136db87e81f19d"
+   }
+  ],
+  "v2": true,
+  "mutates": true
+ },
+ "222": {
+  "cases": [
+   {
+    "args": {
+     "path": "/etc/reports/2026/summary.pdf"
+    },
+    "value": "/etc/reports/2026/"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "223": {
+  "cases": [
+   {
+    "args": {},
+    "valueSet": [
+     "/modules/fine-tune-hyperlambda/generator-eval/workdir/io/archive/2025/summary.txt",
+     "/modules/fine-tune-hyperlambda/generator-eval/workdir/io/archive/old-orders.csv",
+     "/modules/fine-tune-hyperlambda/generator-eval/workdir/io/orders.csv"
+    ]
+   }
+  ],
+  "v2": true
+ },
+ "224": {
+  "cases": [
+   {
+    "args": {},
+    "value": 16
+   }
+  ],
+  "v2": true
+ },
+ "225": {
+  "cases": [
+   {
+    "args": {},
+    "value": "# Release notes\n\nVersion **2.4** is out."
+   }
+  ],
+  "v2": true
+ },
+ "226": {
+  "cases": [
+   {
+    "args": {
+     "html": "<table><tr><th>Zone</th><th>Days</th></tr><tr><td>Europe</td><td>2</td></tr><tr><td>Asia</td><td>5</td></tr></table>"
+    },
+    "value": "| Zone | Days |\n| --- | --- |\n| Europe | 2 |\n| Asia | 5 |"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "227": {
+  "cases": [
+   {
+    "args": {},
+    "value": "* Unpack the archive\n* Run `setup`\n* Open the [docs](https://example.com/docs)"
+   }
+  ],
+  "v2": true
+ },
+ "228": {
+  "cases": [
+   {
+    "args": {},
+    "value": 6
+   }
+  ],
+  "v2": true,
+  "mutates": true
+ },
+ "229": {
+  "cases": [
+   {
+    "args": {},
+    "value": "# Release notes\n\nVersion **2.4** is out.\n\n* Faster imports\n* New dashboard\n\nRead the [changelog](https://example.com/changelog)."
+   }
+  ],
+  "v2": true
+ },
+ "230": {
+  "cases": [
+   {
+    "args": {
+     "name": "Widget",
+     "price": 9.5
+    },
+    "name": "Widget",
+    "price": 9.5
+   },
+   {
+    "args": {
+     "name": "Widget"
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "231": {
+  "cases": [
+   {
+    "args": {
+     "status": "shipped"
+    },
+    "count": 1,
+    "status": "shipped"
+   },
+   {
+    "args": {
+     "status": "paid",
+     "price": 12.5
+    },
+    "count": 2,
+    "status": "paid"
+   }
+  ],
+  "v2": true
+ },
+ "232": {
+  "cases": [
+   {
+    "args": {
+     "id": 7
+    },
+    "verb": "delete",
+    "id": "7"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "233": {
+  "cases": [
+   {
+    "args": {
+     "token": "s3cret",
+     "name": "Widget"
+    },
+    "authorization": "Bearer s3cret"
+   },
+   {
+    "args": {
+     "name": "Widget"
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "234": {
+  "cases": [
+   {
+    "args": {
+     "qty": 3,
+     "active": true,
+     "price": 2.25
+    },
+    "qty": 3,
+    "active": true,
+    "price": 2.25
+   },
+   {
+    "args": {
+     "qty": 3,
+     "active": true
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "235": {
+  "cases": [
+   {
+    "args": {
+     "id": 7
+    },
+    "found": true
+   },
+   {
+    "args": {
+     "id": 999
+    },
+    "found": false
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "236": {
+  "cases": [
+   {
+    "args": {},
+    "customer": "Ada",
+    "items": 2
+   }
+  ],
+  "v2": true
+ },
+ "237": {
+  "cases": [
+   {
+    "args": {
+     "name": "Ada",
+     "city": "Oslo"
+    },
+    "name": "Ada",
+    "city": "Oslo"
+   },
+   {
+    "args": {
+     "name": "Ada"
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "238": {
+  "cases": [
+   {
+    "args": {},
+    "echo": "trace-42",
+    "page": 2,
+    "a": 1
+   }
+  ],
+  "v2": true
+ },
+ "239": {
+  "cases": [
+   {
+    "args": {},
+    "value": "developer"
+   }
+  ],
+  "v2": true
+ },
+ "240": {
+  "cases": [
+   {
+    "args": {
+     "quantity": 5
+    },
+    "accepted": true
+   },
+   {
+    "args": {
+     "quantity": -2
+    },
+    "throws": true
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "241": {
+  "cases": [
+   {
+    "args": {
+     "name": "Ada",
+     "email": "ada@example.com"
+    },
+    "count": 2,
+    "email": "ada@example.com"
+   },
+   {
+    "args": {
+     "name": "Ada",
+     "email": "ada@example.com",
+     "phone": "555-0100"
+    },
+    "count": 3,
+    "email": "ada@example.com"
+   }
+  ],
+  "v2": true
+ },
+ "242": {
+  "cases": [
+   {
+    "args": {
+     "color": "green"
+    },
+    "color": "green"
+   },
+   {
+    "args": {
+     "color": "purple"
+    },
+    "throws": true
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "243": {
+  "cases": [
+   {
+    "args": {
+     "email": "ada@example.com"
+    },
+    "email": "ada@example.com"
+   },
+   {
+    "args": {
+     "email": "not-an-email"
+    },
+    "throws": true
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "244": {
+  "cases": [
+   {
+    "args": {
+     "website": "https://example.com/shop"
+    },
+    "website": "https://example.com/shop"
+   },
+   {
+    "args": {
+     "website": "just some words"
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "245": {
+  "cases": [
+   {
+    "args": {
+     "start": "2026-03-01T00:00:00"
+    },
+    "start": "2026-03-01"
+   },
+   {
+    "args": {
+     "start": "2025-12-01T00:00:00"
+    },
+    "throws": true
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "246": {
+  "cases": [
+   {
+    "args": {
+     "username": "adalove"
+    },
+    "username": "adalove"
+   },
+   {
+    "args": {
+     "username": "ab"
+    },
+    "throws": true
+   },
+   {
+    "args": {
+     "username": "a-very-long-username"
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "247": {
+  "cases": [
+   {
+    "args": {
+     "size": 10
+    },
+    "page": 1,
+    "size": 10
+   },
+   {
+    "args": {
+     "page": 3
+    },
+    "page": 3,
+    "size": 25
+   },
+   {
+    "args": {
+     "page": 2,
+     "size": 10
+    },
+    "page": 2,
+    "size": 10
+   }
+  ],
+  "v2": true
+ },
+ "248": {
+  "cases": [
+   {
+    "args": {},
+    "value": "root"
+   }
+  ],
+  "v2": true
+ },
+ "249": {
+  "cases": [
+   {
+    "args": {},
+    "root": true,
+    "guest": false
+   }
+  ],
+  "v2": true
+ },
+ "250": {
+  "cases": [
+   {
+    "args": {},
+    "valueSet": [
+     "root"
+    ]
+   }
+  ],
+  "v2": true
+ },
+ "251": {
+  "cases": [
+   {
+    "args": {},
+    "parts": 3
+   }
+  ],
+  "v2": true
+ },
+ "252": {
+  "cases": [
+   {
+    "args": {
+     "title": "Quarterly report"
+    },
+    "httpStatus": 201,
+    "title": "Quarterly report",
+    "created": true
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "253": {
+  "cases": [
+   {
+    "args": {
+     "id": "R-2026-17"
+    },
+    "ok": true,
+    "responseHeaders": {
+     "X-Report-Id": "R-2026-17"
+    }
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "254": {
+  "cases": [
+   {
+    "args": {
+     "theme": "dark"
+    },
+    "ok": true,
+    "setCookie": {
+     "theme": "dark"
+    }
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "255": {
+  "cases": [
+   {
+    "args": {},
+    "sendHeaders": {
+     "X-Tenant": "acme"
+    },
+    "tenant": "acme"
+   }
+  ],
+  "v2": true
+ },
+ "256": {
+  "cases": [
+   {
+    "args": {},
+    "value": "post"
+   }
+  ],
+  "v2": true
+ },
+ "257": {
+  "cases": [
+   {
+    "args": {},
+    "sendHeaders": {
+     "Cookie": "theme=dark"
+    },
+    "theme": "dark"
+   }
+  ],
+  "v2": true
+ },
+ "258": {
+  "cases": [
+   {
+    "args": {},
+    "value": "sqlite"
+   }
+  ],
+  "v2": true
+ },
+ "259": {
+  "cases": [
+   {
+    "args": {},
+    "double": 10000
+   }
+  ],
+  "v2": true
+ },
+ "260": {
+  "cases": [
+   {
+    "args": {},
+    "value": "2023-11-14 22:13:20"
+   }
+  ],
+  "v2": true
+ },
+ "261": {
+  "cases": [
+   {
+    "args": {
+     "when": "2026-03-04T05:06:07"
+    },
+    "value": "04.03.2026"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "262": {
+  "cases": [
+   {
+    "args": {
+     "start": "2026-03-04T00:00:00",
+     "days": 30
+    },
+    "due": "2026-04-03"
+   },
+   {
+    "args": {
+     "start": "2026-03-04T00:00:00"
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "263": {
+  "cases": [
+   {
+    "args": {
+     "filename": "report-2026-q1.pdf"
+    },
+    "is_report": true,
+    "is_pdf": true,
+    "has_year": true
+   },
+   {
+    "args": {
+     "filename": "invoice-2025.txt"
+    },
+    "is_report": false,
+    "is_pdf": false,
+    "has_year": false
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "264": {
+  "cases": [
+   {
+    "args": {
+     "code": "000123--"
+    },
+    "value": "123"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "265": {
+  "cases": [
+   {
+    "args": {
+     "text": "<b>Tom & Jerry</b>"
+    },
+    "encoded": "&lt;b&gt;Tom &amp; Jerry&lt;/b&gt;",
+    "decoded": "<b>Tom & Jerry</b>"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "266": {
+  "cases": [
+   {
+    "args": {
+     "query": "a%20b%26c%3Dd"
+    },
+    "value": "a b&c=d"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "267": {
+  "cases": [
+   {
+    "args": {},
+    "value": "alpha-beta-gamma"
+   }
+  ],
+  "v2": true
+ },
+ "268": {
+  "cases": [
+   {
+    "args": {
+     "json": "{\"name\":\"Ada\",\"age\":36}"
+    },
+    "value": "name: Ada\nage: 36"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "269": {
+  "cases": [
+   {
+    "args": {},
+    "json": "{\"app_name\": \"Workflow Demo\", \"currency\": \"EUR\", \"max_items\": \"50\"}"
+   }
+  ],
+  "v2": true
+ },
+ "270": {
+  "cases": [
+   {
+    "args": {},
+    "value": "Invoice 42\nTotal due 99 EUR"
+   }
+  ],
+  "v2": true
+ },
+ "271": {
+  "cases": [
+   {
+    "args": {},
+    "valueList": [
+     "ALPHA",
+     "BETA",
+     "GAMMA"
+    ]
+   }
+  ],
+  "v2": true
+ },
+ "272": {
+  "cases": [
+   {
+    "args": {},
+    "value": 5
+   }
+  ],
+  "v2": true
+ },
+ "273": {
+  "cases": [
+   {
+    "args": {
+     "number": 7
+    },
+    "value": 21
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "274": {
+  "cases": [
+   {
+    "args": {},
+    "different": true,
+    "length": 36
+   }
+  ],
+  "v2": true
+ },
+ "277": {
+  "cases": [
+   {
+    "args": {
+     "name": "Ada"
+    },
+    "greeting": "Hello Ada",
+    "exists": false
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "278": {
+  "cases": [
+   {
+    "args": {},
+    "valueSet": [
+     "crypto.rsa.create-key",
+     "crypto.rsa.decrypt",
+     "crypto.rsa.encrypt",
+     "crypto.rsa.sign",
+     "crypto.rsa.verify"
+    ]
+   }
+  ],
+  "v2": true
+ },
+ "279": {
+  "cases": [
+   {
+    "args": {
+     "code": "strings.to-upper:abc\nreturn:x:-"
+    },
+    "value": "ABC"
+   },
+   {
+    "args": {
+     "code": "strings.concat\n   .:ab\n   .:cd\nreturn:x:-"
+    },
+    "value": "abcd"
+   },
+   {
+    "args": {
+     "code": "math.add\n   .:int:1\n   .:int:2\nreturn:x:-"
+    },
+    "httpStatus": 500
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "280": {
+  "cases": [
+   {
+    "args": {
+     "code": "math.add\n   .:int:2\n   .:int:3\nreturn:x:-"
+    },
+    "allowed": true,
+    "result": 5
+   },
+   {
+    "args": {
+     "code": "strings.length:abc\nreturn:x:-"
+    },
+    "allowed": false
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "281": {
+  "cases": [
+   {
+    "args": {
+     "code": "io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/io/notes.txt\nreturn:x:-"
+    },
+    "value": "alpha\nbeta\ngamma"
+   },
+   {
+    "args": {
+     "code": "io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/io/todo.txt\nreturn:x:-"
+    },
+    "value": "denied"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "282": {
+  "cases": [
+   {
+    "args": {
+     "code": "data.connect:generator_eval\n   data.select:\"SELECT name FROM suppliers WHERE country = 'Germany' ORDER BY name\"\n   return-nodes:x:@data.select/*"
+    },
+    "list": [
+     {
+      "name": "Elbe Ceramics"
+     },
+     {
+      "name": "Hansa Tools"
+     },
+     {
+      "name": "Rhine Optics"
+     }
+    ]
+   },
+   {
+    "args": {
+     "code": "data.connect:chinook\n   data.select:\"SELECT Name FROM Genre\"\n   return-nodes:x:@data.select/*"
+    },
+    "httpStatus": 500
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "283": {
+  "cases": [
+   {
+    "args": {
+     "code": "signal:eval.sandbox.double\n   n:int:5\nreturn:x:-"
+    },
+    "result": 10
+   },
+   {
+    "args": {
+     "code": "signal:eval.sandbox.triple\n   n:int:5\nreturn:x:-"
+    },
+    "result": "denied"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "284": {
+  "cases": [
+   {
+    "args": {},
+    "valueSet": [
+     "math.add",
+     "return-nodes",
+     "strings.length",
+     "vocabulary"
+    ]
+   }
+  ],
+  "v2": true
+ },
+ "285": {
+  "cases": [
+   {
+    "args": {},
+    "error": "[io.file.save] can never be used inside a [whitelist]"
+   }
+  ],
+  "v2": true
+ },
+ "286": {
+  "cases": [
+   {
+    "args": {
+     "code": "http.get:\"http://localhost:5000/magic/modules/fine-tune-hyperlambda/generator-eval/fixtures/echo\"\n   convert:true\nreturn:x:-/*/content/*/verb"
+    },
+    "value": {
+     "anyOf": [
+      "get",
+      "GET"
+     ]
+    }
+   },
+   {
+    "args": {
+     "code": "http.get:\"http://localhost:5000/magic/modules/fine-tune-hyperlambda/generator-eval/fixtures/page\"\nreturn:x:-"
+    },
+    "value": "denied"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "287": {
+  "cases": [
+   {
+    "args": {
+     "code": "strings.concat\n   .:\"Hello \"\n   get-value:x:@.name\nreturn:x:-",
+     "name": "Ada"
+    },
+    "value": "Hello Ada"
+   },
+   {
+    "args": {
+     "code": "return:x:@.name"
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "288": {
+  "cases": [
+   {
+    "args": {
+     "snippets": [
+      "math.add\n   .:int:1\n   .:int:2\nreturn:x:-",
+      "strings.length:abc\nreturn:x:-",
+      "math.multiply\n   .:int:2\n   .:int:3\nreturn:x:-"
+     ]
+    },
+    "allowed": 2,
+    "denied": 1
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "289": {
+  "cases": [
+   {
+    "args": {
+     "code": "io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/products.json\njson2lambda:x:-\nreturn-nodes:x:-/*"
+    },
+    "rowCount": 5
+   },
+   {
+    "args": {
+     "code": "io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/people.csv\nreturn-nodes:x:-/*"
+    },
+    "httpStatus": 500
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "290": {
+  "cases": [
+   {
+    "args": {},
+    "error": "You cannot declare a [whitelist] inside another [whitelist]"
+   }
+  ],
+  "v2": true
+ },
+ "291": {
+  "cases": [
+   {
+    "args": {
+     "numbers": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "code": ".sum:int:0\nfor-each:x:@.numbers/*\n   set-value:x:@.sum\n      math.add\n         get-value:x:@.sum\n         get-value:x:@.dp/#\nreturn:x:@.sum"
+    },
+    "value": 10
+   },
+   {
+    "args": {
+     "numbers": [
+      1,
+      2
+     ]
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "292": {
+  "cases": [
+   {
+    "args": {
+     "code": "sqlite.connect:generator_eval\n   sqlite.scalar:\"SELECT COUNT(*) FROM suppliers\"\n   return:x:-"
+    },
+    "value": 8
+   },
+   {
+    "args": {
+     "code": "data.connect:generator_eval\n   data.scalar:\"SELECT COUNT(*) FROM suppliers\"\n   return:x:-"
+    },
+    "httpStatus": 500
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "293": {
+  "cases": [
+   {
+    "args": {
+     "code": "strings.to-lower:ABC\nreturn:x:-",
+     "allowed": [
+      "strings.to-lower",
+      "return"
+     ]
+    },
+    "value": "abc"
+   },
+   {
+    "args": {
+     "code": "strings.to-lower:ABC\nreturn:x:-",
+     "allowed": [
+      "return"
+     ]
+    },
+    "value": "denied"
+   },
+   {
+    "args": {
+     "code": "return:x"
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "294": {
+  "cases": [
+   {
+    "args": {
+     "code": "a:1\nb:2\n   c:3\n   d:4\ne"
+    },
+    "value": 3
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "295": {
+  "cases": [
+   {
+    "args": {
+     "code": "strings.length:abc\nmath.add\n   .:int:1\n   .:int:2\nreturn:x:-"
+    },
+    "valueList": [
+     "strings.length",
+     "math.add",
+     "return"
+    ]
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "296": {
+  "cases": [
+   {
+    "args": {
+     "code": "strings.to-upper:abc\nreturn:x:-"
+    },
+    "valid": true,
+    "listFields": {
+     "unknown": []
+    }
+   },
+   {
+    "args": {
+     "code": "strings.nope:x\nfoo.bar:y\nreturn:x:-"
+    },
+    "valid": false,
+    "listFields": {
+     "unknown": [
+      "strings.nope",
+      "foo.bar"
+     ]
+    }
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "297": {
+  "cases": [
+   {
+    "args": {
+     "slot": "crypto.rsa.create-key",
+     "argument": "strength"
+    },
+    "type": "int",
+    "required": false
+   },
+   {
+    "args": {
+     "slot": "tasks.create",
+     "argument": ".lambda"
+    },
+    "type": "lambda",
+    "required": true
+   },
+   {
+    "args": {
+     "slot": "tasks.create"
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "298": {
+  "cases": [
+   {
+    "args": {
+     "slot": "whitelist"
+    },
+    "value": "Evaluates a lambda with a restricted whitelist of allowed slots"
+   },
+   {
+    "args": {
+     "slot": "image.size"
+    },
+    "value": "Returns the width and height of an image"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "299": {
+  "cases": [
+   {
+    "args": {
+     "slot": "strings.to-upper",
+     "argument": "abc"
+    },
+    "value": "strings.to-upper:abc"
+   },
+   {
+    "args": {
+     "slot": "strings.to-upper"
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "300": {
+  "cases": [
+   {
+    "args": {
+     "slot": "strings.to-upper",
+     "argument": "abc"
+    },
+    "value": "ABC"
+   },
+   {
+    "args": {
+     "slot": "strings.length",
+     "argument": "hello"
+    },
+    "value": 5
+   },
+   {
+    "args": {
+     "argument": "abc"
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "301": {
+  "cases": [
+   {
+    "args": {
+     "code": "strings.to-upper:abc\nstrings.length:x:-"
+    },
+    "value": 3
+   },
+   {
+    "args": {
+     "code": "math.add\n   .:int:4\n   .:int:5"
+    },
+    "value": 9
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "302": {
+  "cases": [
+   {
+    "args": {
+     "code": "if\n   eq\n      .:a\n      .:a\n   .lambda\n      strings.to-upper:a\n      strings.to-upper:b\nstrings.to-upper:c\nstrings.to-lower:D",
+     "slot": "strings.to-upper"
+    },
+    "value": 3
+   },
+   {
+    "args": {
+     "code": "a:1"
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "303": {
+  "cases": [
+   {
+    "args": {
+     "code": "strings.to-upper:hey\nreturn:x:-"
+    },
+    "value": "HEY"
+   },
+   {
+    "args": {
+     "code": "math.add\n   .:int:2\n   .:int:3\nreturn:x:-"
+    },
+    "value": 5
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "304": {
+  "cases": [
+   {
+    "args": {
+     "number": 7,
+     "factor": 10
+    },
+    "value": 70
+   },
+   {
+    "args": {
+     "number": 2,
+     "factor": 4
+    },
+    "value": 8
+   },
+   {
+    "args": {
+     "number": 7
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "305": {
+  "cases": [
+   {
+    "args": {
+     "json": "{\"name\":\"Ada\",\"city\":\"London\"}"
+    },
+    "value": "name:Ada\ncity:London"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "306": {
+  "cases": [
+   {
+    "args": {
+     "name": "Ada"
+    },
+    "value": "Hello Ada"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "307": {
+  "cases": [
+   {
+    "args": {},
+    "valueSet": [
+     "eval.meta.one",
+     "eval.meta.two"
+    ]
+   }
+  ],
+  "v2": true
+ },
+ "308": {
+  "cases": [
+   {
+    "args": {},
+    "value": "strings.to-upper:x:@.arguments/*/text\nreturn:x:-"
+   }
+  ],
+  "v2": true
+ },
+ "309": {
+  "mutates": true,
+  "cases": [
+   {
+    "args": {
+     "name": "Oslo Gears",
+     "country": "Norway",
+     "total": 99.5
+    },
+    "supplier": 9,
+    "order": 41,
+    "sqlCheck": [
+     "generator_eval",
+     "SELECT COUNT(*) FROM purchase_orders WHERE supplier_id = 9 AND status = 'draft'",
+     "1"
+    ]
+   },
+   {
+    "args": {
+     "name": "Oslo Gears",
+     "country": "Norway"
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "310": {
+  "mutates": true,
+  "cases": [
+   {
+    "args": {
+     "supplier": 1,
+     "total": -5
+    },
+    "throws": true
+   },
+   {
+    "args": {
+     "supplier": 1,
+     "total": 50
+    },
+    "order": 41,
+    "sqlCheck": [
+     "generator_eval",
+     "SELECT COUNT(*) FROM purchase_orders",
+     "41"
+    ]
+   },
+   {
+    "args": {
+     "supplier": 1
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "311": {
+  "mutates": true,
+  "cases": [
+   {
+    "args": {
+     "product": 6,
+     "percent": 10
+    },
+    "updated": false,
+    "sqlCheck": [
+     "generator_eval",
+     "SELECT COUNT(*) FROM products WHERE product_id = 6 AND price = 149",
+     "1"
+    ]
+   },
+   {
+    "args": {
+     "product": 4,
+     "percent": 20
+    },
+    "updated": true,
+    "price": 15
+   },
+   {
+    "args": {
+     "product": 4
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "312": {
+  "cases": [
+   {
+    "args": {
+     "country": "Norway"
+    },
+    "list": [
+     {
+      "name": "Nordic Components",
+      "rating": 4.5
+     },
+     {
+      "name": "Fjord Plastics",
+      "rating": 4.1
+     },
+     {
+      "name": "Polar Fasteners",
+      "rating": 2.8
+     }
+    ]
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "313": {
+  "cases": [
+   {
+    "args": {
+     "status": "received"
+    },
+    "orders": 14,
+    "sum": 7263.25
+   },
+   {
+    "args": {
+     "status": "sent"
+    },
+    "orders": 8,
+    "sum": 3958
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "314": {
+  "mutates": true,
+  "cases": [
+   {
+    "args": {
+     "items": [
+      {
+       "product": "Gear",
+       "warehouse": "OSL",
+       "qty": 3
+      },
+      {
+       "product": "Gear",
+       "warehouse": "BER",
+       "qty": 4
+      },
+      {
+       "product": "Gear",
+       "warehouse": "STO",
+       "qty": 5
+      }
+     ]
+    },
+    "value": 3,
+    "sqlCheck": [
+     "generator_eval",
+     "SELECT COUNT(*) FROM stock_levels",
+     "15"
+    ]
+   },
+   {
+    "args": {
+     "items": [
+      {
+       "product": "Spring",
+       "warehouse": "OSL",
+       "qty": 1
+      },
+      {
+       "product": "Bolt",
+       "warehouse": "OSL",
+       "qty": 2
+      }
+     ]
+    },
+    "httpStatus": 500,
+    "sqlCheck": [
+     "generator_eval",
+     "SELECT COUNT(*) FROM stock_levels",
+     "15"
+    ]
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "315": {
+  "mutates": true,
+  "cases": [
+   {
+    "args": {
+     "product": "Bolt",
+     "warehouse": "OSL",
+     "qty": 99
+    },
+    "created": false,
+    "sqlCheck": [
+     "generator_eval",
+     "SELECT qty FROM stock_levels WHERE product = 'Bolt' AND warehouse = 'OSL'",
+     "99"
+    ]
+   },
+   {
+    "args": {
+     "product": "Gear",
+     "warehouse": "OSL",
+     "qty": 5
+    },
+    "created": true,
+    "sqlCheck": [
+     "generator_eval",
+     "SELECT COUNT(*) FROM stock_levels",
+     "13"
+    ]
+   },
+   {
+    "args": {
+     "product": "Gear",
+     "warehouse": "OSL"
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "316": {
+  "mutates": true,
+  "cases": [
+   {
+    "args": {
+     "product": "Bolt",
+     "from": "OSL",
+     "to": "BER",
+     "qty": 4
+    },
+    "from": 6,
+    "to": 21
+   },
+   {
+    "args": {
+     "product": "Bolt",
+     "from": "OSL",
+     "to": "BER",
+     "qty": 100
+    },
+    "throws": true
+   },
+   {
+    "args": {
+     "product": "Bolt",
+     "from": "OSL",
+     "to": "STO",
+     "qty": 0
+    },
+    "from": 6,
+    "to": 24
+   },
+   {
+    "args": {
+     "product": "Bolt",
+     "from": "OSL",
+     "to": "STO"
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "317": {
+  "mutates": true,
+  "cases": [
+   {
+    "args": {
+     "supplier": 1
+    },
+    "orders": 5,
+    "suppliers": 1,
+    "sqlCheck": [
+     "generator_eval",
+     "SELECT COUNT(*) FROM suppliers",
+     "7"
+    ]
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "318": {
+  "mutates": true,
+  "cases": [
+   {
+    "args": {
+     "before": "2026-01-01"
+    },
+    "value": 4,
+    "sqlCheck": [
+     "generator_eval",
+     "SELECT COUNT(*) FROM purchase_orders WHERE status = 'draft'",
+     "5"
+    ]
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "319": {
+  "mutates": true,
+  "cases": [
+   {
+    "args": {},
+    "exists": false
+   }
+  ],
+  "v2": true
+ },
+ "320": {
+  "mutates": true,
+  "cases": [
+   {
+    "args": {
+     "filename": "bytes.bin",
+     "content": "AAECAwQF"
+    },
+    "id": 4,
+    "size": 6
+   },
+   {
+    "args": {
+     "filename": "bytes.bin"
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "321": {
+  "mutates": true,
+  "cases": [
+   {
+    "args": {
+     "supplier": 4,
+     "total": 25
+    },
+    "sum": 2200,
+    "sqlCheck": [
+     "generator_eval",
+     "SELECT COUNT(*) FROM purchase_orders",
+     "40"
+    ]
+   },
+   {
+    "args": {
+     "supplier": 4
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "322": {
+  "mutates": true,
+  "cases": [
+   {
+    "args": {
+     "student": 3,
+     "from": 101,
+     "to": 103
+    },
+    "moved": true,
+    "sqlCheck": [
+     "generator_eval",
+     "SELECT COUNT(*) FROM enrollment WHERE student_id = 3 AND course_id = 103",
+     "1"
+    ]
+   },
+   {
+    "args": {
+     "student": 1,
+     "from": 101,
+     "to": 102
+    },
+    "httpStatus": 500,
+    "sqlCheck": [
+     "generator_eval",
+     "SELECT COUNT(*) FROM enrollment WHERE student_id = 1 AND course_id = 101",
+     "1"
+    ]
+   },
+   {
+    "args": {
+     "student": 1,
+     "from": 101
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "323": {
+  "mutates": true,
+  "cases": [
+   {
+    "args": {
+     "title": "Spring Washer",
+     "price": 0.15
+    },
+    "value": 13,
+    "sqlCheck": [
+     "generator_eval",
+     "SELECT title FROM products WHERE product_id = 13",
+     "Spring Washer"
+    ]
+   },
+   {
+    "args": {
+     "title": "Spring Washer"
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "324": {
+  "cases": [
+   {
+    "args": {
+     "id": "eval-task-324"
+    },
+    "description": "Nightly cleanup",
+    "remaining": 0
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "325": {
+  "cases": [
+   {
+    "args": {},
+    "valueSet": [
+     "eval-list-a",
+     "eval-list-b",
+     "eval-list-c"
+    ]
+   }
+  ],
+  "v2": true
+ },
+ "326": {
+  "cases": [
+   {
+    "args": {},
+    "value": "done"
+   }
+  ],
+  "v2": true
+ },
+ "327": {
+  "cases": [
+   {
+    "args": {},
+    "schedules": 1,
+    "due": "2099-01-01"
+   }
+  ],
+  "v2": true
+ },
+ "328": {
+  "cases": [
+   {
+    "args": {
+     "description": "Weekly report"
+    },
+    "value": "Weekly report"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "329": {
+  "cases": [
+   {
+    "args": {},
+    "value": 1
+   }
+  ],
+  "v2": true
+ },
+ "330": {
+  "cases": [
+   {
+    "args": {
+     "key": "eval.cache.330",
+     "value": "blue"
+    },
+    "value": "blue"
+   },
+   {
+    "args": {
+     "key": "eval.cache.330"
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "331": {
+  "cases": [
+   {
+    "args": {},
+    "first": "first",
+    "second": "first"
+   }
+  ],
+  "v2": true
+ },
+ "332": {
+  "cases": [
+   {
+    "args": {},
+    "count": 3,
+    "listFields": {
+     "keys": [
+      "eval.cache.list.a",
+      "eval.cache.list.b",
+      "eval.cache.list.c"
+     ]
+    }
+   }
+  ],
+  "v2": true
+ },
+ "333": {
+  "cases": [
+   {
+    "args": {},
+    "cleared": 0,
+    "kept": "z"
+   }
+  ],
+  "v2": true
+ },
+ "334": {
+  "cases": [
+   {
+    "args": {
+     "numbers": [
+      4,
+      9,
+      2,
+      7
+     ]
+    },
+    "min": 2,
+    "max": 9,
+    "sum": 22
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "335": {
+  "cases": [
+   {
+    "args": {
+     "iterations": 3
+    },
+    "value": 3
+   },
+   {
+    "args": {
+     "iterations": 60
+    },
+    "httpStatus": 500
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "336": {
+  "cases": [
+   {
+    "args": {
+     "tenant": "acme"
+    },
+    "value": "acme"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "337": {
+  "cases": [
+   {
+    "args": {},
+    "existing": "yes",
+    "missing": true
+   }
+  ],
+  "v2": true
+ },
+ "338": {
+  "cases": [
+   {
+    "args": {
+     "file": "multiply.hl",
+     "a": 4
+    },
+    "value": 12
+   },
+   {
+    "args": {
+     "file": "multiply.hl"
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "339": {
+  "cases": [
+   {
+    "args": {},
+    "width": 148,
+    "height": 148
+   }
+  ],
+  "v2": true
+ },
+ "340": {
+  "mutates": true,
+  "cases": [
+   {
+    "args": {
+     "width": 64,
+     "height": 32
+    },
+    "width": 64,
+    "height": 32
+   },
+   {
+    "args": {
+     "width": 64
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "341": {
+  "mutates": true,
+  "cases": [
+   {
+    "args": {
+     "left": 10,
+     "top": 20,
+     "right": 30,
+     "bottom": 40
+    },
+    "width": 108,
+    "height": 88
+   },
+   {
+    "args": {
+     "left": 10,
+     "top": 20,
+     "right": 30
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "342": {
+  "mutates": true,
+  "cases": [
+   {
+    "args": {},
+    "exists": true,
+    "width": 148
+   }
+  ],
+  "v2": true
+ },
+ "343": {
+  "mutates": true,
+  "cases": [
+   {
+    "args": {
+     "text": "hello",
+     "size": 5
+    },
+    "value": 145
+   },
+   {
+    "args": {
+     "text": "hello"
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "344": {
+  "cases": [
+   {
+    "args": {},
+    "subject": "Quarterly figures",
+    "from": "Ada <ada@example.com>",
+    "parts": 2
+   }
+  ],
+  "v2": true
+ },
+ "345": {
+  "cases": [
+   {
+    "args": {},
+    "list": [
+     {
+      "quarter": "Q1",
+      "revenue": 100
+     },
+     {
+      "quarter": "Q2",
+      "revenue": 150
+     }
+    ]
+   }
+  ],
+  "v2": true
+ },
+ "346": {
+  "cases": [
+   {
+    "args": {
+     "text": "Hello",
+     "html": "<p>Hello</p>"
+    },
+    "valueList": [
+     "text/plain",
+     "text/html"
+    ]
+   },
+   {
+    "args": {
+     "text": "Hello"
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "347": {
+  "mutates": true,
+  "cases": [
+   {
+    "args": {
+     "text": "Staff list attached."
+    },
+    "parts": 2,
+    "text": "Staff list attached."
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "348": {
+  "mutates": true,
+  "cases": [
+   {
+    "args": {},
+    "width": 600,
+    "height": 400,
+    "bars": 3
+   }
+  ],
+  "v2": true
+ },
+ "349": {
+  "generator": true,
+  "mutates": true,
+  "cases": [
+   {
+    "args": {},
+    "result": "ok"
+   }
+  ],
+  "calls": [
+   {
+    "method": "get",
+    "path": "suppliers",
+    "rowCount": 8
+   },
+   {
+    "method": "get",
+    "path": "suppliers",
+    "args": {
+     "country": "Norway"
+    },
+    "rowCount": 3
+   }
+  ],
+  "v2": true
+ },
+ "350": {
+  "generator": true,
+  "mutates": true,
+  "cases": [
+   {
+    "args": {},
+    "result": "ok"
+   }
+  ],
+  "calls": [
+   {
+    "method": "get",
+    "path": "suppliers-count",
+    "count": 8
+   },
+   {
+    "method": "get",
+    "path": "purchase_orders-count",
+    "count": 40
+   },
+   {
+    "method": "get",
+    "path": "enrollment-count",
+    "count": 10
+   }
+  ],
+  "v2": true
+ },
+ "351": {
+  "generator": true,
+  "mutates": true,
+  "cases": [
+   {
+    "args": {},
+    "result": "ok"
+   }
+  ],
+  "calls": [
+   {
+    "method": "post",
+    "path": "products",
+    "args": {
+     "title": "Gear",
+     "price": 2.5
+    },
+    "auth": false,
+    "httpStatus": 401
+   },
+   {
+    "method": "post",
+    "path": "products",
+    "args": {
+     "title": "Gear",
+     "price": 2.5
+    },
+    "id": 13,
+    "fileExists": {
+     "/modules/fine-tune-hyperlambda/generator-eval/endpoints/suppliers.post.hl": true,
+     "/modules/fine-tune-hyperlambda/generator-eval/endpoints/stock_levels.post.hl": false,
+     "/modules/fine-tune-hyperlambda/generator-eval/endpoints/enrollment.post.hl": false
+    }
+   }
+  ],
+  "v2": true
+ },
+ "352": {
+  "generator": true,
+  "mutates": true,
+  "cases": [
+   {
+    "args": {},
+    "result": "ok"
+   }
+  ],
+  "calls": [
+   {
+    "method": "get",
+    "path": "Genre-item",
+    "args": {
+     "GenreId": 1
+    },
+    "GenreId": 1,
+    "Name": "Rock"
+   },
+   {
+    "method": "get",
+    "path": "Artist-item",
+    "args": {
+     "ArtistId": 2
+    },
+    "Name": "Accept"
+   },
+   {
+    "method": "get",
+    "path": "Genre-item",
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "353": {
+  "generator": true,
+  "mutates": true,
+  "cases": [
+   {
+    "args": {
+     "tables": [
+      "Artist",
+      "Genre"
+     ]
+    },
+    "result": "ok"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "calls": [
+   {
+    "method": "get",
+    "path": "Genre",
+    "rowCount": 25
+   },
+   {
+    "method": "get",
+    "path": "Artist",
+    "rowCount": 275,
+    "fileExists": {
+     "/modules/fine-tune-hyperlambda/generator-eval/endpoints/Album.get.hl": false
+    }
+   }
+  ],
+  "v2": true
+ },
+ "354": {
+  "generator": true,
+  "mutates": true,
+  "cases": [
+   {
+    "args": {},
+    "result": "ok"
+   }
+  ],
+  "calls": [
+   {
+    "method": "get",
+    "path": "suppliers-distinct-country",
+    "valueList": [
+     "Germany",
+     "Norway",
+     "Sweden",
+     "Switzerland"
+    ]
+   },
+   {
+    "method": "get",
+    "path": "suppliers-distinct-name",
+    "rowCount": 8
+   }
+  ],
+  "v2": true
+ },
+ "355": {
+  "generator": true,
+  "mutates": true,
+  "cases": [
+   {
+    "args": {},
+    "result": "ok"
+   }
+  ],
+  "calls": [
+   {
+    "method": "get",
+    "path": "Genre-search",
+    "args": {
+     "query": "Rock"
+    },
+    "rowCount": 2
+   },
+   {
+    "method": "get",
+    "path": "MediaType-search",
+    "args": {
+     "query": "MPEG"
+    },
+    "rowCount": 2
+   },
+   {
+    "method": "get",
+    "path": "Genre-search",
+    "throws": true,
+    "fileExists": {
+     "/modules/fine-tune-hyperlambda/generator-eval/endpoints/Album-search.get.hl": false
+    }
+   }
+  ],
+  "v2": true
+ },
+ "356": {
+  "generator": true,
+  "mutates": true,
+  "cases": [
+   {
+    "args": {},
+    "result": "ok"
+   }
+  ],
+  "calls": [
+   {
+    "method": "put",
+    "path": "products",
+    "args": {
+     "product_id": 1,
+     "price": 0.4
+    },
+    "affected": 1,
+    "sqlCheck": [
+     "generator_eval",
+     "SELECT COUNT(*) FROM products WHERE product_id = 1 AND title = 'Hex Bolt M8' AND price = 0.4",
+     "1"
+    ]
+   },
+   {
+    "method": "put",
+    "path": "products",
+    "args": {
+     "price": 1
+    },
+    "throws": true,
+    "fileExists": {
+     "/modules/fine-tune-hyperlambda/generator-eval/endpoints/suppliers.put.hl": true,
+     "/modules/fine-tune-hyperlambda/generator-eval/endpoints/stock_levels.put.hl": false
+    }
+   }
+  ],
+  "v2": true
+ },
+ "357": {
+  "generator": true,
+  "mutates": true,
+  "cases": [
+   {
+    "args": {},
+    "result": "ok"
+   }
+  ],
+  "calls": [
+   {
+    "method": "get",
+    "path": "Genre-columns",
+    "valueList": [
+     "GenreId",
+     "Name"
+    ]
+   },
+   {
+    "method": "get",
+    "path": "Album-columns",
+    "valueList": [
+     "AlbumId",
+     "Title",
+     "ArtistId"
+    ]
+   }
+  ],
+  "v2": true
+ },
+ "358": {
+  "generator": true,
+  "mutates": true,
+  "cases": [
+   {
+    "args": {
+     "role": "auditor"
+    },
+    "result": "ok"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "calls": [
+   {
+    "method": "get",
+    "path": "suppliers",
+    "auth": false,
+    "httpStatus": 401
+   },
+   {
+    "method": "get",
+    "path": "products",
+    "rowCount": 12
+   }
+  ],
+  "v2": true
+ },
+ "359": {
+  "generator": true,
+  "mutates": true,
+  "cases": [
+   {
+    "args": {},
+    "result": "ok"
+   }
+  ],
+  "calls": [
+   {
+    "method": "get",
+    "path": "customers",
+    "rowCount": 3
+   },
+   {
+    "method": "get",
+    "path": "orders",
+    "rowCount": 2,
+    "fileExists": {
+     "/modules/fine-tune-hyperlambda/generator-eval/endpoints/notes.get.hl": false
+    }
+   }
+  ],
+  "v2": true
+ },
+ "360": {
+  "generator": true,
+  "mutates": true,
+  "cases": [
+   {
+    "args": {},
+    "result": "ok"
+   }
+  ],
+  "calls": [
+   {
+    "method": "post",
+    "path": "hash-sha256",
+    "args": {
+     "text": "abc"
+    },
+    "hash": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+   },
+   {
+    "method": "post",
+    "path": "hash-md5",
+    "args": {
+     "text": "abc"
+    },
+    "hash": "900150983cd24fb0d6963f7d28e17f72"
+   },
+   {
+    "method": "post",
+    "path": "hash-sha1",
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "361": {
+  "generator": true,
+  "mutates": true,
+  "cases": [
+   {
+    "args": {},
+    "result": "ok"
+   }
+  ],
+  "calls": [
+   {
+    "method": "get",
+    "path": "products-page",
+    "args": {
+     "limit": 2,
+     "offset": 1
+    },
+    "rowCount": 2,
+    "sqlCheck": [
+     "generator_eval",
+     "SELECT COUNT(*) FROM products",
+     "12"
+    ]
+   },
+   {
+    "method": "get",
+    "path": "purchase_orders-page",
+    "rowCount": 10
+   },
+   {
+    "method": "get",
+    "path": "suppliers-page",
+    "args": {
+     "offset": 5
+    },
+    "rowCount": 3
+   }
+  ],
+  "v2": true
+ },
+ "362": {
+  "generator": true,
+  "mutates": true,
+  "cases": [
+   {
+    "args": {},
+    "result": "ok"
+   }
+  ],
+  "calls": [
+   {
+    "method": "get",
+    "path": "greet",
+    "message": "Hello"
+   },
+   {
+    "method": "get",
+    "path": "bye",
+    "message": "Goodbye"
+   }
+  ],
+  "v2": true
+ },
+ "363": {
+  "generator": true,
+  "mutates": true,
+  "cases": [
+   {
+    "args": {
+     "name": "norway",
+     "sql": "SELECT name FROM suppliers WHERE country = 'Norway' ORDER BY supplier_id"
+    },
+    "result": "ok"
+   },
+   {
+    "args": {
+     "name": "norway"
+    },
+    "throws": true
+   }
+  ],
+  "calls": [
+   {
+    "method": "get",
+    "path": "norway",
+    "list": [
+     {
+      "name": "Nordic Components"
+     },
+     {
+      "name": "Fjord Plastics"
+     },
+     {
+      "name": "Polar Fasteners"
+     }
+    ]
+   }
+  ],
+  "v2": true
+ },
+ "364": {
+  "generator": true,
+  "mutates": true,
+  "cases": [
+   {
+    "args": {
+     "name": "by-country",
+     "sql": "SELECT name FROM suppliers WHERE country = @country",
+     "parameters": [
+      "country"
+     ]
+    },
+    "result": "ok"
+   },
+   {
+    "args": {
+     "name": "by-country",
+     "sql": "SELECT 1"
+    },
+    "throws": true
+   }
+  ],
+  "calls": [
+   {
+    "method": "get",
+    "path": "by-country",
+    "args": {
+     "country": "Germany"
+    },
+    "rowCount": 3
+   },
+   {
+    "method": "get",
+    "path": "by-country",
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "365": {
+  "mutates": true,
+  "cases": [
+   {
+    "args": {},
+    "suppliers": 8,
+    "products": 12,
+    "purchase_orders": 40,
+    "stock_levels": 12,
+    "enrollment": 10
+   }
+  ],
+  "v2": true
+ },
+ "366": {
+  "generator": true,
+  "mutates": true,
+  "cases": [
+   {
+    "args": {},
+    "result": "ok"
+   }
+  ],
+  "calls": [
+   {
+    "method": "post",
+    "path": "stock_levels",
+    "args": {
+     "product": "Gear",
+     "warehouse": "OSL",
+     "qty": 1
+    },
+    "created": true
+   },
+   {
+    "method": "put",
+    "path": "stock_levels",
+    "args": {
+     "product": "Gear",
+     "warehouse": "OSL",
+     "qty": 5
+    },
+    "affected": 1,
+    "sqlCheck": [
+     "generator_eval",
+     "SELECT qty FROM stock_levels WHERE product = 'Gear' AND warehouse = 'OSL'",
+     "5"
+    ]
+   },
+   {
+    "method": "delete",
+    "path": "stock_levels",
+    "args": {
+     "product": "Gear"
+    },
+    "throws": true
+   },
+   {
+    "method": "delete",
+    "path": "stock_levels",
+    "args": {
+     "product": "Gear",
+     "warehouse": "OSL"
+    },
+    "affected": 1
+   },
+   {
+    "method": "get",
+    "path": "stock_levels",
+    "rowCount": 12
+   }
+  ],
+  "v2": true
+ },
+ "367": {
+  "generator": true,
+  "mutates": true,
+  "cases": [
+   {
+    "args": {},
+    "result": "ok"
+   }
+  ],
+  "calls": [
+   {
+    "method": "get",
+    "path": "products",
+    "auth": false,
+    "rowCount": 12
+   },
+   {
+    "method": "post",
+    "path": "products",
+    "args": {
+     "title": "Gear",
+     "price": 2.5
+    },
+    "auth": false,
+    "httpStatus": 401
+   },
+   {
+    "method": "post",
+    "path": "products",
+    "args": {
+     "title": "Gear",
+     "price": 2.5
+    },
+    "id": 13
+   },
+   {
+    "method": "post",
+    "path": "products",
+    "args": {
+     "title": "Gear"
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "368": {
+  "generator": true,
+  "mutates": true,
+  "cases": [
+   {
+    "args": {},
+    "result": "ok"
+   }
+  ],
+  "calls": [
+   {
+    "method": "post",
+    "path": "products",
+    "args": {
+     "title": "Gear"
+    },
+    "throws": true
+   },
+   {
+    "method": "post",
+    "path": "products",
+    "args": {
+     "title": "Gear",
+     "price": 1
+    },
+    "id": 13
+   }
+  ],
+  "v2": true
+ },
+ "369": {
+  "generator": true,
+  "mutates": true,
+  "cases": [
+   {
+    "args": {},
+    "result": "ok"
+   }
+  ],
+  "calls": [
+   {
+    "method": "get",
+    "path": "relay-put",
+    "verb": {
+     "anyOf": [
+      "put",
+      "PUT"
+     ]
+    }
+   },
+   {
+    "method": "get",
+    "path": "relay-delete",
+    "verb": {
+     "anyOf": [
+      "delete",
+      "DELETE"
+     ]
+    }
+   },
+   {
+    "method": "get",
+    "path": "relay-get",
+    "verb": {
+     "anyOf": [
+      "get",
+      "GET"
+     ]
+    }
+   }
+  ],
+  "v2": true
+ },
+ "370": {
+  "generator": true,
+  "mutates": true,
+  "cases": [
+   {
+    "args": {},
+    "result": "ok"
+   }
+  ],
+  "calls": [
+   {
+    "method": "get",
+    "path": "Track-by-GenreId",
+    "args": {
+     "GenreId": 1
+    },
+    "rowCount": 1297
+   },
+   {
+    "method": "get",
+    "path": "Track-by-AlbumId",
+    "args": {
+     "AlbumId": 1
+    },
+    "rowCount": 10
+   },
+   {
+    "method": "get",
+    "path": "Track-by-MediaTypeId",
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "371": {
+  "generator": true,
+  "mutates": true,
+  "cases": [
+   {
+    "args": {},
+    "result": "ok"
+   }
+  ],
+  "calls": [
+   {
+    "method": "get",
+    "path": "suppliers-rating-stats",
+    "min": 2.8,
+    "max": 4.9,
+    "avg": 4.025
+   },
+   {
+    "method": "get",
+    "path": "products-price-stats",
+    "min": 0.05,
+    "max": 149
+   },
+   {
+    "method": "get",
+    "path": "purchase_orders-total-stats",
+    "min": 81.25,
+    "max": 944
+   }
+  ],
+  "v2": true
+ },
+ "372": {
+  "generator": true,
+  "mutates": true,
+  "cases": [
+   {
+    "args": {},
+    "result": "ok"
+   }
+  ],
+  "calls": [
+   {
+    "method": "get",
+    "path": "suppliers-csv",
+    "valuePrefix": "supplier_id,name,country,rating"
+   },
+   {
+    "method": "get",
+    "path": "enrollment-csv",
+    "valuePrefix": "course_id,student_id"
+   }
+  ],
+  "v2": true
+ },
+ "373": {
+  "generator": true,
+  "mutates": true,
+  "cases": [
+   {
+    "args": {},
+    "result": "ok"
+   }
+  ],
+  "calls": [
+   {
+    "method": "post",
+    "path": "suppliers-batch",
+    "args": {
+     "items": [
+      {
+       "name": "A",
+       "country": "Norway"
+      },
+      {
+       "name": "B",
+       "country": "Sweden"
+      }
+     ]
+    },
+    "inserted": 2,
+    "sqlCheck": [
+     "generator_eval",
+     "SELECT COUNT(*) FROM suppliers",
+     "10"
+    ]
+   },
+   {
+    "method": "post",
+    "path": "products-batch",
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "374": {
+  "cases": [
+   {
+    "args": {},
+    "suppliers": 8,
+    "products": 12,
+    "purchase_orders": 40
+   }
+  ],
+  "v2": true
+ },
+ "375": {
+  "cases": [
+   {
+    "args": {
+     "a": [
+      1,
+      2,
+      3
+     ],
+     "b": [
+      10,
+      20
+     ]
+    },
+    "a": 6,
+    "b": 30,
+    "total": 36
+   },
+   {
+    "args": {
+     "a": [
+      1
+     ]
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "376": {
+  "mutates": true,
+  "cases": [
+   {
+    "args": {},
+    "value": "one,two,three"
+   }
+  ],
+  "v2": true
+ },
+ "377": {
+  "mutates": true,
+  "cases": [
+   {
+    "args": {},
+    "value": 5
+   }
+  ],
+  "v2": true
+ },
+ "378": {
+  "cases": [
+   {
+    "args": {
+     "a": 10,
+     "b": 4
+    },
+    "result": 2.5,
+    "finished": true
+   },
+   {
+    "args": {
+     "a": 10,
+     "b": 0
+    },
+    "error": "Cannot divide by zero",
+    "finished": true
+   },
+   {
+    "args": {
+     "a": 10
+    },
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "379": {
+  "cases": [
+   {
+    "args": {
+     "age": 30
+    },
+    "ok": true
+   },
+   {
+    "args": {
+     "age": 15
+    },
+    "httpStatus": 403,
+    "message": "Too young"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "380": {
+  "cases": [
+   {
+    "args": {
+     "file": "config.yaml"
+    },
+    "value": "app_name: Workflow Demo\ncurrency: EUR\nmax_items: 50"
+   },
+   {
+    "args": {
+     "file": "missing.txt"
+    },
+    "httpStatus": 404,
+    "message": "File not found",
+    "log": "Could not load file"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "381": {
+  "cases": [
+   {
+    "args": {
+     "message": "teapot"
+    },
+    "message": "teapot",
+    "status": 418,
+    "public": true
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "382": {
+  "cases": [
+   {
+    "args": {
+     "id": 5
+    },
+    "found": true
+   },
+   {
+    "args": {
+     "id": 999
+    },
+    "found": false,
+    "status": 404
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "383": {
+  "cases": [
+   {
+    "args": {},
+    "valueList": [
+     "ok",
+     "failed",
+     "ok"
+    ]
+   }
+  ],
+  "v2": true
+ },
+ "384": {
+  "cases": [
+   {
+    "args": {
+     "emails": [
+      "ada@example.com",
+      "not-an-email",
+      "bob@example.org",
+      "x@"
+     ]
+    },
+    "listFields": {
+     "valid": [
+      "ada@example.com",
+      "bob@example.org"
+     ],
+     "invalid": [
+      "not-an-email",
+      "x@"
+     ]
+    }
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "385": {
+  "cases": [
+   {
+    "args": {},
+    "attempts": 3,
+    "succeeded": true
+   }
+  ],
+  "v2": true
+ },
+ "386": {
+  "cases": [
+   {
+    "args": {},
+    "value": "early",
+    "log": "cleanup ran"
+   }
+  ],
+  "v2": true
+ },
+ "387": {
+  "cases": [
+   {
+    "args": {},
+    "parallel": true
+   }
+  ],
+  "v2": true
+ },
+ "388": {
+  "cases": [
+   {
+    "args": {
+     "value": "12"
+    },
+    "number": 12
+   },
+   {
+    "args": {
+     "value": "abc"
+    },
+    "error": "Wrapped: Not a number"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "389": {
+  "cases": [
+   {
+    "args": {
+     "url": "https://crawler-test.com/links/page_with_external_links"
+    },
+    "value": "Page with External Links"
+   },
+   {
+    "args": {
+     "url": "https://crawler-test.com/description_tags/short_meta_description"
+    },
+    "value": "Short Meta Description"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "390": {
+  "cases": [
+   {
+    "args": {
+     "url": "https://crawler-test.com/description_tags/short_meta_description"
+    },
+    "value": "short description"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "391": {
+  "cases": [
+   {
+    "args": {
+     "url": "https://crawler-test.com/canonical_tags/canonical_tag"
+    },
+    "value": "https://crawler-test.com/"
+   },
+   {
+    "args": {
+     "url": "https://crawler-test.com/description_tags/short_meta_description"
+    },
+    "value": "none"
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "392": {
+  "cases": [
+   {
+    "args": {},
+    "valueList": [
+     "http://robotto.org",
+     "http://semetrical.com",
+     "http://deepcrawl.co.uk"
+    ]
+   }
+  ],
+  "v2": true
+ },
+ "393": {
+  "cases": [
+   {
+    "args": {},
+    "nofollow": 1,
+    "followed": 2
+   }
+  ],
+  "v2": true
+ },
+ "394": {
+  "cases": [
+   {
+    "args": {},
+    "images": 4,
+    "missingAlt": 3
+   }
+  ],
+  "v2": true
+ },
+ "395": {
+  "cases": [
+   {
+    "args": {
+     "url": "https://crawler-test.com/sitemap_path/sitemap_path.xml"
+    },
+    "valueList": [
+     "https://crawler-test.com/sitemap/sitemap_path_page"
+    ]
+   },
+   {
+    "args": {
+     "url": "https://crawler-test.com/test_sitemap.xml"
+    },
+    "rowCount": 18
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "396": {
+  "cases": [
+   {
+    "args": {},
+    "internal": 12,
+    "external": 6
+   }
+  ],
+  "v2": true
+ },
+ "397": {
+  "cases": [
+   {
+    "args": {
+     "url": "https://crawler-test.com/sitemap_with_namespace.xml"
+    },
+    "valueList": [
+     "http://crawler-test.com/"
+    ]
+   },
+   {
+    "args": {
+     "url": "https://crawler-test.com/sitemap_external.xml"
+    },
+    "valueList": [
+     "https://www.wikipedia.org/"
+    ]
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "398": {
+  "cases": [
+   {
+    "args": {
+     "path": "/sitemap/only_in_sitemap/"
+    },
+    "valueList": [
+     "https://crawler-test.com/sitemap/only_in_sitemap/1",
+     "https://crawler-test.com/sitemap/only_in_sitemap/2",
+     "https://crawler-test.com/sitemap/only_in_sitemap/3"
+    ]
+   },
+   {
+    "args": {
+     "path": "/redirects/"
+    },
+    "rowCount": 3
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "399": {
+  "cases": [
+   {
+    "args": {
+     "url": "https://crawler-test.com/sitemap_index.xml"
+    },
+    "valueList": [
+     "https://crawler-test.com/sitemap_child.xml"
+    ]
+   },
+   {
+    "args": {
+     "url": "https://webscraper.io/sitemap.xml"
+    },
+    "valueList": [
+     "https://webscraper.io/pages_sitemap.xml",
+     "https://webscraper.io/blog_sitemap.xml",
+     "https://webscraper.io/marketplace_sitemap.xml"
+    ]
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "400": {
+  "cases": [
+   {
+    "args": {
+     "url": "https://crawler-test.com/sitemap_index.xml"
+    },
+    "valueList": [
+     "https://crawler-test.com"
+    ]
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "401": {
+  "cases": [
+   {
+    "args": {
+     "url": "https://crawler-test.com/sitemap_index.xml"
+    },
+    "valueList": [
+     "https://crawler-test.com"
+    ]
+   },
+   {
+    "args": {
+     "url": "https://crawler-test.com/sitemap_path/sitemap_path.xml"
+    },
+    "valueList": [
+     "https://crawler-test.com/sitemap/sitemap_path_page"
+    ]
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "402": {
+  "cases": [
+   {
+    "args": {},
+    "valueList": [
+     "Only in Sitemap 1",
+     "Only in Sitemap 2",
+     "Only in Sitemap 3"
+    ]
+   }
+  ],
+  "v2": true
+ },
+ "403": {
+  "cases": [
+   {
+    "args": {
+     "url": "https://crawler-test.com/sitemap_index.xml"
+    },
+    "list": [
+     {
+      "url": "https://crawler-test.com",
+      "title": "Crawler Test Site"
+     }
+    ]
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ },
+ "404": {
+  "cases": [
+   {
+    "args": {
+     "url": "https://crawler-test.com/test_sitemap.xml"
+    },
+    "pages": 18,
+    "secure": 12
+   },
+   {
+    "args": {},
+    "throws": true
+   }
+  ],
+  "v2": true
+ }
+}

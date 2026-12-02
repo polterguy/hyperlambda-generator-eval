@@ -1,0 +1,12 @@
+
+/*
+ * Executable Hyperlambda file that takes one mandatory string argument named text and
+ * returns that text encoded as a Base64 string.
+ * The result is returned as a plain value, not wrapped in an object.
+ */
+.arguments
+   text:string
+validators.mandatory:x:@.arguments/*/text
+convert:x:@.arguments/*/text
+   type:base64
+return:x:-

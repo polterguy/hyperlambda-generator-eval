@@ -1,0 +1,13 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "color", which must be one
+ * of "red", "green" or "blue". It returns [color] under [color].
+ */
+.arguments
+   color:string
+validators.mandatory:x:@.arguments/*/color
+validators.enum:x:@.arguments/*/color
+   .:red
+   .:green
+   .:blue
+yield
+   color:x:@.arguments/*/color

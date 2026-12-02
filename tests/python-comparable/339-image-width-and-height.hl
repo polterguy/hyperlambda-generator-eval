@@ -1,0 +1,6 @@
+/*
+ * Return the width and height in pixels of the image file
+ * "/modules/fine-tune-hyperlambda/generator-eval/workdir/qr.png" under [width] and [height].
+ */
+image.size:/modules/fine-tune-hyperlambda/generator-eval/workdir/qr.png
+return-nodes:x:-/*

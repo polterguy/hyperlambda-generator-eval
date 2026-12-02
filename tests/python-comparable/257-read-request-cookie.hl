@@ -1,0 +1,7 @@
+/*
+ * Executable Hyperlambda file that returns the value of the HTTP request cookie named "theme" under
+ * [theme].
+ */
+request.cookies.get:theme
+yield
+   theme:x:@request.cookies.get

@@ -1,0 +1,8 @@
+/*
+ * Connect to the "generator_eval" database, read the table definition for the "shipment_lines" table, and return one
+ * record per primary key column, each record holding the column's [name] and its position within the key
+ * under [pk], ordered by that position.
+ */
+data.connect:generator_eval
+   data.select:"SELECT name, pk FROM pragma_table_info('shipment_lines') WHERE pk > 0 ORDER BY pk"
+   return-nodes:x:@data.select/*

@@ -1,0 +1,23 @@
+/*
+ * Executable Hyperlambda file that takes a single "long" argument named "supplier_id", connects to the "generator_eval"
+ * database, reads the "suppliers" row whose "supplier_id" column equals [supplier_id], and returns under [label] a string of the exact form "NAME
+ * (COUNTRY)" - the row's name followed by a space and its country in parentheses.
+ */
+.arguments
+   supplier_id:long
+data.connect:generator_eval
+   data.read
+      table:suppliers
+      columns
+         name
+         country
+      where
+         and
+            supplier_id.eq:x:@.arguments/*/supplier_id
+   strings.concat
+      get-value:x:@data.read/*/*/name
+      .:" ("
+      get-value:x:@data.read/*/*/country
+      .:)
+   yield
+      label:x:@strings.concat

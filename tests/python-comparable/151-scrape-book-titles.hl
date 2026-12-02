@@ -1,0 +1,15 @@
+/*
+ * Fetch the HTML page "https://books.toscrape.com/" and return, as a list, the title of every book on the
+ * page, where each title is the value of the "title" attribute of the "a" anchor element inside that book's
+ * "h3" element.
+ * The list is returned as a plain array of strings, not wrapped in an object.
+ */
+http.get:"https://books.toscrape.com/"
+html2lambda:x:@http.get/*/content
+.titles
+for-each:x:"@html2lambda/**/h3/*/a/*/\\@title"
+   unwrap:x:+/*/*
+   add:x:@.titles
+      .
+         .:x:@.dp/#
+return-nodes:x:@.titles/*

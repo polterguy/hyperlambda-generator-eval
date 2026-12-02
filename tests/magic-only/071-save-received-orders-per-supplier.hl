@@ -1,0 +1,26 @@
+/*
+ * Connect to the "generator_eval" database, read all "purchase_orders" rows whose "status" equals "received", group
+ * them per distinct "supplier_id" counting each group's rows, save the grouped result as JSON to the file
+ * "/modules/fine-tune-hyperlambda/generator-eval/workdir/received.json", and return the number of groups under [groups].
+ */
+.rows
+data.connect:generator_eval
+   data.read
+      table:purchase_orders
+      columns
+         supplier_id
+         count(*)
+            as:count
+      where
+         and
+            status.eq:received
+      group
+         supplier_id
+   add:x:@.rows
+      get-nodes:x:@data.read/*
+lambda2json:x:@.rows/*
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/received.json
+   get-value:x:@lambda2json
+get-count:x:@.rows/*
+yield
+   groups:x:@get-count

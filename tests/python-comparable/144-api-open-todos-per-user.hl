@@ -1,0 +1,22 @@
+/*
+ * Fetch the JSON array of to-do items from "https://jsonplaceholder.typicode.com/todos", where each item
+ * has the fields "userId", "title" and a boolean "completed", and return the "title" of every item whose
+ * "userId" equals 1 and whose "completed" is false, as a list.
+ * The list is returned as a plain array of strings, not wrapped in an object.
+ */
+http.get:"https://jsonplaceholder.typicode.com/todos"
+   convert:true
+.result
+for-each:x:@http.get/*/content/*
+   if
+      and
+         eq:x:@.dp/#/*/userId
+            .:int:1
+         eq:x:@.dp/#/*/completed
+            .:bool:false
+      .lambda
+         unwrap:x:+/*/*
+         add:x:@.result
+            .
+               .:x:@.dp/#/*/title
+return-nodes:x:@.result/*

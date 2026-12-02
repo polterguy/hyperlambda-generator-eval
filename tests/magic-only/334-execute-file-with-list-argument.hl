@@ -1,0 +1,14 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory argument named "numbers", a list of integers. It
+ * executes the Hyperlambda file "/modules/fine-tune-hyperlambda/generator-eval/workdir/stats.hl", passing
+ * a copy of [numbers] as its argument named "numbers", and returns the [min], [max] and [sum] that file
+ * returns, as an object.
+ */
+.arguments
+   numbers:*
+validators.mandatory:x:@.arguments/*/numbers
+add:x:+/*/numbers
+   get-nodes:x:@.arguments/*/numbers/*
+execute-file:/modules/fine-tune-hyperlambda/generator-eval/workdir/stats.hl
+   numbers
+return-nodes:x:@execute-file/*

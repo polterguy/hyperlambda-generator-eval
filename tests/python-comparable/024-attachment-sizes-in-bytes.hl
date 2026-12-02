@@ -1,0 +1,8 @@
+/*
+ * Connect to the "generator_eval" database and read the "attachments" table, returning one record per row holding the
+ * "filename" and the size of its "payload" column in bytes under [bytes], sorted ascending by
+ * "attachment_id".
+ */
+data.connect:generator_eval
+   data.select:"SELECT filename, length(payload) AS bytes FROM attachments ORDER BY attachment_id"
+   return-nodes:x:@data.select/*

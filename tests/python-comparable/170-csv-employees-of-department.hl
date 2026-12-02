@@ -1,0 +1,20 @@
+/*
+ * Read the CSV file at "/modules/fine-tune-hyperlambda/generator-eval/workdir/employees.csv", whose columns are "id", "name", "department" and
+ * "salary", and return every employee whose "department" equals "Engineering", each holding the "name" and
+ * "salary".
+ */
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/employees.csv
+csv2lambda:x:@io.file.load
+.result
+for-each:x:@csv2lambda/*
+   if
+      eq:x:@.dp/#/*/department
+         .:Engineering
+      .lambda
+         unwrap:x:+/*/*/*
+         add:x:@.result
+            .
+               .
+                  name:x:@.dp/#/*/name
+                  salary:x:@.dp/#/*/salary
+return-nodes:x:@.result/*

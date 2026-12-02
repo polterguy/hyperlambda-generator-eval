@@ -1,0 +1,19 @@
+/*
+ * Fetch the JSON array of posts from "https://jsonplaceholder.typicode.com/posts", where each post has the
+ * fields "userId" and "title", and return the "title" of every post whose "userId" field equals 2, as a
+ * list.
+ * The list is returned as a plain array of strings, not wrapped in an object.
+ */
+http.get:"https://jsonplaceholder.typicode.com/posts"
+   convert:true
+.titles
+for-each:x:@http.get/*/content/*
+   if
+      eq:x:@.dp/#/*/userId
+         .:int:2
+      .lambda
+         unwrap:x:+/*/*
+         add:x:@.titles
+            .
+               .:x:@.dp/#/*/title
+return-nodes:x:@.titles/*

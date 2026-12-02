@@ -1,0 +1,13 @@
+
+/*
+ * Executable Hyperlambda file that takes one mandatory string argument named line containing
+ * comma-separated text and returns its individual fields as a list of separate string items,
+ * splitting on the comma character. The list is returned as a plain array of values, not
+ * wrapped in an object.
+ */
+.arguments
+   line:string
+validators.mandatory:x:@.arguments/*/line
+strings.split:x:@.arguments/*/line
+   .:,
+return-nodes:x:@strings.split/*

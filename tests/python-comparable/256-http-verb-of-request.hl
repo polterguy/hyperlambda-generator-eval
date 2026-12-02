@@ -1,0 +1,7 @@
+/*
+ * Executable Hyperlambda file that returns the HTTP verb of the current request in lowercase as a plain
+ * value, not wrapped in an object.
+ */
+request.verb
+strings.to-lower:x:-
+return:x:-

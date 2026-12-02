@@ -1,0 +1,44 @@
+/*
+ * Hyperlambda snippet that reads the names of all tables in the "generator_eval" database and loops through them,
+ * dynamically creating one GET HTTP endpoint per table that lists all of the table's rows, saving a GET
+ * endpoint named after each table in folder "/modules/fine-tune-hyperlambda/generator-eval/endpoints/". The snippet returns a success result.
+ */
+data.connect:generator_eval
+   data.select:"SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
+   for-each:x:@data.select/*
+      .table
+      set-value:x:@.table
+         get-value:x:@.dp/#/*/name
+      data.select:"SELECT name, pk, CASE WHEN upper(type) LIKE '%INT%' THEN 'long' WHEN upper(type) LIKE '%CHAR%' OR upper(type) LIKE '%TEXT%' OR upper(type) LIKE '%CLOB%' THEN 'string' WHEN upper(type) LIKE '%REAL%' OR upper(type) LIKE '%FLOA%' OR upper(type) LIKE '%DOUB%' THEN 'double' WHEN upper(type) LIKE '%DATE%' OR upper(type) LIKE '%TIME%' THEN 'date' WHEN upper(type) LIKE '%BLOB%' THEN 'bytes' ELSE 'decimal' END AS type FROM pragma_table_info(@table) ORDER BY pk, cid"
+         @table:x:@.table
+      .keys
+      .others
+      for-each:x:@data.select/*
+         if
+            eq:x:@.dp/#/*/pk
+               .:long:0
+            .lambda
+               add:x:@.others
+                  get-nodes:x:@.dp/#
+         else
+            add:x:@.keys
+               get-nodes:x:@.dp/#
+      .get-endpoint
+         .arguments
+         data.connect:generator_eval
+            data.read
+               table
+               limit:-1
+            return-nodes:x:@data.read/*
+      set-value:x:@.get-endpoint/*/data.connect/*/data.read/*/table
+         get-value:x:@.table
+      .file
+      set-value:x:@.file
+         strings.concat
+            .:/modules/fine-tune-hyperlambda/generator-eval/endpoints/
+            get-value:x:@.table
+            .:.get.hl
+      io.file.save:x:@.file
+         lambda2hyper:x:@.get-endpoint/*
+return
+   result:success

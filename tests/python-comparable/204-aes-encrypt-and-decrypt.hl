@@ -1,0 +1,15 @@
+/*
+ * Executable Hyperlambda file that takes two mandatory "string" arguments named "text" and "password". It
+ * encrypts [text] with AES using [password] as the password, then decrypts the encrypted result with AES
+ * using the same password. It returns the decrypted text as a plain value, not wrapped in an object.
+ */
+.arguments
+   text:string
+   password:string
+validators.mandatory:x:@.arguments/*/text
+validators.mandatory:x:@.arguments/*/password
+crypto.aes.encrypt:x:@.arguments/*/text
+   password:x:@.arguments/*/password
+crypto.aes.decrypt:x:@crypto.aes.encrypt
+   password:x:@.arguments/*/password
+return:x:@crypto.aes.decrypt

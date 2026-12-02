@@ -1,0 +1,6 @@
+
+// Connect to the "generator_eval" database and return the number of rows in the "suppliers" table under [n].
+data.connect:generator_eval
+   data.scalar:select count(*) from suppliers
+   yield
+      n:x:@data.scalar

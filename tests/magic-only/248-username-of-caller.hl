@@ -1,0 +1,6 @@
+/*
+ * Executable Hyperlambda file that returns the username of the authenticated caller as a plain value, not
+ * wrapped in an object.
+ */
+auth.ticket.get
+return:x:-

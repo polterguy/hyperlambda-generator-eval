@@ -1,0 +1,17 @@
+
+/*
+ * Executable Hyperlambda file that shifts a date forward. It takes two mandatory arguments:
+ * date (of type date) and days (int, the number of days to add). Returns the date that is
+ * days days after date.
+ * The result is returned as a plain value, not wrapped in an object.
+ */
+.arguments
+   date:date
+   days:int
+validators.mandatory:x:@.arguments/*/date
+validators.mandatory:x:@.arguments/*/days
+math.add
+   get-value:x:@.arguments/*/date
+   time
+      days:x:@.arguments/*/days
+return-value:x:-

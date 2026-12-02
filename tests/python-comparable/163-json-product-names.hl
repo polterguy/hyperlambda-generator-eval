@@ -1,0 +1,11 @@
+/*
+ * Read the JSON file at "/modules/fine-tune-hyperlambda/generator-eval/workdir/products.json", which is an array of objects each having "id", "name",
+ * "price" and "stock", and return a list of every object's "name".
+ * The list is returned as a plain array of strings, not wrapped in an object.
+ */
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/products.json
+json2lambda:x:@io.file.load
+map:x:@json2lambda/*
+   yield
+      .:x:@.dp/#/*/name
+return-nodes:x:@map/*

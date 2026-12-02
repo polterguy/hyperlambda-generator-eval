@@ -1,0 +1,18 @@
+/*
+ * Load the HTML file at "/modules/fine-tune-hyperlambda/generator-eval/workdir/catalog.html". Each product is a "div" element with the CSS class
+ * "product" and its price is the text of its "span" element with the CSS class "price". Return under [sum],
+ * as a decimal, the sum of all product prices on the page.
+ */
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/catalog.html
+html2lambda:x:@io.file.load
+.sum:decimal:0
+for-each:x:"@html2lambda/**/div/*/\\@class/=product/."
+   strings.join:x:"@.dp/#/**/span/*/\\@class/=price/./**/#text"
+      .:" "
+   set-value:x:@.sum
+      math.add
+         get-value:x:@.sum
+         convert:x:@strings.join
+            type:decimal
+yield
+   sum:x:@.sum

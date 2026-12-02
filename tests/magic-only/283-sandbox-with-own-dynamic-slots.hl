@@ -1,0 +1,42 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "code" holding Hyperlambda.
+ * It first creates two dynamic slots: "eval.sandbox.double", returning its [n] argument multiplied by 2,
+ * and "eval.sandbox.triple", returning its [n] argument multiplied by 3. It then evaluates [code] in a
+ * sandbox that permits invoking only the dynamic slot "eval.sandbox.double", and returning a value. It
+ * returns what the sandboxed code returns under [result], or the text "denied" under [result] when the
+ * sandbox rejects the code. Both dynamic slots are always deleted again before the file finishes, also
+ * when the sandbox rejects the code.
+ */
+.arguments
+   code:string
+validators.mandatory:x:@.arguments/*/code
+.result
+slots.create:eval.sandbox.double
+   math.multiply
+      get-value:x:@.arguments/*/n
+      .:int:2
+   return:x:-
+slots.create:eval.sandbox.triple
+   math.multiply
+      get-value:x:@.arguments/*/n
+      .:int:3
+   return:x:-
+hyper2lambda:x:@.arguments/*/code
+try
+   add:x:+/*/.lambda
+      get-nodes:x:@hyper2lambda/*
+   whitelist
+      vocabulary
+         signal:eval.sandbox.double
+         return
+      .lambda
+   set-value:x:@.result
+      get-value:x:@whitelist
+.catch
+   set-value:x:@.result
+      .:denied
+.finally
+   slots.delete:eval.sandbox.double
+   slots.delete:eval.sandbox.triple
+yield
+   result:x:@.result

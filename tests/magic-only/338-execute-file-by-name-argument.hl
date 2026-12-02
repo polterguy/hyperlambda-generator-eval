@@ -1,0 +1,19 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "file", a file name, and one
+ * mandatory "int" argument named "a". It executes the Hyperlambda file named [file] inside the folder
+ * "/modules/fine-tune-hyperlambda/generator-eval/workdir/", passing [a] as its argument named "a", and
+ * returns that file's result as a plain value.
+ */
+.arguments
+   file:string
+   a:int
+validators.mandatory:x:@.arguments/*/file
+validators.mandatory:x:@.arguments/*/a
+.path
+set-value:x:@.path
+   strings.concat
+      .:/modules/fine-tune-hyperlambda/generator-eval/workdir/
+      get-value:x:@.arguments/*/file
+execute-file:x:@.path
+   a:x:@.arguments/*/a
+return:x:-

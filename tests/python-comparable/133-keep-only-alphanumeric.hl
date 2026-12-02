@@ -1,0 +1,16 @@
+
+/*
+ * Executable Hyperlambda file that filters a string down to alphanumeric characters. It
+ * takes one mandatory string argument text. Returns text with every character that is not an
+ * ASCII letter (a-z, A-Z) or digit (0-9) removed; remaining characters keep their original
+ * order.
+ * The result is returned as a plain value, not wrapped in an object.
+ */
+.arguments
+   text:string
+validators.mandatory:x:@.arguments/*/text
+strings.matches:x:@.arguments/*/text
+   .:[a-zA-Z0-9]
+strings.join:x:@strings.matches/*
+   .:
+return:x:-

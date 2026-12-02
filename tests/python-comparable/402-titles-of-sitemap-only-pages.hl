@@ -1,0 +1,20 @@
+/*
+ * Download the XML sitemap "https://crawler-test.com/test_sitemap.xml" and parse it. For every page address
+ * in its [loc] elements that contains "/sitemap/only_in_sitemap/", download that HTML page, parse it, and
+ * take the text of its title element. Return the titles, in sitemap order, as a list of plain values.
+ */
+http.get:"https://crawler-test.com/test_sitemap.xml"
+xml2lambda:x:@http.get/*/content
+.result
+for-each:x:@xml2lambda/*/urlset/*/url/*/loc/*/\#text
+   if
+      strings.contains:x:@.dp/#
+         .:/sitemap/only_in_sitemap/
+      .lambda
+         http.get:x:@.dp/#
+         html2lambda:x:@http.get/*/content
+         unwrap:x:+/*/*
+         add:x:@.result
+            .
+               .:x:@html2lambda/*/html/*/head/*/title/*/\#text
+return-nodes:x:@.result/*

@@ -1,0 +1,23 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "int" argument named "quantity". It sends
+ * [quantity] as a JSON payload in an HTTP POST request to "http://localhost:5000/magic/modules/fine-tune-
+ * hyperlambda/generator-eval/fixtures/echo", which answers with status 400 and an [error] message when the
+ * quantity is negative. When the response status is not 200 it throws a public error with status 400 and
+ * the endpoint's [error] message, and otherwise it returns [accepted] as true.
+ */
+.arguments
+   quantity:int
+validators.mandatory:x:@.arguments/*/quantity
+http.post:"http://localhost:5000/magic/modules/fine-tune-hyperlambda/generator-eval/fixtures/echo"
+   convert:true
+   payload
+      quantity:x:@.arguments/*/quantity
+if
+   neq:x:@http.post
+      .:int:200
+   .lambda
+      throw:x:@http.post/*/content/*/error
+         public:true
+         status:400
+return
+   accepted:bool:true

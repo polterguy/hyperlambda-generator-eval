@@ -1,0 +1,6 @@
+/*
+ * Executable Hyperlambda file that returns the value of the "X-Tenant" HTTP request header under [tenant].
+ */
+request.headers.get:X-Tenant
+yield
+   tenant:x:@request.headers.get

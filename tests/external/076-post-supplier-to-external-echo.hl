@@ -1,0 +1,18 @@
+/*
+ * Send an HTTP POST request to "https://postman-echo.com/post" with a JSON body holding the "name" and
+ * "country" of the "suppliers" row in the "generator_eval" database whose "supplier_id" equals 6, then return under
+ * [echo] the "name" property the service echoes back inside its "data" object.
+ */
+data.connect:generator_eval
+   data.read
+      table:suppliers
+      where
+         and
+            supplier_id.eq:6
+   http.post:"https://postman-echo.com/post"
+      convert:true
+      payload
+         name:x:@data.read/*/*/name
+         country:x:@data.read/*/*/country
+   yield
+      echo:x:@http.post/*/content/*/data/*/name

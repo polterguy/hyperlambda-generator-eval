@@ -1,0 +1,19 @@
+/*
+ * Executable Hyperlambda file that takes a "long" argument named "product_id" and a "string" argument named
+ * "title", connects to the "generator_eval" database, and updates the "title" column of the "products" row whose
+ * "product_id" matches, returning the number of affected records under [affected].
+ */
+.arguments
+   product_id:long
+   title:string
+validators.mandatory:x:@.arguments/*/product_id
+data.connect:generator_eval
+   data.update
+      table:products
+      values
+         title:x:@.arguments/*/title
+      where
+         and
+            product_id.eq:x:@.arguments/*/product_id
+   yield
+      affected:x:@data.update

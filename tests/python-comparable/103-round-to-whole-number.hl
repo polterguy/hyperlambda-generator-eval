@@ -1,0 +1,11 @@
+
+/*
+ * Executable Hyperlambda file that takes one mandatory decimal argument named value and
+ * returns it rounded to the nearest whole number.
+ * The result is returned as a plain value, not wrapped in an object.
+ */
+.arguments
+   value:decimal
+validators.mandatory:x:@.arguments/*/value
+math.round:x:@.arguments/*/value
+return:x:-

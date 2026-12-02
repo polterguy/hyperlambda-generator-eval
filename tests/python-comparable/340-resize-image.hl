@@ -1,0 +1,17 @@
+/*
+ * Executable Hyperlambda file that takes two mandatory "int" arguments named "width" and "height". It
+ * resizes the image "/modules/fine-tune-hyperlambda/generator-eval/workdir/qr.png" to [width] by [height]
+ * pixels, saving the result as "/modules/fine-tune-hyperlambda/generator-eval/workdir/thumb.png", then
+ * returns the width and height of the saved file under [width] and [height].
+ */
+.arguments
+   width:int
+   height:int
+validators.mandatory:x:@.arguments/*/width
+validators.mandatory:x:@.arguments/*/height
+image.resize:/modules/fine-tune-hyperlambda/generator-eval/workdir/qr.png
+   width:x:@.arguments/*/width
+   height:x:@.arguments/*/height
+   dest:/modules/fine-tune-hyperlambda/generator-eval/workdir/thumb.png
+image.size:/modules/fine-tune-hyperlambda/generator-eval/workdir/thumb.png
+return-nodes:x:-/*

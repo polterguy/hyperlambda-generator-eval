@@ -1,0 +1,29 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory argument named "tables", a list of table names in
+ * the "chinook" database. For every name in [tables], and for no other table, it creates the HTTP GET
+ * endpoint "modules/fine-tune-hyperlambda/generator-eval/endpoints/" followed by the table name, whose
+ * folder already exists. Each endpoint takes no arguments and returns every row of its table with all its
+ * columns. It returns [result] as "ok".
+ */
+.arguments
+   tables:*
+validators.mandatory:x:@.arguments/*/tables
+for-each:x:@.arguments/*/tables/*
+   .endpoint
+      data.connect:chinook
+         data.read
+            table
+            limit:long:-1
+         return-nodes:x:@data.read/*
+   set-value:x:@.endpoint/*/data.connect/*/data.read/*/table
+      get-value:x:@.dp/#
+   .file
+   set-value:x:@.file
+      strings.concat
+         .:/modules/fine-tune-hyperlambda/generator-eval/endpoints/
+         get-value:x:@.dp/#
+         .:.get.hl
+   io.file.save:x:@.file
+      lambda2hyper:x:@.endpoint/*
+return
+   result:ok

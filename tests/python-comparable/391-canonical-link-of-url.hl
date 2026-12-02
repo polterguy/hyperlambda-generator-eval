@@ -1,0 +1,15 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "url". It downloads the
+ * HTML page at [url], parses the HTML, and returns the [href] attribute of the page's link element whose
+ * [rel] attribute is "canonical" as a plain value, or the text "none" when the page has no such link.
+ */
+.arguments
+   url:string
+validators.mandatory:x:@.arguments/*/url
+http.get:x:@.arguments/*/url
+html2lambda:x:@http.get/*/content
+if
+   exists:x:@html2lambda/**/link/*/\@rel/=canonical
+   .lambda
+      return:x:@html2lambda/**/link/*/\@rel/=canonical/./*/\@href
+return:none

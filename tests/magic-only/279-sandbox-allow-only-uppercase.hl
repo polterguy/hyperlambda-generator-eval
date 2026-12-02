@@ -1,0 +1,18 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "code" holding Hyperlambda.
+ * It parses [code] and evaluates it in a sandbox that permits only uppercasing text, concatenating text and
+ * returning a value, and returns the value the sandboxed code returns as a plain value.
+ */
+.arguments
+   code:string
+validators.mandatory:x:@.arguments/*/code
+hyper2lambda:x:@.arguments/*/code
+add:x:+/*/.lambda
+   get-nodes:x:@hyper2lambda/*
+whitelist
+   vocabulary
+      strings.to-upper
+      strings.concat
+      return
+   .lambda
+return:x:@whitelist

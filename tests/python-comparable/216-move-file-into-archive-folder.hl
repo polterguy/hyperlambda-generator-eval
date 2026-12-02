@@ -1,0 +1,13 @@
+/*
+ * Move the file "/modules/fine-tune-hyperlambda/generator-eval/workdir/io/todo.txt" into the folder
+ * "/modules/fine-tune-hyperlambda/generator-eval/workdir/io/archive/", keeping its name. Return whether
+ * the file still exists at its old path under [source_exists], and whether it exists at its new path under
+ * [target_exists], both as booleans.
+ */
+io.file.move:/modules/fine-tune-hyperlambda/generator-eval/workdir/io/todo.txt
+   .:/modules/fine-tune-hyperlambda/generator-eval/workdir/io/archive/todo.txt
+io.file.exists:/modules/fine-tune-hyperlambda/generator-eval/workdir/io/todo.txt
+io.file.exists:/modules/fine-tune-hyperlambda/generator-eval/workdir/io/archive/todo.txt
+yield
+   source_exists:x:@io.file.exists/@io.file.exists
+   target_exists:x:@io.file.exists

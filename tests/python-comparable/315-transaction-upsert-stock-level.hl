@@ -1,0 +1,44 @@
+/*
+ * Executable Hyperlambda file that takes two mandatory "string" arguments named "product" and "warehouse",
+ * and one mandatory "int" argument named "qty". In one database transaction on the "generator_eval"
+ * database, if the "stock_levels" table has a row for [product] and [warehouse], it sets that row's [qty]
+ * to [qty], and otherwise it inserts a new row with all three values. It commits, and returns whether it
+ * inserted a new row as a boolean under [created].
+ */
+.arguments
+   product:string
+   warehouse:string
+   qty:int
+validators.mandatory:x:@.arguments/*/product
+validators.mandatory:x:@.arguments/*/warehouse
+validators.mandatory:x:@.arguments/*/qty
+data.connect:generator_eval
+   data.transaction.create
+      .created:bool:false
+      data.scalar:"SELECT COUNT(*) FROM stock_levels WHERE product = @product AND warehouse = @warehouse"
+         @product:x:@.arguments/*/product
+         @warehouse:x:@.arguments/*/warehouse
+      if
+         eq:x:@data.scalar
+            .:long:0
+         .lambda
+            data.create
+               table:stock_levels
+               values
+                  product:x:@.arguments/*/product
+                  warehouse:x:@.arguments/*/warehouse
+                  qty:x:@.arguments/*/qty
+            set-value:x:@.created
+               .:bool:true
+      else
+         data.update
+            table:stock_levels
+            values
+               qty:x:@.arguments/*/qty
+            where
+               and
+                  product.eq:x:@.arguments/*/product
+                  warehouse.eq:x:@.arguments/*/warehouse
+      data.transaction.commit
+      yield
+         created:x:@.created

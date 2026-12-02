@@ -1,0 +1,32 @@
+/*
+ * Hyperlambda snippet that, for each of the hash algorithms "md5", "sha1" and "sha256", creates the HTTP
+ * POST endpoint "modules/fine-tune-hyperlambda/generator-eval/endpoints/hash-" followed by the algorithm
+ * name, whose folder already exists. Each endpoint takes one mandatory "string" argument named "text",
+ * validates that it is given, and returns the hash of [text] made with its algorithm, as hexadecimal text,
+ * under [hash]. The snippet returns [result] as "ok".
+ */
+.algorithms
+   .:md5
+   .:sha1
+   .:sha256
+for-each:x:@.algorithms/*
+   .endpoint
+      .arguments
+         text:string
+      validators.mandatory:x:@.arguments/*/text
+      crypto.hash:x:@.arguments/*/text
+         algorithm
+      yield
+         hash:x:@crypto.hash
+   set-value:x:@.endpoint/*/crypto.hash/*/algorithm
+      get-value:x:@.dp/#
+   .file
+   set-value:x:@.file
+      strings.concat
+         .:/modules/fine-tune-hyperlambda/generator-eval/endpoints/hash-
+         get-value:x:@.dp/#
+         .:.post.hl
+   io.file.save:x:@.file
+      lambda2hyper:x:@.endpoint/*
+return
+   result:ok

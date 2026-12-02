@@ -1,0 +1,31 @@
+/*
+ * Executable Hyperlambda file that takes an optional "string" argument named "site.like", an optional
+ * "long" argument named "battery.eq" and two optional "date" arguments named "taken.mt" and "taken.lt". It
+ * connects to the "generator_eval" database and reads the "device_snapshots" table, applying each supplied argument as
+ * the corresponding filter on its column and ignoring omitted ones, returning the "snapshot_id", "device",
+ * "site", "battery" and "taken" columns of matching rows sorted ascending by "snapshot_id".
+ */
+.arguments
+   site.like:string
+   battery.eq:long
+   taken.mt:date
+   taken.lt:date
+data.connect:generator_eval
+   add:x:./*/data.read/*/where/*/and
+      get-nodes:x:@.arguments/*/site.like
+      get-nodes:x:@.arguments/*/battery.eq
+      get-nodes:x:@.arguments/*/taken.mt
+      get-nodes:x:@.arguments/*/taken.lt
+   data.read
+      table:device_snapshots
+      columns
+         snapshot_id
+         device
+         site
+         battery
+         taken
+      where
+         and
+      order:snapshot_id
+      direction:asc
+   return-nodes:x:@data.read/*

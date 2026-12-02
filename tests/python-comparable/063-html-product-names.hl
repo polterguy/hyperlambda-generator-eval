@@ -1,0 +1,19 @@
+/*
+ * Load the HTML file at "/modules/fine-tune-hyperlambda/generator-eval/workdir/catalog.html". Each product is a "div" element with the CSS class
+ * "product", and the product's name is the text of the "h4" element inside it. Return the product names
+ * under [items] as a flat array of plain strings in document order.
+ */
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/catalog.html
+html2lambda:x:@io.file.load
+.items
+for-each:x:"@html2lambda/**/div/*/\\@class/=product/."
+   .t
+   set-value:x:@.t
+      strings.join:x:@.dp/#/**/h4/[0,1]/**/#text
+         .:" "
+   unwrap:x:+/*/*
+   add:x:@.items
+      .
+         .:x:@.t
+yield
+   items:x:@.items/*

@@ -1,0 +1,28 @@
+/*
+ * Executable Hyperlambda file that takes a single integer argument named "minInvoices", connects to the
+ * "chinook" database, and reads the "Invoice" table, returning one entry per distinct "BillingCountry"
+ * value that has at least "minInvoices" rows, each entry holding the "BillingCountry", the number of its
+ * rows under [invoices], and the sum of its "Total" column under [total], ordered by [total] descending.
+ */
+.arguments
+   minInvoices:long
+data.connect:chinook
+   data.read
+      table:Invoice
+      columns
+         BillingCountry
+         count(*)
+            as:invoices
+         sum(Total)
+            as:total
+      group
+         BillingCountry
+      order:total
+         direction:desc
+      limit:int:-1
+   filter:x:@data.read/*
+      mte
+         get-value:x:@.dp/#/*/invoices
+         get-value:x:@.arguments/*/minInvoices
+      return:x:@mte
+   return-nodes:x:@filter/*

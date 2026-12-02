@@ -1,0 +1,25 @@
+
+/*
+ * Executable Hyperlambda file that takes one mandatory string argument named sentence and
+ * returns one object per distinct word in the sentence (words separated by single spaces),
+ * each object having a field word holding the word and an integer field count holding how
+ * many times that word occurs in the sentence.
+ */
+.arguments
+   sentence:string
+validators.mandatory:x:@.arguments/*/sentence
+strings.split:x:@.arguments/*/sentence
+   .:" "
+.words
+for-each:x:@strings.split/*
+   if
+      not-exists:x:"@.words/*/*/word/\"={@.dp/#}\""
+      .lambda
+         unwrap:x:+/*/*/*
+         add:x:@.words
+            .
+               .
+                  word:x:@.dp/#
+                  count:int:0
+   math.increment:x:"@.words/*/*/word/\"={@.dp/#}\"/./*/count"
+return-nodes:x:@.words/*

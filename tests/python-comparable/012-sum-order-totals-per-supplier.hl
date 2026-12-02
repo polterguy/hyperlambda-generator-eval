@@ -1,0 +1,26 @@
+/*
+ * Executable Hyperlambda file that takes a single "decimal" argument named "minTotal", connects to the "generator_eval"
+ * database, and reads the "purchase_orders" table grouped per distinct "supplier_id", returning one entry
+ * per group holding the "supplier_id" and the sum of its "total" column under "sum", but only for groups
+ * whose sum is at least "minTotal", sorted descending by sum.
+ */
+.arguments
+   minTotal:decimal
+data.connect:generator_eval
+   data.read
+      table:purchase_orders
+      columns
+         supplier_id
+         sum(total)
+            as:sum
+      group
+         supplier_id
+      order:sum
+         direction:desc
+      limit:int:-1
+   filter:x:@data.read/*
+      mte
+         get-value:x:@.dp/#/*/sum
+         get-value:x:@.arguments/*/minTotal
+      return:x:@mte
+   return-nodes:x:@filter/*

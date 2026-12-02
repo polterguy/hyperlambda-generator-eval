@@ -1,0 +1,45 @@
+/*
+ * Hyperlambda snippet that creates two new HTTP GET endpoints at once, saved in folder "/modules/fine-tune-hyperlambda/generator-eval/endpoints/" as
+ * "chinook-tables" and "chinook-row-counts". The first returns the names of all tables in the "chinook"
+ * database, one record per table holding its [name], sorted alphabetically. The second returns one record
+ * per table holding its [name] and the number of rows in it under [count]. If either endpoint file already
+ * exists from before, the snippet throws an exception with the message "Endpoint already exists" instead of
+ * overwriting anything. Finally the snippet returns a success result.
+ */
+if
+   or
+      io.file.exists:/modules/fine-tune-hyperlambda/generator-eval/endpoints/chinook-tables.get.hl
+      io.file.exists:/modules/fine-tune-hyperlambda/generator-eval/endpoints/chinook-row-counts.get.hl
+   .lambda
+      throw:Endpoint already exists
+.tables
+   .arguments
+   data.connect:chinook
+      data.select:"SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
+      return-nodes:x:@data.select/*
+.counts
+   .arguments
+   .result
+   data.connect:chinook
+      data.select:"SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
+      for-each:x:@data.select/*
+         .sql
+         set-value:x:@.sql
+            strings.concat
+               .:"SELECT count(*) FROM ["
+               get-value:x:@.dp/#/*/name
+               .:"]"
+         data.scalar:x:@.sql
+         unwrap:x:+/*/*/*
+         add:x:@.result
+            .
+               .
+                  name:x:@.dp/#/*/name
+                  count:x:@data.scalar
+   return-nodes:x:@.result/*
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/endpoints/chinook-tables.get.hl
+   lambda2hyper:x:@.tables/*
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/endpoints/chinook-row-counts.get.hl
+   lambda2hyper:x:@.counts/*
+return
+   result:success

@@ -1,0 +1,22 @@
+/*
+ * Executable Hyperlambda file that takes two optional arguments, a "string" named "status" and a "decimal"
+ * named "price". It sends an HTTP PATCH request to "http://localhost:5000/magic/modules/fine-tune-
+ * hyperlambda/generator-eval/fixtures/echo" with a JSON payload holding only the arguments the caller
+ * supplied. It returns how many fields the endpoint echoes back under [body] as [count], and the echoed
+ * [status] as [status]. The endpoint at "http://localhost:5000/magic/modules/fine-tune-
+ * hyperlambda/generator-eval/fixtures/echo" echoes the request back as JSON, with the HTTP verb under
+ * [verb], every argument it received under [body], and the received "Authorization" and "X-Echo" headers
+ * under [authorization] and [x-echo].
+ */
+.arguments
+   status:string
+   price:decimal
+add:x:+/*/payload
+   get-nodes:x:@.arguments/*
+http.patch:"http://localhost:5000/magic/modules/fine-tune-hyperlambda/generator-eval/fixtures/echo"
+   convert:true
+   payload
+get-count:x:@http.patch/*/content/*/body/*
+yield
+   count:x:@get-count
+   status:x:@http.patch/*/content/*/body/*/status

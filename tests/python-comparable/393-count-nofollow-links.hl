@@ -1,0 +1,20 @@
+/*
+ * Download the HTML page "https://crawler-test.com/links/nofollow_and_follow_link" and parse it. Count the
+ * link elements whose [rel] attribute is "nofollow", and the link elements without that, and return the
+ * counts under [nofollow] and [followed].
+ */
+http.get:"https://crawler-test.com/links/nofollow_and_follow_link"
+html2lambda:x:@http.get/*/content
+.nofollow:int:0
+.followed:int:0
+for-each:x:@html2lambda/**/a
+   if
+      eq:x:@.dp/#/*/\@rel
+         .:nofollow
+      .lambda
+         math.increment:x:@.nofollow
+   else
+      math.increment:x:@.followed
+yield
+   nofollow:x:@.nofollow
+   followed:x:@.followed

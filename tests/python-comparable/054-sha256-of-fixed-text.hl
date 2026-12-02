@@ -1,0 +1,7 @@
+/*
+ * Compute the SHA-256 hash of the exact text "t5 rocks" and return it as a lowercase hexadecimal string
+ * under [digest].
+ */
+crypto.hash.sha256:t5 rocks
+yield
+   digest:x:@crypto.hash.sha256

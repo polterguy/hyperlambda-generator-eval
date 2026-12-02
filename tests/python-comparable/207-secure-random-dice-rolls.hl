@@ -1,0 +1,43 @@
+/*
+ * Draw 500 cryptographically secure random integers from 1 to 6, both included, and return the smallest
+ * drawn value under [min], the largest drawn value under [max], and how many different values were drawn
+ * under [distinct].
+ */
+.values
+.i:int:0
+while
+   lt:x:@.i
+      .:int:500
+   .lambda
+      crypto.random.int
+         max:int:6
+      math.add
+         get-value:x:@crypto.random.int
+         .:int:1
+      unwrap:x:+/*/*
+      add:x:@.values
+         .
+            .:x:@math.add
+      math.increment:x:@.i
+.min:int:7
+.max:int:0
+.distinct
+for-each:x:@.values/*
+   set-value:x:@.min
+      math.min:x:@.min
+         get-value:x:@.dp/#
+   set-value:x:@.max
+      math.max:x:@.max
+         get-value:x:@.dp/#
+   if
+      not-exists:x:@.distinct/*/={@.dp/#}
+      .lambda
+         unwrap:x:+/*/*
+         add:x:@.distinct
+            .
+               .:x:@.dp/#
+get-count:x:@.distinct/*
+yield
+   min:x:@.min
+   max:x:@.max
+   distinct:x:@get-count

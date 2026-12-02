@@ -1,0 +1,22 @@
+/*
+ * Executable Hyperlambda file that takes a single "long" argument named "minSalary". It reads the CSV file
+ * at "/modules/fine-tune-hyperlambda/generator-eval/workdir/staff.csv", whose columns are "id", "name", "department" and "salary", keeps only rows
+ * whose numeric "salary" is at least "minSalary", saves the kept rows as CSV to "/modules/fine-tune-hyperlambda/generator-eval/workdir/filtered.csv",
+ * and returns the number of kept rows under [kept].
+ */
+.arguments
+   minSalary:long
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/staff.csv
+csv2lambda:x:@io.file.load
+filter:x:@csv2lambda/*
+   mte
+      convert:x:@.dp/#/*/salary
+         type:long
+      get-value:x:@.arguments/*/minSalary
+   return:x:@mte
+lambda2csv:x:@filter/*
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/filtered.csv
+   get-value:x:@lambda2csv
+get-count:x:@filter/*
+yield
+   kept:x:@get-count

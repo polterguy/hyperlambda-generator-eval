@@ -1,0 +1,15 @@
+/*
+ * Connect to the "generator_eval" database and read the table definitions of the "products" and "shipment_lines"
+ * tables, returning under [shared] the names of columns that exist in both tables, as a flat array of plain
+ * strings sorted alphabetically.
+ */
+.common
+data.connect:generator_eval
+   data.select:"SELECT name FROM pragma_table_info('products') INTERSECT SELECT name FROM pragma_table_info('shipment_lines') ORDER BY name"
+   for-each:x:@data.select/*
+      unwrap:x:+/*/*
+      add:x:@.common
+         .
+            .:x:@.dp/#/*/name
+yield
+   shared:x:@.common/*

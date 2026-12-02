@@ -1,0 +1,18 @@
+/*
+ * Executable Hyperlambda file that takes a single integer argument named "genreId", connects to the
+ * "chinook" database, and reads the "Track" table, returning under [count] the number of rows whose
+ * "GenreId" column equals the argument.
+ */
+.arguments
+   genreId:long
+data.connect:chinook
+   data.read
+      table:Track
+      columns
+         count(*)
+            as:count
+      where
+         and
+            GenreId.eq:x:@.arguments/*/genreId
+   yield
+      count:x:@data.read/*/*/count

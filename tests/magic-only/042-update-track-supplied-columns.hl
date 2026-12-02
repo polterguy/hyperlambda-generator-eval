@@ -1,0 +1,23 @@
+/*
+ * Executable Hyperlambda file that takes a mandatory "long" argument named "TrackId" plus an optional
+ * "string" argument named "Name" and an optional "string" argument named "Composer", validating that
+ * "TrackId" is supplied before updating. It connects to the "chinook" database and updates only the columns
+ * actually supplied on the matching "Track" row, returning the number of affected records under [affected].
+ */
+.arguments
+   TrackId:long
+   Name:string
+   Composer:string
+validators.mandatory:x:@.arguments/*/TrackId
+data.connect:chinook
+   add:x:./*/data.update/*/values
+      get-nodes:x:@.arguments/*/Name
+      get-nodes:x:@.arguments/*/Composer
+   data.update
+      table:Track
+      where
+         and
+            TrackId.eq:x:@.arguments/*/TrackId
+      values
+   yield
+      affected:x:@data.update

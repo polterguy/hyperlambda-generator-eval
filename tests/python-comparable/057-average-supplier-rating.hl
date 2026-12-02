@@ -1,0 +1,8 @@
+/*
+ * Connect to the "generator_eval" database and return under [mean] the average of the "rating" column across all rows
+ * in the "suppliers" table.
+ */
+data.connect:generator_eval
+   data.scalar:select avg(rating) from suppliers
+   yield
+      mean:x:@data.scalar

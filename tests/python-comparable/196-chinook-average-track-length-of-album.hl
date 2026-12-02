@@ -1,0 +1,18 @@
+/*
+ * Executable Hyperlambda file that takes a single integer argument named "albumId", connects to the
+ * "chinook" database, and reads the "Track" table, returning under [average] the integer average of the
+ * "Milliseconds" column across all rows whose "AlbumId" column equals the argument.
+ */
+.arguments
+   albumId:long
+data.connect:chinook
+   data.read
+      table:Track
+      columns
+         cast(avg(Milliseconds) as integer)
+            as:avg
+      where
+         and
+            AlbumId.eq:x:@.arguments/*/albumId
+   yield
+      average:x:@data.read/*/*/avg

@@ -1,0 +1,134 @@
+/*
+ * Hyperlambda snippet that reads the names of all tables in the "chinook" database and loops through them,
+ * dynamically creating GET and PUT endpoints for every table, saving endpoints named after each table in
+ * folder "/modules/fine-tune-hyperlambda/generator-eval/endpoints/". The GET endpoint takes two mandatory "long" arguments named "limit" and "offset",
+ * validating that both are supplied, and returns the page of rows they describe sorted ascending by the
+ * table's first primary key column. The PUT endpoint validates its primary key arguments, updates only
+ * supplied columns, returns [affected], and is skipped for tables where every column is part of the key.
+ * The snippet returns a success result.
+ */
+data.connect:chinook
+   data.select:"SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
+   for-each:x:@data.select/*
+      .table
+      set-value:x:@.table
+         get-value:x:@.dp/#/*/name
+      data.select:"SELECT name, pk, CASE WHEN upper(type) LIKE '%INT%' THEN 'long' WHEN upper(type) LIKE '%CHAR%' OR upper(type) LIKE '%TEXT%' OR upper(type) LIKE '%CLOB%' THEN 'string' WHEN upper(type) LIKE '%REAL%' OR upper(type) LIKE '%FLOA%' OR upper(type) LIKE '%DOUB%' THEN 'double' WHEN upper(type) LIKE '%DATE%' OR upper(type) LIKE '%TIME%' THEN 'date' WHEN upper(type) LIKE '%BLOB%' THEN 'bytes' ELSE 'decimal' END AS type FROM pragma_table_info(@table) ORDER BY pk, cid"
+         @table:x:@.table
+      .keys
+      .others
+      for-each:x:@data.select/*
+         if
+            eq:x:@.dp/#/*/pk
+               .:long:0
+            .lambda
+               add:x:@.others
+                  get-nodes:x:@.dp/#
+         else
+            add:x:@.keys
+               get-nodes:x:@.dp/#
+      if
+         exists:x:@.keys/*
+         .lambda
+            .get-endpoint
+               .arguments
+                  limit:long
+                  offset:long
+               validators.mandatory:x:@.arguments/*/limit
+               validators.mandatory:x:@.arguments/*/offset
+               data.connect:chinook
+                  data.read
+                     table
+                     limit:x:@.arguments/*/limit
+                     offset:x:@.arguments/*/offset
+                     order
+                     direction:asc
+                  return-nodes:x:@data.read/*
+            set-value:x:@.get-endpoint/*/data.connect/*/data.read/*/table
+               get-value:x:@.table
+            set-value:x:@.get-endpoint/*/data.connect/*/data.read/*/order
+               get-value:x:@.keys/0/*/name
+            .file
+            set-value:x:@.file
+               strings.concat
+                  .:/modules/fine-tune-hyperlambda/generator-eval/endpoints/
+                  get-value:x:@.table
+                  .:.get.hl
+            io.file.save:x:@.file
+               lambda2hyper:x:@.get-endpoint/*
+      if
+         and
+            exists:x:@.keys/*
+            exists:x:@.others/*
+         .lambda
+            .put-endpoint
+               .arguments
+               data.connect:chinook
+                  data.update
+                     table
+                     values
+                     where
+                        and
+                  yield
+                     affected:x:@data.update
+            set-value:x:@.put-endpoint/*/data.connect/*/data.update/*/table
+               get-value:x:@.table
+            for-each:x:@.keys/*
+               unwrap:x:+/*/*
+               add:x:@.put-endpoint/*/.arguments
+                  .
+                     .:x:@.dp/#/*/type
+               set-name:x:@.put-endpoint/*/.arguments/0/-
+                  get-value:x:@.dp/#/*/name
+            for-each:x:@.others/*
+               unwrap:x:+/*/*
+               add:x:@.put-endpoint/*/.arguments
+                  .
+                     .:x:@.dp/#/*/type
+               set-name:x:@.put-endpoint/*/.arguments/0/-
+                  get-value:x:@.dp/#/*/name
+            for-each:x:@.keys/*
+               .x
+               set-value:x:@.x
+                  strings.concat
+                     .:@.arguments/*/
+                     get-value:x:@.dp/#/*/name
+               .validator
+                  validators.mandatory
+               set-x:x:@.validator/*/validators.mandatory
+                  convert:x:@.x
+                     type:x
+               insert-before:x:@.put-endpoint/*/data.connect
+                  get-nodes:x:@.validator/*
+            for-each:x:@.keys/*
+               .x
+               set-value:x:@.x
+                  strings.concat
+                     .:@.arguments/*/
+                     get-value:x:@.dp/#/*/name
+               .statements
+                  add:x:./*/data.update/*/where/*/and
+                     get-nodes
+                  remove-nodes
+               set-x:x:@.statements/*/add/*/get-nodes
+                  convert:x:@.x
+                     type:x
+               set-x:x:@.statements/*/remove-nodes
+                  convert:x:@.x
+                     type:x
+               insert-before:x:@.put-endpoint/*/data.connect/*/data.update
+                  get-nodes:x:@.statements/*
+            insert-before:x:@.put-endpoint/*/data.connect/*/data.update
+               .
+                  add:x:./*/data.update/*/values
+                     get-nodes:x:@.arguments/*
+            .file
+            set-value:x:@.file
+               strings.concat
+                  .:/modules/fine-tune-hyperlambda/generator-eval/endpoints/
+                  get-value:x:@.table
+                  .:.put.hl
+            io.file.save:x:@.file
+               lambda2hyper:x:@.put-endpoint/*
+return
+   result:success

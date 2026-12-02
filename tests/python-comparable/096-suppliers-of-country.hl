@@ -1,0 +1,24 @@
+/*
+ * Executable Hyperlambda file that takes a "string" argument named "country" and a "double" argument named
+ * "minRating", connects to the "generator_eval" database, and reads the "suppliers" table, returning the "supplier_id",
+ * "name" and "rating" columns of all rows whose "country" equals the first argument AND whose "rating" is
+ * at least the second, sorted ascending by "supplier_id".
+ */
+.arguments
+   country:string
+   minRating:double
+data.connect:generator_eval
+   data.read
+      table:suppliers
+      limit:-1
+      columns
+         supplier_id
+         name
+         rating
+      where
+         and
+            country.eq:x:@.arguments/*/country
+            rating.mte:x:@.arguments/*/minRating
+      order:supplier_id
+      direction:asc
+   return-nodes:x:@data.read/*

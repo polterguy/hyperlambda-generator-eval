@@ -1,0 +1,19 @@
+/*
+ * Construct a MIME entity of type "multipart/mixed" holding two parts: a "text/plain" part with the content
+ * "Monthly staff export attached." and an attachment part carrying the file "/modules/fine-tune-hyperlambda/generator-eval/workdir/staff.csv". Return
+ * the top-level Content-Type of the constructed entity - the value starting with "multipart/mixed" - under
+ * [type].
+ */
+mime.create:multipart/mixed
+   entity:text/plain
+      content:Monthly staff export attached.
+   entity:text/csv
+      filename:/modules/fine-tune-hyperlambda/generator-eval/workdir/staff.csv
+strings.split:x:@mime.create
+   .:"\n"
+strings.replace:x:@strings.split/0
+   .:"Content-Type: "
+   .:
+strings.trim:x:@strings.replace
+yield
+   type:x:@strings.trim

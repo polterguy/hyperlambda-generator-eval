@@ -1,0 +1,17 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "status". Using the
+ * SQLite-specific database slots rather than the generic ones, it connects to the "generator_eval"
+ * database and returns how many rows in the "purchase_orders" table have [status] as their [status] under
+ * [orders], and the sum of their [total] column under [sum].
+ */
+.arguments
+   status:string
+validators.mandatory:x:@.arguments/*/status
+sqlite.connect:generator_eval
+   sqlite.scalar:"SELECT COUNT(*) FROM purchase_orders WHERE status = @status"
+      @status:x:@.arguments/*/status
+   sqlite.scalar:"SELECT SUM(total) FROM purchase_orders WHERE status = @status"
+      @status:x:@.arguments/*/status
+   yield
+      orders:x:@sqlite.scalar/@sqlite.scalar
+      sum:x:@sqlite.scalar

@@ -1,0 +1,28 @@
+
+/*
+ * Executable Hyperlambda file that takes one mandatory non-negative integer argument named n
+ * and returns its factorial (the product of all integers from 1 to n, with the factorial of
+ * 0 defined as 1) as a single value.
+ * The result is returned as a plain value, not wrapped in an object.
+ */
+.arguments
+   n:int
+validators.mandatory:x:@.arguments/*/n
+validators.integer:x:@.arguments/*/n
+   min:int:0
+if
+   eq:x:@.arguments/*/n
+      .:int:0
+   .lambda
+      return-value:int:1
+.result:long:1
+.i:long:1
+while
+   lte:x:@.i
+      get-value:x:@.arguments/*/n
+   .lambda
+      set-value:x:@.result
+         math.multiply:x:@.result
+            get-value:x:@.i
+      math.increment:x:@.i
+return:x:@.result

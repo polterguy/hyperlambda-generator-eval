@@ -1,0 +1,6 @@
+/*
+ * HTML page the generator eval converts to Markdown, returned as "text/html".
+ */
+response.headers.set
+   Content-Type:text/html
+return:"<html><body><h1>Release notes</h1><p>Version <strong>2.4</strong> is out.</p><ul><li>Faster imports</li><li>New dashboard</li></ul><p>Read the <a href=\"https://example.com/changelog\">changelog</a>.</p></body></html>"

@@ -1,0 +1,15 @@
+/*
+ * Connect to the "generator_eval" database and read the "products" table, returning the smallest value of the "price"
+ * column under [cheapest] and the largest under [priciest], across all rows.
+ */
+data.connect:generator_eval
+   data.read
+      table:products
+      columns
+         min(price)
+            as:min
+         max(price)
+            as:max
+   yield
+      cheapest:x:@data.read/*/*/min
+      priciest:x:@data.read/*/*/max

@@ -1,0 +1,31 @@
+
+/*
+ * Executable Hyperlambda file that takes one mandatory string argument named text and
+ * returns the boolean true when the text reads identically forwards and backwards ignoring
+ * letter case, otherwise returns boolean false.
+ * The result is returned as a plain value, not wrapped in an object.
+ */
+.arguments
+   text:string
+validators.mandatory:x:@.arguments/*/text
+.lower
+set-value:x:@.lower
+   strings.to-lower:x:@.arguments/*/text
+.reversed:
+.i
+set-value:x:@.i
+   strings.length:x:@.lower
+while
+   mt:x:@.i
+      .:int:0
+   .lambda
+      math.decrement:x:@.i
+      set-value:x:@.reversed
+         strings.concat
+            get-value:x:@.reversed
+            strings.substring:x:@.lower
+               get-value:x:@.i
+               .:int:1
+eq:x:@.lower
+   get-value:x:@.reversed
+return:x:@eq

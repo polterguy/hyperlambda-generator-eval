@@ -1,0 +1,15 @@
+/*
+ * Read the CSV file at "/modules/fine-tune-hyperlambda/generator-eval/workdir/sales.csv", whose columns are "id", "amount" and "category", and return
+ * the numeric sum of the "amount" column across all rows under [total].
+ */
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/sales.csv
+csv2lambda:x:@io.file.load
+.total:decimal:0
+for-each:x:@csv2lambda/*
+   set-value:x:@.total
+      math.add
+         get-value:x:@.total
+         convert:x:@.dp/#/*/amount
+            type:decimal
+yield
+   total:x:@.total

@@ -1,0 +1,26 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "url", the address of an XML
+ * sitemap index. It downloads and parses the index, downloads and parses every sitemap its [sitemap]
+ * elements point to, then downloads and parses every HTML page those sitemaps' [loc] elements point to,
+ * and returns one object per page, in order, with the page's address under [url] and the text of its title
+ * element under [title].
+ */
+.arguments
+   url:string
+validators.mandatory:x:@.arguments/*/url
+http.get:x:@.arguments/*/url
+xml2lambda:x:@http.get/*/content
+.result
+for-each:x:@xml2lambda/*/sitemapindex/*/sitemap/*/loc/*/\#text
+   http.get:x:@.dp/#
+   xml2lambda:x:@http.get/*/content
+   for-each:x:@xml2lambda/*/urlset/*/url/*/loc/*/\#text
+      http.get:x:@.dp/#
+      html2lambda:x:@http.get/*/content
+      unwrap:x:+/*/*/*
+      add:x:@.result
+         .
+            .
+               url:x:@.dp/#
+               title:x:@html2lambda/*/html/*/head/*/title/*/\#text
+return-nodes:x:@.result/*

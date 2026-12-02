@@ -1,0 +1,24 @@
+/*
+ * Load the HTML file at "/modules/fine-tune-hyperlambda/generator-eval/workdir/catalog.html". Each product is a "div" element with the CSS class
+ * "product" and its price is the text of its "span" element with the CSS class "price". Return under
+ * [expensive] the number of products whose price, read as a number, is greater than 50.
+ */
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/catalog.html
+html2lambda:x:@io.file.load
+.count:int:0
+for-each:x:"@html2lambda/**/div/*/\\@class/=product/."
+   .p
+   set-value:x:@.p
+      strings.join:x:"@.dp/#/**/span/*/\\@class/=price/./**/#text"
+         .:" "
+   .price:double:0
+   set-value:x:@.price
+      convert:x:@.p
+         type:double
+   if
+      mt:x:@.price
+         .:double:50
+      .lambda
+         math.increment:x:@.count
+yield
+   expensive:x:@.count

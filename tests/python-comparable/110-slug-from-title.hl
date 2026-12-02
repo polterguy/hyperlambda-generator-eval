@@ -1,0 +1,18 @@
+
+/*
+ * Executable Hyperlambda file that takes one mandatory string argument named title and
+ * returns a URL-friendly slug: the text lower-cased, with every run of one or more
+ * characters that are not lowercase letters a-z or digits 0-9 replaced by a single hyphen,
+ * and with any leading or trailing hyphen removed.
+ * The result is returned as a plain value, not wrapped in an object.
+ */
+.arguments
+   title:string
+validators.mandatory:x:@.arguments/*/title
+strings.to-lower:x:@.arguments/*/title
+strings.regex-replace:x:@strings.to-lower
+   .:"[^a-z0-9]+"
+   .:-
+strings.trim:x:@strings.regex-replace
+   .:-
+return:x:@strings.trim

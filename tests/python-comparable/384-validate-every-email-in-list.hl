@@ -1,0 +1,27 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory argument named "emails", a list of strings. It
+ * checks every value in [emails] with an email validator, and returns the values that are valid email
+ * addresses under [valid] and the others under [invalid], each as a list of plain values.
+ */
+.arguments
+   emails:*
+validators.mandatory:x:@.arguments/*/emails
+.result
+   valid
+   invalid
+for-each:x:@.arguments/*/emails/*
+   .email
+   set-value:x:@.email
+      get-value:x:@.dp/#
+   try
+      validators.email:x:@.email
+      unwrap:x:+/*/*
+      add:x:@.result/*/valid
+         .
+            .:x:@.email
+   .catch
+      unwrap:x:+/*/*
+      add:x:@.result/*/invalid
+         .
+            .:x:@.email
+return-nodes:x:@.result/*

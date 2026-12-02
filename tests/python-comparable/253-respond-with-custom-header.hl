@@ -1,0 +1,11 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "id". It adds an HTTP
+ * response header named "X-Report-Id" with [id] as its value, and returns true under [ok].
+ */
+.arguments
+   id:string
+validators.mandatory:x:@.arguments/*/id
+response.headers.set
+   X-Report-Id:x:@.arguments/*/id
+return
+   ok:bool:true

@@ -1,0 +1,19 @@
+/*
+ * Evaluate code in a sandbox that permits only declaring a sandbox and returning a value, where the code
+ * declares a second sandbox inside the first one, permitting only returning a value, that returns the text
+ * "inner". Catch the error and return its message under [error].
+ */
+try
+   whitelist
+      vocabulary
+         whitelist
+         return
+      .lambda
+         whitelist
+            vocabulary
+               return
+            .lambda
+               return:inner
+.catch
+   yield
+      error:x:@.arguments/*/message

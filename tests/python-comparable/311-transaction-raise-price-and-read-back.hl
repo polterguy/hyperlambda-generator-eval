@@ -1,0 +1,36 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "int" argument named "product" and one mandatory
+ * "decimal" argument named "percent". In one database transaction on the "generator_eval" database, it
+ * increases the price of the row in the "products" table whose [product_id] is [product] by [percent]
+ * percent, then reads the new price back. If the new price is more than 100, it rolls the transaction back
+ * and returns [updated] as false. Otherwise it commits, and returns [updated] as true and the new price
+ * under [price].
+ */
+.arguments
+   product:int
+   percent:decimal
+validators.mandatory:x:@.arguments/*/product
+validators.mandatory:x:@.arguments/*/percent
+data.connect:generator_eval
+   data.transaction.create
+      data.execute:"UPDATE products SET price = price * (1 + @percent / 100.0) WHERE product_id = @id"
+         @percent:x:@.arguments/*/percent
+         @id:x:@.arguments/*/product
+      .price
+      set-value:x:@.price
+         data.scalar:"SELECT price FROM products WHERE product_id = @id"
+            @id:x:@.arguments/*/product
+      set-value:x:@.price
+         convert:x:@.price
+            type:decimal
+      if
+         mt:x:@.price
+            .:decimal:100
+         .lambda
+            data.transaction.rollback
+            yield
+               updated:bool:false
+      data.transaction.commit
+      yield
+         updated:bool:true
+         price:x:@.price

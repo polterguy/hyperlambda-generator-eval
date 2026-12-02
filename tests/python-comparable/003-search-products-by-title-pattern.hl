@@ -1,0 +1,20 @@
+/*
+ * Executable Hyperlambda file that takes a single "string" argument named "pattern", connects to the "generator_eval"
+ * database, and reads the "products" table, returning the "product_id" and "title" columns of all rows
+ * whose "title" matches the SQL LIKE pattern given in "pattern", sorted ascending by "product_id".
+ */
+.arguments
+   pattern:string
+data.connect:generator_eval
+   data.read
+      table:products
+      limit:-1
+      columns
+         product_id
+         title
+      where
+         and
+            title.like:x:@.arguments/*/pattern
+      order:product_id
+      direction:asc
+   return-nodes:x:@data.read/*

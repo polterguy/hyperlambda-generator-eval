@@ -1,0 +1,15 @@
+/*
+ * Create an authentication ticket for the username "eval-user" with the roles "auditor" and "viewer". The
+ * ticket is a JWT token made of parts separated by dots, so return how many dot separated parts it has
+ * under [parts].
+ */
+auth.ticket.create
+   username:eval-user
+   roles
+      .:auditor
+      .:viewer
+strings.split:x:-
+   .:.
+get-count:x:@strings.split/*
+yield
+   parts:x:@get-count

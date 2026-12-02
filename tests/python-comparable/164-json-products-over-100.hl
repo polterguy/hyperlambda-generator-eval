@@ -1,0 +1,17 @@
+/*
+ * Read the JSON file at "/modules/fine-tune-hyperlambda/generator-eval/workdir/products.json", which is an array of objects each having "id", "name",
+ * "price" and "stock", and return every object whose "price" is greater than 100, each holding its "name"
+ * and "price".
+ */
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/products.json
+json2lambda:x:@io.file.load
+filter:x:@json2lambda/*
+   mt:x:@.dp/#/*/price
+      .:int:100
+   return:x:-
+map:x:@filter/*
+   yield
+      .
+         name:x:@.dp/#/*/name
+         price:x:@.dp/#/*/price
+return-nodes:x:@map/*

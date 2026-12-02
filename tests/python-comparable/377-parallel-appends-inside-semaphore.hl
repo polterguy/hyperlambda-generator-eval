@@ -1,0 +1,37 @@
+/*
+ * Save an empty file "/modules/fine-tune-hyperlambda/generator-eval/workdir/log.txt". Then, in five
+ * branches running in parallel, append one line holding the text "entry" to that file in each branch, by
+ * loading it, adding the line, and saving it again. Only one branch at a time may load and save the file,
+ * using a lock named "eval.log.lock", such that no line is lost. After all five are done, return how many
+ * lines holding "entry" the file has as a plain value.
+ */
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/log.txt
+   .:
+.branch
+   fork
+      semaphore:eval.log.lock
+         io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/log.txt
+         io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/log.txt
+            strings.concat
+               get-value:x:@io.file.load
+               .:"entry\n"
+.run
+   join
+add:x:@.run/*/join
+   get-nodes:x:@.branch/*
+   get-nodes:x:@.branch/*
+   get-nodes:x:@.branch/*
+   get-nodes:x:@.branch/*
+   get-nodes:x:@.branch/*
+eval:x:@.run
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/log.txt
+strings.split:x:-
+   .:"\n"
+.count:int:0
+for-each:x:@strings.split/*
+   if
+      eq:x:@.dp/#
+         .:entry
+      .lambda
+         math.increment:x:@.count
+return:x:@.count

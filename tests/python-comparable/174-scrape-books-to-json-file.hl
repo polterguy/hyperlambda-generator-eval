@@ -1,0 +1,30 @@
+/*
+ * Fetch the HTML page "https://books.toscrape.com/". Each book is an "article" element with the CSS class
+ * "product_pod"; its title is the "title" attribute of the "a" anchor inside the book's "h3", and its price
+ * is the text of the "p" element with the CSS class "price_color". Build one object per book holding its
+ * "title" and "price", serialize the list of objects to JSON, write the JSON to the file
+ * "/modules/fine-tune-hyperlambda/generator-eval/workdir/books.json", and return the number of books written under [count].
+ */
+http.get:"https://books.toscrape.com/"
+html2lambda:x:@http.get/*/content
+.books
+for-each:x:"@html2lambda/**/article/*/\\@class/=product_pod/."
+   .title
+   set-value:x:@.title
+      get-value:x:"@.dp/#/**/h3/*/a/*/\\@title"
+   .price
+   set-value:x:@.price
+      strings.join:x:"@.dp/#/**/p/*/\\@class/=price_color/./**/#text"
+         .:" "
+   unwrap:x:+/*/*/*
+   add:x:@.books
+      .
+         .
+            title:x:@.title
+            price:x:@.price
+lambda2json:x:@.books/*
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/books.json
+   get-value:x:@lambda2json
+get-count:x:@.books/*
+yield
+   count:x:@get-count

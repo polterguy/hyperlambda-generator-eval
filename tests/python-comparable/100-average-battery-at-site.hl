@@ -1,0 +1,15 @@
+/*
+ * Connect to the "generator_eval" database and return under [average] the whole-number average of the "battery" column
+ * across all "device_snapshots" rows whose "site" column equals "north".
+ */
+data.connect:generator_eval
+   data.read
+      table:device_snapshots
+      columns
+         cast(avg(battery) as integer)
+            as:avg_battery
+      where
+         and
+            site.eq:north
+   yield
+      average:x:@data.read/*/*/avg_battery

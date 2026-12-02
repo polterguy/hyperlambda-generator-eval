@@ -1,0 +1,21 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "title" and one mandatory
+ * "decimal" argument named "price". Using the SQLite-specific database slots rather than the generic ones,
+ * including for the transaction, it connects to the "generator_eval" database, inserts a row into the
+ * "products" table with [title] and [price] inside a transaction, commits, and returns the new row's id as
+ * a plain value.
+ */
+.arguments
+   title:string
+   price:decimal
+validators.mandatory:x:@.arguments/*/title
+validators.mandatory:x:@.arguments/*/price
+sqlite.connect:generator_eval
+   sqlite.transaction.create
+      sqlite.create
+         table:products
+         values
+            title:x:@.arguments/*/title
+            price:x:@.arguments/*/price
+      sqlite.transaction.commit
+      return:x:@sqlite.create

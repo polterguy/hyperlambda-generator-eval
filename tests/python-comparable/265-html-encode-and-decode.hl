@@ -1,0 +1,13 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "text". It HTML encodes
+ * [text], then HTML decodes the encoded result, and returns the encoded text under [encoded] and the
+ * decoded text under [decoded].
+ */
+.arguments
+   text:string
+validators.mandatory:x:@.arguments/*/text
+strings.html-encode:x:@.arguments/*/text
+strings.html-decode:x:-
+yield
+   encoded:x:@strings.html-encode
+   decoded:x:@strings.html-decode

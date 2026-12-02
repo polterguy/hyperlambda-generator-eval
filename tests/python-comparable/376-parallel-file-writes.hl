@@ -1,0 +1,26 @@
+/*
+ * In three branches running in parallel, save the text "one" to the file
+ * "/modules/fine-tune-hyperlambda/generator-eval/workdir/part-1.txt", "two" to "part-2.txt" and "three"
+ * to "part-3.txt" in the same folder, one file per branch. After all three are done, load the three files
+ * in order and return their contents joined with commas as a plain value.
+ */
+join
+   fork
+      io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/part-1.txt
+         .:one
+   fork
+      io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/part-2.txt
+         .:two
+   fork
+      io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/part-3.txt
+         .:three
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/part-1.txt
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/part-2.txt
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/part-3.txt
+strings.concat
+   get-value:x:@io.file.load/@io.file.load/@io.file.load
+   .:,
+   get-value:x:@io.file.load/@io.file.load
+   .:,
+   get-value:x:@io.file.load
+return:x:-

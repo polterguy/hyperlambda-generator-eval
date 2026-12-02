@@ -1,0 +1,8 @@
+# Created while the eval runs
+runs/
+scores/
+workdir/
+endpoints/
+deployed/
+execute-code.hl
+__pycache__/

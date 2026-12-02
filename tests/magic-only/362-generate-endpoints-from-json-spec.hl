@@ -1,0 +1,25 @@
+/*
+ * Hyperlambda snippet that loads the JSON file "/modules/fine-tune-hyperlambda/generator-eval/workdir/spec.json",
+ * a list of objects each having a [name] and a [message], and for every object creates the HTTP GET
+ * endpoint "modules/fine-tune-hyperlambda/generator-eval/endpoints/" followed by its [name], whose folder
+ * already exists. Each endpoint takes no arguments and returns its object's [message] under [message].
+ * The snippet returns [result] as "ok".
+ */
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/spec.json
+json2lambda:x:-
+for-each:x:@json2lambda/*
+   .endpoint
+      yield
+         message
+   set-value:x:@.endpoint/*/yield/*/message
+      get-value:x:@.dp/#/*/message
+   .file
+   set-value:x:@.file
+      strings.concat
+         .:/modules/fine-tune-hyperlambda/generator-eval/endpoints/
+         get-value:x:@.dp/#/*/name
+         .:.get.hl
+   io.file.save:x:@.file
+      lambda2hyper:x:@.endpoint/*
+return
+   result:ok

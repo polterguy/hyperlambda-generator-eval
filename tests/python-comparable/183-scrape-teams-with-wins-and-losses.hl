@@ -1,0 +1,42 @@
+/*
+ * Fetch the HTML page "https://www.scrapethissite.com/pages/forms/". Its table has one data row per team as
+ * a "tr" element with the CSS class "team"; within each row the team name is the trimmed text of the "td"
+ * with CSS class "name", the wins are the trimmed text of the "td" with CSS class "wins", and the losses
+ * are the trimmed text of the "td" with CSS class "losses". Build one object per team holding "name", the
+ * "wins" as an integer, and the "losses" as an integer; serialize the list of objects to JSON; write it to
+ * the file "/modules/fine-tune-hyperlambda/generator-eval/workdir/hockey.json"; and return the number of teams written under [count].
+ */
+http.get:"https://www.scrapethissite.com/pages/forms/"
+html2lambda:x:@http.get/*/content
+.rows
+for-each:x:"@html2lambda/**/tr/*/\\@class/=team/."
+   .name
+   strings.join:x:"@.dp/#/**/td/*/\\@class/=name/./**/#text"
+      .:" "
+   set-value:x:@.name
+      strings.trim:x:@strings.join
+   .wins
+   strings.join:x:"@.dp/#/**/td/*/\\@class/=wins/./**/#text"
+      .:" "
+   set-value:x:@.wins
+      strings.trim:x:@strings.join
+   .losses
+   strings.join:x:"@.dp/#/**/td/*/\\@class/=losses/./**/#text"
+      .:" "
+   set-value:x:@.losses
+      strings.trim:x:@strings.join
+   unwrap:x:+/*/*/*
+   add:x:@.rows
+      .
+         .
+            name:x:@.name
+            wins:x:@.wins
+            losses:x:@.losses
+lambda2json:x:@.rows/*
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/hockey.json
+   get-value:x:@lambda2json
+.cnt:int:0
+set-value:x:@.cnt
+   get-count:x:@.rows/*
+yield
+   count:x:@.cnt

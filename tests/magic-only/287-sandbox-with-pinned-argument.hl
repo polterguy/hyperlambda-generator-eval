@@ -1,0 +1,26 @@
+/*
+ * Executable Hyperlambda file that takes two mandatory "string" arguments named "code" and "name". It
+ * evaluates [code] in a sandbox that permits only concatenating text, reading node values and returning a
+ * value. Before the code runs, a node named [.name] holding the value of [name] is placed first in the
+ * sandbox, so the code can read it. It returns what the sandboxed code returns as a plain value.
+ */
+.arguments
+   code:string
+   name:string
+validators.mandatory:x:@.arguments/*/code
+validators.mandatory:x:@.arguments/*/name
+hyper2lambda:x:@.arguments/*/code
+.inject
+   .name
+set-value:x:@.inject/*/.name
+   get-value:x:@.arguments/*/name
+add:x:+/*/.lambda
+   get-nodes:x:@.inject/*
+   get-nodes:x:@hyper2lambda/*
+whitelist
+   vocabulary
+      strings.concat
+      get-value
+      return
+   .lambda
+return:x:@whitelist

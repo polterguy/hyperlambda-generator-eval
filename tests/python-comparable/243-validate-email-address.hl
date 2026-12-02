@@ -1,0 +1,10 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "email", which must be a
+ * valid email address. It returns [email] under [email].
+ */
+.arguments
+   email:string
+validators.mandatory:x:@.arguments/*/email
+validators.email:x:@.arguments/*/email
+yield
+   email:x:@.arguments/*/email

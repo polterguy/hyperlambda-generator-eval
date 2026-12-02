@@ -1,0 +1,24 @@
+/*
+ * Fetch the HTML page "https://books.toscrape.com/". Each book title is the "title" attribute of the "a"
+ * anchor inside a book's "h3" element. Build an XML document whose single root element is named "books" and
+ * which contains one "book" child element per title, each "book" element's text being the title. Serialize
+ * that XML, write it to the file "/modules/fine-tune-hyperlambda/generator-eval/workdir/book-titles.xml", and return the number of books written
+ * under [count].
+ */
+http.get:"https://books.toscrape.com/"
+html2lambda:x:@http.get/*/content
+.dom
+   books
+for-each:x:"@html2lambda/**/h3/*/a/*/\\@title"
+   unwrap:x:+/*/*/**
+   add:x:@.dom/*/books
+      .
+         book
+            #text:x:@.dp/#
+lambda2xml:x:@.dom/*
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/book-titles.xml
+   get-value:x:@lambda2xml
+get-count:x:@.dom/*/books/*
+unwrap:x:+/*
+yield
+   count:x:@get-count

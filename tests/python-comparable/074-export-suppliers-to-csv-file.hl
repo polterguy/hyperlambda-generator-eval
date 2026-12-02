@@ -1,0 +1,18 @@
+/*
+ * Connect to the "generator_eval" database, read all rows of the "suppliers" table, convert them to CSV and save the
+ * result to "/modules/fine-tune-hyperlambda/generator-eval/workdir/suppliers.csv", then read the saved file back and return the number of text lines
+ * in it - including the header line - under [lines].
+ */
+data.connect:generator_eval
+   data.read
+      table:suppliers
+      limit:-1
+   lambda2csv:x:@data.read/*
+   io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/suppliers.csv
+      get-value:x:@lambda2csv
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/suppliers.csv
+strings.split:x:@io.file.load
+   .:"\n"
+get-count:x:@strings.split/*
+yield
+   lines:x:@get-count

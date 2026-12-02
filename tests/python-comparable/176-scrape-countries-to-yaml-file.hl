@@ -1,0 +1,25 @@
+/*
+ * Fetch the HTML page "https://www.scrapethissite.com/pages/simple/". Each country name is the text of an
+ * "h3" element with the CSS class "country-name", trimmed of surrounding whitespace. Serialize the list of
+ * country names to YAML, write the YAML to the file "/modules/fine-tune-hyperlambda/generator-eval/workdir/countries.yaml", and return the number of
+ * country names written under [count].
+ */
+http.get:"https://www.scrapethissite.com/pages/simple/"
+html2lambda:x:@http.get/*/content
+.names
+for-each:x:"@html2lambda/**/h3/*/\\@class/=country-name/."
+   .n
+   set-value:x:@.n
+      strings.trim:x:@.dp/#/*/#text
+   unwrap:x:+/*/*
+   add:x:@.names
+      .
+         .:x:@.n
+.count
+set-value:x:@.count
+   get-count:x:@.names/*
+lambda2yaml:x:@.names/*
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/countries.yaml
+   get-value:x:@lambda2yaml
+yield
+   count:x:@.count

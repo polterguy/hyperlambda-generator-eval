@@ -1,0 +1,9 @@
+/*
+ * Load the HTML file at "/modules/fine-tune-hyperlambda/generator-eval/workdir/catalog.html" and return under [tags] the number of "li" elements
+ * inside the "ul" element with the CSS class "tags".
+ */
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/catalog.html
+html2lambda:x:@io.file.load
+get-count:x:"@html2lambda/**/ul/*/\\@class/=tags/./**/li"
+yield
+   tags:x:@get-count

@@ -1,0 +1,14 @@
+/*
+ * Executable Hyperlambda file that takes two optional "int" arguments named "page" and "size". When not
+ * supplied, [page] defaults to 1 and [size] defaults to 25. It returns the resulting [page] and [size]
+ * under [page] and [size].
+ */
+.arguments
+   page:int
+   size:int
+validators.default:x:@.arguments
+   page:int:1
+   size:int:25
+yield
+   page:x:@.arguments/*/page
+   size:x:@.arguments/*/size

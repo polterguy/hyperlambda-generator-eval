@@ -1,0 +1,15 @@
+/*
+ * Fetch the HTML page "https://quotes.toscrape.com/" and return, as a list, the tag texts of the first
+ * quote on the page, where the tags are the "a" anchor elements having the CSS class "tag" within the first
+ * quote.
+ * The list is returned as a plain array of strings, not wrapped in an object.
+ */
+http.get:"https://quotes.toscrape.com/"
+html2lambda:x:@http.get/*/content
+.result
+for-each:x:"@html2lambda/**/div/*/\\@class/=quote/./[0,1]/**/a/*/\\@class/=tag/./*/#text"
+   unwrap:x:+/*/*
+   add:x:@.result
+      .
+         .:x:@.dp/#
+return-nodes:x:@.result/*

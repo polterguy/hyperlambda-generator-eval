@@ -1,0 +1,28 @@
+/*
+ * Read the HTML file at "/modules/fine-tune-hyperlambda/generator-eval/workdir/people.html". It contains a table whose data rows are "tr" elements
+ * with the CSS class "person"; within each such row the name is the text of the "td" with CSS class "name"
+ * and the city is the text of the "td" with CSS class "city". Build an HTML unordered list ("ul")
+ * containing one list item ("li") per person, each item's text being the person's name, then " - ", then
+ * the city. Return the resulting HTML markup as a string under [html].
+ */
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/people.html
+html2lambda:x:@io.file.load
+.dom
+add:x:@.dom
+   .
+      ul
+for-each:x:"@html2lambda/**/tr/*/\\@class/=person/."
+   .text
+   set-value:x:@.text
+      strings.concat
+         get-value:x:"@.dp/#/*/td/*/\\@class/=name/./**/#text"
+         .:" - "
+         get-value:x:"@.dp/#/*/td/*/\\@class/=city/./**/#text"
+   unwrap:x:+/*/*/**
+   add:x:@.dom/*/ul
+      .
+         li
+            #text:x:@.text
+lambda2html:x:@.dom/*
+yield
+   html:x:@lambda2html

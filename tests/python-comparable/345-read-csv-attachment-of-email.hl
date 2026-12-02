@@ -1,0 +1,9 @@
+/*
+ * Load the email message file "/modules/fine-tune-hyperlambda/generator-eval/workdir/message.eml", parse
+ * it as a MIME message, take the content of its part whose content type is "text/csv", convert that CSV
+ * to objects, and return them as a list of objects.
+ */
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/message.eml
+mime.parse:x:-
+csv2lambda:x:@mime.parse/*/entity/"=text/csv"/*/content
+return-nodes:x:-/*

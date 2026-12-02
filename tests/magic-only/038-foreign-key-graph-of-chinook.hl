@@ -1,0 +1,9 @@
+/*
+ * Connect to the "chinook" database and return every foreign key relationship in it as one flat list of
+ * edges, one record per referencing column, each record holding the referencing table under [from-table],
+ * its referencing column under [from-column], the referenced table under [to-table] and the referenced
+ * column under [to-column], ordered by referencing table name and then by declaration order.
+ */
+data.connect:chinook
+   data.select:"SELECT m.name AS [from-table], f.\"from\" AS [from-column], f.\"table\" AS [to-table], f.\"to\" AS [to-column] FROM sqlite_master m JOIN pragma_foreign_key_list(m.name) f WHERE m.type = 'table' ORDER BY m.name, f.id, f.seq"
+   return-nodes:x:@data.select/*

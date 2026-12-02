@@ -1,0 +1,24 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "file", a file name. It
+ * loads the file named [file] inside the folder "/modules/fine-tune-hyperlambda/generator-eval/workdir/"
+ * and returns its content as a plain value. When loading fails, it writes the error log entry "Could not
+ * load file" with the file name as a log argument named "file", and throws an error whose message "File
+ * not found" is visible to the caller, with the HTTP status 404.
+ */
+.arguments
+   file:string
+validators.mandatory:x:@.arguments/*/file
+.path
+set-value:x:@.path
+   strings.concat
+      .:/modules/fine-tune-hyperlambda/generator-eval/workdir/
+      get-value:x:@.arguments/*/file
+try
+   io.file.load:x:@.path
+   return:x:-
+.catch
+   log.error:Could not load file
+      file:x:@.arguments/*/file
+   throw:File not found
+      public:bool:true
+      status:int:404

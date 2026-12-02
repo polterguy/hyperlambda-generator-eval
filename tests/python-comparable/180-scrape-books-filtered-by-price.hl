@@ -1,0 +1,43 @@
+/*
+ * Fetch the HTML page "https://books.toscrape.com/". Each book is an "article" element with the CSS class
+ * "product_pod"; its title is the "title" attribute of the "a" anchor inside the book's "h3", and its
+ * displayed price is the text of the "p" element with the CSS class "price_color" (for example "£51.77").
+ * For each book compute its numeric price by removing the leading "£" character and converting the
+ * remainder to a decimal number; keep only the books whose numeric price is greater than 50; build one
+ * object per kept book holding "title" and the numeric "price"; serialize the list to JSON; write it to the
+ * file "/modules/fine-tune-hyperlambda/generator-eval/workdir/expensive-books.json"; and return the number of books kept under [count].
+ */
+http.get:"https://books.toscrape.com/"
+html2lambda:x:@http.get/*/content
+.items
+for-each:x:"@html2lambda/**/article/*/\\@class/=product_pod/."
+   .price
+   set-value:x:@.price
+      strings.join:x:"@.dp/#/**/p/*/\\@class/=price_color/./**/#text"
+         .:" "
+   strings.replace:x:@.price
+      .:£
+      .:
+   .amount:decimal:0
+   set-value:x:@.amount
+      convert:x:@strings.replace
+         type:decimal
+   if
+      mt:x:@.amount
+         .:decimal:50
+      .lambda
+         .title
+         set-value:x:@.title
+            get-value:x:"@.dp/#/**/h3/*/a/*/\\@title"
+         unwrap:x:+/*/*/*
+         add:x:@.items
+            .
+               .
+                  title:x:@.title
+                  price:x:@.amount
+lambda2json:x:@.items/*
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/expensive-books.json
+   get-value:x:@lambda2json
+get-count:x:@.items/*
+yield
+   count:x:@get-count

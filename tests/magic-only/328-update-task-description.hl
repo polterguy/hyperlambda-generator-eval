@@ -1,0 +1,20 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "description". It creates a
+ * stored task with the id "eval-update-328", the description "first", and a body that writes the
+ * informational log entry "updated". It then changes the task's description to [description], keeping the
+ * same body, reads the task back, deletes it, and returns the description it read as a plain value.
+ */
+.arguments
+   description:string
+validators.mandatory:x:@.arguments/*/description
+tasks.create:eval-update-328
+   description:first
+   .lambda
+      log.info:updated
+tasks.update:eval-update-328
+   description:x:@.arguments/*/description
+   .lambda
+      log.info:updated
+tasks.get:eval-update-328
+tasks.delete:eval-update-328
+return:x:@tasks.get/*/description

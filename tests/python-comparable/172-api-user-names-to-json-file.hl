@@ -1,0 +1,16 @@
+/*
+ * Fetch the JSON array of users from "https://jsonplaceholder.typicode.com/users", where each user has a
+ * "name" field; extract every user's "name"; write the resulting list of names as JSON to the file
+ * "/modules/fine-tune-hyperlambda/generator-eval/workdir/usernames.json"; and return the number of names written under [count].
+ */
+http.get:"https://jsonplaceholder.typicode.com/users"
+   convert:true
+map:x:@http.get/*/content/*
+   yield
+      .:x:@.dp/#/*/name
+lambda2json:x:@map/*
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/usernames.json
+   get-value:x:@lambda2json
+get-count:x:@map/*
+yield
+   count:x:@get-count

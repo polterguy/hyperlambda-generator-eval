@@ -1,0 +1,22 @@
+/*
+ * Executable Hyperlambda file that takes a single string argument named "country", connects to the SQLite
+ * database named "chinook", and reads the "Customer" table, returning the "CustomerId", "FirstName",
+ * "LastName" and "Email" columns of every row whose "Country" column equals the argument.
+ */
+.arguments
+   country:string
+data.connect:chinook
+   database-type:sqlite
+   data.read
+      database-type:sqlite
+      table:Customer
+      limit:-1
+      columns
+         CustomerId
+         FirstName
+         LastName
+         Email
+      where
+         and
+            Country.eq:x:@.arguments/*/country
+   return-nodes:x:@data.read/*

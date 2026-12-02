@@ -1,0 +1,27 @@
+/*
+ * Executable Hyperlambda file that takes a single optional "long" argument named "afterId", connects to the
+ * "generator_eval" database, and reads the "purchase_orders" table returning the "po_id" and "total" columns of at most
+ * 10 rows whose "po_id" is greater than "afterId" when it is supplied, and simply the first 10 rows
+ * otherwise, in a deterministic ascending order by "po_id" in both cases.
+ */
+.arguments
+   afterId:long
+data.connect:generator_eval
+   if
+      exists:x:@.arguments/*/afterId
+      .lambda
+         unwrap:x:+/*/*
+         add:x:@data.connect/*/data.read/*/where/*/and
+            .
+               po_id.mt:x:@.arguments/*/afterId
+   data.read
+      table:purchase_orders
+      limit:10
+      columns
+         po_id
+         total
+      where
+         and
+      order:po_id
+      direction:asc
+   return-nodes:x:@data.read/*

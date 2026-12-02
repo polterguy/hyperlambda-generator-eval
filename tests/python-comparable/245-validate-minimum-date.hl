@@ -1,0 +1,13 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "date" argument named "start", which must be on or
+ * after 2026-01-01T00:00:00. It returns [start] formatted as "yyyy-MM-dd" under [start].
+ */
+.arguments
+   start:date
+validators.mandatory:x:@.arguments/*/start
+validators.date:x:@.arguments/*/start
+   min:date:"2026-01-01T00:00:00"
+date.format:x:@.arguments/*/start
+   format:yyyy-MM-dd
+yield
+   start:x:@date.format

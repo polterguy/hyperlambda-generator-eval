@@ -1,0 +1,82 @@
+/*
+ * Hyperlambda snippet that creates four HTTP endpoints for the "stock_levels" table in the
+ * "generator_eval" database, whose primary key is the two columns [product] and [warehouse], all in the
+ * folder "modules/fine-tune-hyperlambda/generator-eval/endpoints/", which already exists, at the URL
+ * "modules/fine-tune-hyperlambda/generator-eval/endpoints/stock_levels":
+ * - GET takes no arguments and returns every row with all its columns.
+ * - POST takes the mandatory "string" arguments "product" and "warehouse" and the mandatory "long" argument
+ *   "qty", validates them, inserts a row, and returns [created] as true.
+ * - PUT takes the mandatory "string" arguments "product" and "warehouse" and the mandatory "long" argument
+ *   "qty", validates them, sets [qty] of the row with that product and warehouse, and returns the number of
+ *   updated rows under [affected].
+ * - DELETE takes the mandatory "string" arguments "product" and "warehouse", validates them, deletes the
+ *   row with that product and warehouse, and returns the number of deleted rows under [affected].
+ * The snippet returns [result] as "ok".
+ */
+.get
+   data.connect:generator_eval
+      data.read
+         table:stock_levels
+         limit:long:-1
+      return-nodes:x:@data.read/*
+.post
+   .arguments
+      product:string
+      warehouse:string
+      qty:long
+   validators.mandatory:x:@.arguments/*/product
+   validators.mandatory:x:@.arguments/*/warehouse
+   validators.mandatory:x:@.arguments/*/qty
+   data.connect:generator_eval
+      data.create
+         table:stock_levels
+         values
+            product:x:@.arguments/*/product
+            warehouse:x:@.arguments/*/warehouse
+            qty:x:@.arguments/*/qty
+      yield
+         created:bool:true
+.put
+   .arguments
+      product:string
+      warehouse:string
+      qty:long
+   validators.mandatory:x:@.arguments/*/product
+   validators.mandatory:x:@.arguments/*/warehouse
+   validators.mandatory:x:@.arguments/*/qty
+   data.connect:generator_eval
+      data.update
+         table:stock_levels
+         values
+            qty:x:@.arguments/*/qty
+         where
+            and
+               product.eq:x:@.arguments/*/product
+               warehouse.eq:x:@.arguments/*/warehouse
+      yield
+         affected:x:@data.update
+.delete
+   .arguments
+      product:string
+      warehouse:string
+   validators.mandatory:x:@.arguments/*/product
+   validators.mandatory:x:@.arguments/*/warehouse
+   data.connect:generator_eval
+      data.delete
+         table:stock_levels
+         where
+            and
+               product.eq:x:@.arguments/*/product
+               warehouse.eq:x:@.arguments/*/warehouse
+      yield
+         affected:x:@data.delete
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/endpoints/stock_levels.get.hl
+   lambda2hyper:x:@.get/*
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/endpoints/stock_levels.post.hl
+   lambda2hyper:x:@.post/*
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/endpoints/stock_levels.put.hl
+   lambda2hyper:x:@.put/*
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/endpoints/stock_levels.delete.hl
+   lambda2hyper:x:@.delete/*
+return
+   result:ok

@@ -1,0 +1,22 @@
+/*
+ * Executable Hyperlambda file that takes a mandatory "string" argument named "name" and a mandatory
+ * "decimal" argument named "price". It sends both as a JSON payload in an HTTP PUT request to
+ * "http://localhost:5000/magic/modules/fine-tune-hyperlambda/generator-eval/fixtures/echo" and returns the
+ * [name] and [price] the endpoint echoes back under [body] of its response, as [name] and [price]. The
+ * endpoint at "http://localhost:5000/magic/modules/fine-tune-hyperlambda/generator-eval/fixtures/echo"
+ * echoes the request back as JSON, with the HTTP verb under [verb], every argument it received under
+ * [body], and the received "Authorization" and "X-Echo" headers under [authorization] and [x-echo].
+ */
+.arguments
+   name:string
+   price:decimal
+validators.mandatory:x:@.arguments/*/name
+validators.mandatory:x:@.arguments/*/price
+http.put:"http://localhost:5000/magic/modules/fine-tune-hyperlambda/generator-eval/fixtures/echo"
+   convert:true
+   payload
+      name:x:@.arguments/*/name
+      price:x:@.arguments/*/price
+yield
+   name:x:@http.put/*/content/*/body/*/name
+   price:x:@http.put/*/content/*/body/*/price

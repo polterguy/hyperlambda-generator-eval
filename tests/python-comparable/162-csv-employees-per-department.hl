@@ -1,0 +1,24 @@
+/*
+ * Read the CSV file at "/modules/fine-tune-hyperlambda/generator-eval/workdir/employees.csv", whose columns are "id", "name", "department" and
+ * "salary", and return one entry per distinct "department", each holding the "department" and the numeric
+ * sum of the "salary" column for that department under "total_salary".
+ */
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/employees.csv
+csv2lambda:x:@io.file.load
+.groups
+for-each:x:@csv2lambda/*
+   if
+      not-exists:x:"@.groups/*/*/department/\"={@.dp/#/*/department}\"/."
+      .lambda
+         unwrap:x:+/*/*/*
+         add:x:@.groups
+            .
+               .
+                  department:x:@.dp/#/*/department
+                  total_salary:double:0
+   set-value:x:"@.groups/*/*/department/\"={@.dp/#/*/department}\"/./*/total_salary"
+      math.add
+         get-value:x:"@.groups/*/*/department/\"={@.dp/#/*/department}\"/./*/total_salary"
+         convert:x:@.dp/#/*/salary
+            type:double
+return-nodes:x:@.groups/*

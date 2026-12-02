@@ -1,0 +1,28 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory argument named "snippets", a list of strings each
+ * holding Hyperlambda. It evaluates every snippet in its own sandbox that permits only adding numbers,
+ * multiplying numbers and returning a value, and returns how many snippets the sandbox accepted under
+ * [allowed] and how many it rejected under [denied].
+ */
+.arguments
+   snippets:*
+validators.mandatory:x:@.arguments/*/snippets
+.allowed:int:0
+.denied:int:0
+for-each:x:@.arguments/*/snippets/*
+   hyper2lambda:x:@.dp/#
+   try
+      add:x:+/*/.lambda
+         get-nodes:x:@hyper2lambda/*
+      whitelist
+         vocabulary
+            math.add
+            math.multiply
+            return
+         .lambda
+      math.increment:x:@.allowed
+   .catch
+      math.increment:x:@.denied
+yield
+   allowed:x:@.allowed
+   denied:x:@.denied

@@ -1,0 +1,14 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "code" holding Hyperlambda
+ * that returns nothing. It parses [code], evaluates it, and returns the value of its last top-level node
+ * after the evaluation as a plain value.
+ */
+.arguments
+   code:string
+validators.mandatory:x:@.arguments/*/code
+hyper2lambda:x:@.arguments/*/code
+.code
+add:x:@.code
+   get-nodes:x:@hyper2lambda/*
+eval:x:@.code
+return:x:@.code/0/-

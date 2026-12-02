@@ -1,0 +1,23 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory argument named "items", a list of objects each
+ * having a [product] string, a [warehouse] string and a [qty] integer. In one database transaction on the
+ * "generator_eval" database, it inserts every item as a row into the "stock_levels" table, and commits
+ * only after all of them are inserted, such that a failing insert leaves the table unchanged. It returns
+ * how many rows it inserted as a plain value.
+ */
+.arguments
+   items:*
+validators.mandatory:x:@.arguments/*/items
+data.connect:generator_eval
+   data.transaction.create
+      .count:int:0
+      for-each:x:@.arguments/*/items/*
+         data.create
+            table:stock_levels
+            values
+               product:x:@.dp/#/*/product
+               warehouse:x:@.dp/#/*/warehouse
+               qty:x:@.dp/#/*/qty
+         math.increment:x:@.count
+      data.transaction.commit
+      return:x:@.count

@@ -1,0 +1,54 @@
+/*
+ * Hyperlambda snippet that reads the foreign keys of the "Track" table in the "chinook" database, and for
+ * every foreign key column creates the HTTP GET endpoint
+ * "modules/fine-tune-hyperlambda/generator-eval/endpoints/Track-by-" followed by the column name, whose
+ * folder already exists. Each endpoint takes the column as one mandatory "long" argument of the same name,
+ * validates that it is given, and returns every row of "Track" with all its columns whose column equals
+ * the argument. The snippet returns [result] as "ok".
+ */
+data.connect:chinook
+   data.select:"SELECT [from] AS name FROM pragma_foreign_key_list('Track')"
+   for-each:x:@data.select/*
+      .endpoint
+         .arguments
+         validators.mandatory
+         data.connect:chinook
+            data.read
+               table:Track
+               limit:long:-1
+               where
+                  and
+            return-nodes:x:@data.read/*
+      unwrap:x:+/*/*
+      add:x:@.endpoint/*/.arguments
+         .
+            .:long
+      set-name:x:@.endpoint/*/.arguments/0
+         get-value:x:@.dp/#/*/name
+      .x
+      set-value:x:@.x
+         strings.concat
+            .:@.arguments/*/
+            get-value:x:@.dp/#/*/name
+      set-x:x:@.endpoint/*/validators.mandatory
+         convert:x:@.x
+            type:x
+      .condition
+         .
+      set-name:x:@.condition/0
+         get-value:x:@.dp/#/*/name
+      set-x:x:@.condition/0
+         convert:x:@.x
+            type:x
+      add:x:@.endpoint/*/data.connect/*/data.read/*/where/*/and
+         get-nodes:x:@.condition/*
+      .file
+      set-value:x:@.file
+         strings.concat
+            .:/modules/fine-tune-hyperlambda/generator-eval/endpoints/Track-by-
+            get-value:x:@.dp/#/*/name
+            .:.get.hl
+      io.file.save:x:@.file
+         lambda2hyper:x:@.endpoint/*
+return
+   result:ok

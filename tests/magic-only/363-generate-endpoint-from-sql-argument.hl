@@ -1,0 +1,27 @@
+/*
+ * Executable Hyperlambda file that takes two mandatory "string" arguments named "name" and "sql". It
+ * creates the HTTP GET endpoint "modules/fine-tune-hyperlambda/generator-eval/endpoints/" followed by
+ * [name], whose folder already exists. The endpoint takes no arguments, runs [sql] as a SELECT statement
+ * against the "generator_eval" database, and returns the rows it selects. It returns [result] as "ok".
+ */
+.arguments
+   name:string
+   sql:string
+validators.mandatory:x:@.arguments/*/name
+validators.mandatory:x:@.arguments/*/sql
+.endpoint
+   data.connect:generator_eval
+      data.select
+      return-nodes:x:@data.select/*
+set-value:x:@.endpoint/*/data.connect/*/data.select
+   get-value:x:@.arguments/*/sql
+.file
+set-value:x:@.file
+   strings.concat
+      .:/modules/fine-tune-hyperlambda/generator-eval/endpoints/
+      get-value:x:@.arguments/*/name
+      .:.get.hl
+io.file.save:x:@.file
+   lambda2hyper:x:@.endpoint/*
+return
+   result:ok

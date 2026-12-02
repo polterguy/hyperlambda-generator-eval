@@ -1,0 +1,34 @@
+/*
+ * Fetch the HTML page "https://quotes.toscrape.com/". Each quote is a "div" element with the CSS class
+ * "quote" whose author is the text of the "small" element with the CSS class "author". Group the quotes by
+ * author; build one record per distinct author holding the "author" and the number of that author's quotes
+ * under "count"; serialize the records to CSV with a header row of columns "author" and "count"; write the
+ * CSV to the file "/modules/fine-tune-hyperlambda/generator-eval/workdir/author-counts.csv"; and return the number of distinct authors under [count].
+ */
+http.get:"https://quotes.toscrape.com/"
+html2lambda:x:@http.get/*/content
+.groups
+for-each:x:"@html2lambda/**/div/*/\\@class/=quote/."
+   .author
+   set-value:x:@.author
+      strings.join:x:"@.dp/#/**/small/*/\\@class/=author/[0,1]/./**/#text"
+         .:" "
+   if
+      not-exists:x:@.groups/*/*/name/={@.author}
+      .lambda
+         unwrap:x:+/*/*/*
+         add:x:@.groups
+            .
+               .
+                  name:x:@.author
+                  count:int:0
+   set-value:x:@.groups/*/*/name/={@.author}/./*/count
+      math.add
+         get-value:x:@.groups/*/*/name/={@.author}/./*/count
+         .:int:1
+lambda2csv:x:@.groups/*
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/author-counts.csv
+   get-value:x:@lambda2csv
+get-count:x:@.groups/*
+yield
+   count:x:@get-count

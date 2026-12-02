@@ -1,0 +1,33 @@
+
+/*
+ * Executable Hyperlambda file that takes one mandatory argument named numbers, a list of at
+ * least two numeric values, and returns the second-largest distinct value in the list.
+ * The result is returned as a plain value, not wrapped in an object.
+ */
+.arguments
+   numbers:*
+validators.mandatory:x:@.arguments/*/numbers
+.max
+set-value:x:@.max
+   get-value:x:@.arguments/*/numbers/0
+for-each:x:@.arguments/*/numbers/*
+   if
+      mt:x:@.dp/#
+         get-value:x:@.max
+      .lambda
+         set-value:x:@.max
+            get-value:x:@.dp/#
+.second
+for-each:x:@.arguments/*/numbers/*
+   if
+      and
+         lt:x:@.dp/#
+            get-value:x:@.max
+         or
+            null:x:@.second
+            mt:x:@.dp/#
+               get-value:x:@.second
+      .lambda
+         set-value:x:@.second
+            get-value:x:@.dp/#
+return:x:@.second

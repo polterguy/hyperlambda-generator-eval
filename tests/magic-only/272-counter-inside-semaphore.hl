@@ -1,0 +1,15 @@
+/*
+ * Increment a counter starting at 0 five times in a loop, doing each increment inside a semaphore named
+ * "eval-counter" such that only one increment runs at a time, and return the counter as a plain value, not
+ * wrapped in an object.
+ */
+.count:int:0
+.i:int:0
+while
+   lt:x:@.i
+      .:int:5
+   .lambda
+      semaphore:eval-counter
+         math.increment:x:@.count
+      math.increment:x:@.i
+return:x:@.count

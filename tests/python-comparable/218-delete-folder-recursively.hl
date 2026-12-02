@@ -1,0 +1,8 @@
+/*
+ * Delete the folder "/modules/fine-tune-hyperlambda/generator-eval/workdir/io/archive/" together with
+ * everything inside it, and return whether the folder exists afterwards as a boolean under [exists].
+ */
+io.folder.delete:/modules/fine-tune-hyperlambda/generator-eval/workdir/io/archive/
+io.folder.exists:/modules/fine-tune-hyperlambda/generator-eval/workdir/io/archive/
+yield
+   exists:x:@io.folder.exists

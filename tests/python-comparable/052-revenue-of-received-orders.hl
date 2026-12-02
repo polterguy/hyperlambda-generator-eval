@@ -1,0 +1,8 @@
+/*
+ * Connect to the "generator_eval" database and return under [revenue] the sum of the "total" column across all
+ * "purchase_orders" rows whose "status" column equals "received".
+ */
+data.connect:generator_eval
+   data.scalar:"select sum(total) from purchase_orders where status = 'received'"
+   yield
+      revenue:x:@data.scalar

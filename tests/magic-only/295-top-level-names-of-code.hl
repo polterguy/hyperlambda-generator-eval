@@ -1,0 +1,17 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "code" holding Hyperlambda.
+ * It parses [code] into nodes without executing it, and returns the names of its top-level nodes, in order,
+ * as a list of plain values.
+ */
+.arguments
+   code:string
+validators.mandatory:x:@.arguments/*/code
+hyper2lambda:x:@.arguments/*/code
+.result
+for-each:x:@hyper2lambda/*
+   get-name:x:@.dp/#
+   unwrap:x:+/*/*
+   add:x:@.result
+      .
+         .:x:@get-name
+return-nodes:x:@.result/*

@@ -1,0 +1,13 @@
+/*
+ * Open the file "/modules/fine-tune-hyperlambda/generator-eval/workdir/io/customers.csv" as a stream and
+ * save that stream as the file "/modules/fine-tune-hyperlambda/generator-eval/workdir/io/customers-
+ * copy.csv". Then load the copy and return the SHA-256 hash of its content as a lowercase hexadecimal
+ * string under [hash].
+ */
+io.stream.open-file:/modules/fine-tune-hyperlambda/generator-eval/workdir/io/customers.csv
+io.stream.save-file:/modules/fine-tune-hyperlambda/generator-eval/workdir/io/customers-copy.csv
+   get-value:x:@io.stream.open-file
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/io/customers-copy.csv
+crypto.hash.sha256:x:-
+yield
+   hash:x:@crypto.hash.sha256

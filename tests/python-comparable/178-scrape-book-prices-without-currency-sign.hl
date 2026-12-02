@@ -1,0 +1,29 @@
+/*
+ * Fetch the HTML page "https://books.toscrape.com/". Each book is an "article" element with the CSS class
+ * "product_pod"; its title is the "title" attribute of the "a" anchor inside the book's "h3", and its
+ * displayed price is the text of the "p" element with the CSS class "price_color" (for example "£51.77").
+ * Build one record per book holding the "title" and the "price" with its leading "£" character removed,
+ * serialize the records to CSV with a header row of columns "title" and "price", write the CSV to the file
+ * "/modules/fine-tune-hyperlambda/generator-eval/workdir/book-prices.csv", and return the number of books written under [count].
+ */
+http.get:"https://books.toscrape.com/"
+html2lambda:x:@http.get/*/content
+.records
+for-each:x:"@html2lambda/**/article/*/\\@class/=product_pod/."
+   .price
+   set-value:x:@.price
+      strings.replace:x:"@.dp/#/**/p/*/\\@class/=price_color/./*/#text"
+         .:£
+         .:
+   unwrap:x:+/*/*/*
+   add:x:@.records
+      .
+         .
+            title:x:"@.dp/#/**/h3/*/a/*/\\@title"
+            price:x:@.price
+lambda2csv:x:@.records/*
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/book-prices.csv
+   get-value:x:@lambda2csv
+get-count:x:@.records/*
+yield
+   count:x:@get-count

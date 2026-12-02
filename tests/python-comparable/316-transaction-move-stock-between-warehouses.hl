@@ -1,0 +1,48 @@
+/*
+ * Executable Hyperlambda file that takes three mandatory "string" arguments named "product", "from" and
+ * "to", and one mandatory "int" argument named "qty". In one database transaction on the "generator_eval"
+ * database, it moves [qty] units of [product] in the "stock_levels" table, whose columns are "product", "warehouse" and "qty", from the row of warehouse [from]
+ * to the row of warehouse [to], subtracting from one and adding to the other. If the [from] row would end
+ * below zero, it throws an error visible to the caller with the HTTP status 400 and the message "Not
+ * enough stock", leaving both rows unchanged. Otherwise it commits, and returns the new quantity of the
+ * [from] row under [from] and of the [to] row under [to].
+ */
+.arguments
+   product:string
+   from:string
+   to:string
+   qty:int
+validators.mandatory:x:@.arguments/*/product
+validators.mandatory:x:@.arguments/*/from
+validators.mandatory:x:@.arguments/*/to
+validators.mandatory:x:@.arguments/*/qty
+data.connect:generator_eval
+   .from
+   data.transaction.create
+      set-value:x:@.from
+         data.scalar:"SELECT qty - @qty FROM stock_levels WHERE product = @product AND warehouse = @from"
+            @qty:x:@.arguments/*/qty
+            @product:x:@.arguments/*/product
+            @from:x:@.arguments/*/from
+      if
+         lt:x:@.from
+            .:long:0
+         .lambda
+            throw:Not enough stock
+               public:bool:true
+               status:int:400
+      data.execute:"UPDATE stock_levels SET qty = qty - @qty WHERE product = @product AND warehouse = @from"
+         @qty:x:@.arguments/*/qty
+         @product:x:@.arguments/*/product
+         @from:x:@.arguments/*/from
+      data.execute:"UPDATE stock_levels SET qty = qty + @qty WHERE product = @product AND warehouse = @to"
+         @qty:x:@.arguments/*/qty
+         @product:x:@.arguments/*/product
+         @to:x:@.arguments/*/to
+      data.transaction.commit
+   data.scalar:"SELECT qty FROM stock_levels WHERE product = @product AND warehouse = @to"
+      @product:x:@.arguments/*/product
+      @to:x:@.arguments/*/to
+   yield
+      from:x:@.from
+      to:x:@data.scalar

@@ -1,0 +1,16 @@
+/*
+ * Connect to the SQLite database named "generator_eval" and read the "suppliers" table, returning every column -
+ * "supplier_id", "name", "country" and "rating" - of all rows, sorted ascending by "supplier_id".
+ */
+data.connect:generator_eval
+   data.read
+      table:suppliers
+      limit:-1
+      columns
+         supplier_id
+         name
+         country
+         rating
+      order:supplier_id
+      direction:asc
+   return-nodes:x:@data.read/*

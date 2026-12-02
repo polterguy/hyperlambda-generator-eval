@@ -1,0 +1,15 @@
+/*
+ * Load the HTML file at "/modules/fine-tune-hyperlambda/generator-eval/workdir/catalog.html". Each product is a "div" element with the CSS class
+ * "product"; its name is the text of its "h4" element and its price is the text of its "span" element with
+ * the CSS class "price". Return under [price], as a string exactly as written in the page, the price of the
+ * product named "Ladder".
+ */
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/catalog.html
+html2lambda:x:@io.file.load
+for-each:x:"@html2lambda/**/div/*/\\@class/=product/."
+   if
+      eq:x:@.dp/#/**/h4/*/#text
+         .:Ladder
+      .lambda
+         yield
+            price:x:"@.dp/#/**/span/*/\\@class/=price/./*/#text"

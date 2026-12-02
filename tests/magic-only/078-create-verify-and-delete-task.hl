@@ -1,0 +1,13 @@
+/*
+ * Create a scheduled task with the id "t5-report" whose lambda writes the informational log entry "t5
+ * report ran". Verify the task now exists, then delete it again, and return under [existed] whether the
+ * verification found it.
+ */
+tasks.create:t5-report
+   .lambda
+      log.info:t5 report ran
+tasks.get:t5-report
+exists:x:@tasks.get/*
+tasks.delete:t5-report
+yield
+   existed:x:@exists

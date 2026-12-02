@@ -1,0 +1,8 @@
+/*
+ * Convert the HTML list "<ol><li>Unpack the archive</li><li>Run <code>setup</code></li><li>Open the <a
+ * href='https://example.com/docs'>docs</a></li></ol>" to Markdown, and return the Markdown as a plain
+ * value, not wrapped in an object.
+ */
+.html:"<ol><li>Unpack the archive</li><li>Run <code>setup</code></li><li>Open the <a href='https://example.com/docs'>docs</a></li></ol>"
+html2markdown:x:@.html
+return:x:-

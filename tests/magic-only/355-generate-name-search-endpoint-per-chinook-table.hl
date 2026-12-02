@@ -1,0 +1,39 @@
+/*
+ * Hyperlambda snippet that reads every table in the "chinook" database, and for every table having a
+ * column named "Name" creates the HTTP GET endpoint "modules/fine-tune-hyperlambda/generator-eval/endpoints/"
+ * followed by the table name and "-search", whose folder already exists. Each endpoint takes one mandatory
+ * "string" argument named "query", validates that it is given, and returns every row of its table with
+ * all its columns whose [Name] contains [query]. The snippet returns [result] as "ok".
+ */
+data.connect:chinook
+   data.select:"SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
+   for-each:x:@data.select/*
+      data.scalar:"SELECT COUNT(*) FROM pragma_table_info(@table) WHERE name = 'Name'"
+         @table:x:@.dp/#/*/name
+      if
+         mt:x:@data.scalar
+            .:long:0
+         .lambda
+            .endpoint
+               .arguments
+                  query:string
+               validators.mandatory:x:@.arguments/*/query
+               data.connect:chinook
+                  data.select
+                     @query:x:@.arguments/*/query
+                  return-nodes:x:@data.select/*
+            set-value:x:@.endpoint/*/data.connect/*/data.select
+               strings.concat
+                  .:"SELECT * FROM "
+                  get-value:x:@.dp/#/*/name
+                  .:" WHERE Name LIKE '%' || @query || '%'"
+            .file
+            set-value:x:@.file
+               strings.concat
+                  .:/modules/fine-tune-hyperlambda/generator-eval/endpoints/
+                  get-value:x:@.dp/#/*/name
+                  .:-search.get.hl
+            io.file.save:x:@.file
+               lambda2hyper:x:@.endpoint/*
+return
+   result:ok

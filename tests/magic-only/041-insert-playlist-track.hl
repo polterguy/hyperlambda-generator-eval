@@ -1,0 +1,19 @@
+/*
+ * Executable Hyperlambda file that takes two mandatory "long" arguments named "PlaylistId" and "TrackId",
+ * validating both, then connects to the "chinook" database and inserts a new row into the "PlaylistTrack"
+ * table with those key values, returning both key columns under [PlaylistId] and [TrackId].
+ */
+.arguments
+   PlaylistId:long
+   TrackId:long
+validators.mandatory:x:@.arguments/*/PlaylistId
+validators.mandatory:x:@.arguments/*/TrackId
+data.connect:chinook
+   data.create
+      table:PlaylistTrack
+      values
+         PlaylistId:x:@.arguments/*/PlaylistId
+         TrackId:x:@.arguments/*/TrackId
+   yield
+      PlaylistId:x:@.arguments/*/PlaylistId
+      TrackId:x:@.arguments/*/TrackId

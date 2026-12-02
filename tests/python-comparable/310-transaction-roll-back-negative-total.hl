@@ -1,0 +1,33 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "int" argument named "supplier" and one mandatory
+ * "decimal" argument named "total". In one database transaction on the "generator_eval" database, it
+ * inserts a purchase order into the "purchase_orders" table with [supplier] as its "supplier_id", the status "draft", [total]
+ * as its total and the current date and time as [placed]. If [total] is negative, it then throws an error
+ * visible to the caller with the HTTP status 400 and the message "Total cannot be negative", such that the
+ * insert is rolled back. Otherwise it commits, and returns the new order's id under [order].
+ */
+.arguments
+   supplier:int
+   total:decimal
+validators.mandatory:x:@.arguments/*/supplier
+validators.mandatory:x:@.arguments/*/total
+data.connect:generator_eval
+   data.transaction.create
+      date.now
+      data.create
+         table:purchase_orders
+         values
+            supplier_id:x:@.arguments/*/supplier
+            status:draft
+            total:x:@.arguments/*/total
+            placed:x:@date.now
+      if
+         lt:x:@.arguments/*/total
+            .:decimal:0
+         .lambda
+            throw:Total cannot be negative
+               public:bool:true
+               status:int:400
+      data.transaction.commit
+      yield
+         order:x:@data.create

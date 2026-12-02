@@ -1,0 +1,20 @@
+
+/*
+ * Executable Hyperlambda file that takes one mandatory argument named numbers, a list of
+ * numeric values, and returns a single value equal to the largest value in the list.
+ * The result is returned as a plain value, not wrapped in an object.
+ */
+.arguments
+   numbers:*
+validators.mandatory:x:@.arguments/*/numbers
+.max
+set-value:x:@.max
+   get-value:x:@.arguments/*/numbers/0
+for-each:x:@.arguments/*/numbers/*
+   if
+      mt:x:@.dp/#
+         get-value:x:@.max
+      .lambda
+         set-value:x:@.max
+            get-value:x:@.dp/#
+return:x:@.max

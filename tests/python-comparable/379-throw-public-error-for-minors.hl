@@ -1,0 +1,17 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "int" argument named "age". When [age] is below 18,
+ * it throws an error whose message "Too young" is visible to the caller, with the HTTP status 403.
+ * Otherwise it returns [ok] as true.
+ */
+.arguments
+   age:int
+validators.mandatory:x:@.arguments/*/age
+if
+   lt:x:@.arguments/*/age
+      .:int:18
+   .lambda
+      throw:Too young
+         public:bool:true
+         status:int:403
+yield
+   ok:bool:true

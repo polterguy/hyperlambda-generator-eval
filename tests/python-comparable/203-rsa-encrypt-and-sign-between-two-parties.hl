@@ -1,0 +1,23 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "message". It creates two
+ * RSA key pairs with a strength of 1024 bits, the first for the receiver and the second for the sender. It
+ * encrypts and signs [message] in one operation, encrypting with the receiver's public key and signing
+ * with the sender's private key and the fingerprint of the sender's key. It then decrypts and verifies
+ * the result in one operation, using the receiver's private key to decrypt and the sender's public key to
+ * verify. It returns the decrypted message as a plain value, not wrapped in an object.
+ */
+.arguments
+   message:string
+validators.mandatory:x:@.arguments/*/message
+crypto.rsa.create-key
+   strength:1024
+crypto.rsa.create-key
+   strength:1024
+crypto.encrypt:x:@.arguments/*/message
+   encryption-key:x:././*/crypto.rsa.create-key/[0,1]/*/public
+   signing-key:x:././*/crypto.rsa.create-key/[1,2]/*/private
+   signing-key-fingerprint:x:././*/crypto.rsa.create-key/[1,2]/*/fingerprint
+crypto.decrypt:x:@crypto.encrypt
+   decryption-key:x:././*/crypto.rsa.create-key/[0,1]/*/private
+   verify-key:x:././*/crypto.rsa.create-key/[1,2]/*/public
+return:x:@crypto.decrypt

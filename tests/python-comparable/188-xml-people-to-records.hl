@@ -1,0 +1,25 @@
+/*
+ * Read the XML file at "/modules/fine-tune-hyperlambda/generator-eval/workdir/people.xml", whose root element "people" contains one "person" element
+ * per person, each having "name", "age" and "city" child elements. Build an HTML "table" with one row per
+ * person holding that person's name, age and city in three cells. Return the resulting HTML markup as a
+ * string under [html].
+ */
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/people.xml
+xml2lambda:x:@io.file.load
+.dom
+   table
+      @class:people-list
+for-each:x:@xml2lambda/*/people/*/person
+   unwrap:x:+/*/*/**
+   add:x:@.dom/*/table
+      .
+         tr
+            td
+               #text:x:@.dp/#/*/name/*/#text
+            td
+               #text:x:@.dp/#/*/age/*/#text
+            td
+               #text:x:@.dp/#/*/city/*/#text
+lambda2html:x:@.dom/*
+yield
+   html:x:@lambda2html

@@ -1,0 +1,13 @@
+/*
+ * Convert the PNG image "/modules/fine-tune-hyperlambda/generator-eval/workdir/qr.png" to a JPEG image,
+ * saving it as "/modules/fine-tune-hyperlambda/generator-eval/workdir/qr.jpg". Return whether the JPEG
+ * file exists as a boolean under [exists], and its width in pixels under [width].
+ */
+image.convert:/modules/fine-tune-hyperlambda/generator-eval/workdir/qr.png
+   type:jpeg
+   dest:/modules/fine-tune-hyperlambda/generator-eval/workdir/qr.jpg
+io.file.exists:/modules/fine-tune-hyperlambda/generator-eval/workdir/qr.jpg
+image.size:/modules/fine-tune-hyperlambda/generator-eval/workdir/qr.jpg
+yield
+   exists:x:@io.file.exists
+   width:x:@image.size/*/width

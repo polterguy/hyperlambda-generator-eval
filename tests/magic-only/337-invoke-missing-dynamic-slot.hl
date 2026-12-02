@@ -1,0 +1,16 @@
+/*
+ * Create a dynamic slot named "eval.maybe.exists" that returns the text "yes". Invoke the dynamic slot
+ * "eval.maybe.exists" and the dynamic slot "eval.maybe.missing", which does not exist, each such that
+ * invoking a slot that does not exist is silently skipped instead of failing. Delete the slot again, and
+ * return what the existing slot returned under [existing], and whether the missing slot returned nothing
+ * as a boolean under [missing].
+ */
+slots.create:eval.maybe.exists
+   return:yes
+try-signal:eval.maybe.exists
+try-signal:eval.maybe.missing
+slots.delete:eval.maybe.exists
+null:x:@try-signal
+yield
+   existing:x:@try-signal/@try-signal
+   missing:x:@null

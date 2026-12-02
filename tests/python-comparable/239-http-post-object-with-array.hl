@@ -1,0 +1,18 @@
+/*
+ * Send an HTTP POST request to "http://localhost:5000/magic/modules/fine-tune-hyperlambda/generator-
+ * eval/fixtures/echo" with a JSON payload having a [user] object with [name] set to "Ada" and a [roles]
+ * array holding "admin" and "developer". Return the second role the endpoint echoes back under [body] as a
+ * plain value, not wrapped in an object. The endpoint at "http://localhost:5000/magic/modules/fine-tune-
+ * hyperlambda/generator-eval/fixtures/echo" echoes the request back as JSON, with the HTTP verb under
+ * [verb], every argument it received under [body], and the received "Authorization" and "X-Echo" headers
+ * under [authorization] and [x-echo].
+ */
+http.post:"http://localhost:5000/magic/modules/fine-tune-hyperlambda/generator-eval/fixtures/echo"
+   convert:true
+   payload
+      user
+         name:Ada
+         roles
+            .:admin
+            .:developer
+return:x:@http.post/*/content/*/body/*/user/*/roles/1

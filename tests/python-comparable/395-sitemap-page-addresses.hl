@@ -1,0 +1,17 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "url", the address of an XML
+ * sitemap. It downloads the sitemap, parses the XML, and returns the text of every [loc] element of every
+ * [url] element in the sitemap's [urlset], in order, as a list of plain values.
+ */
+.arguments
+   url:string
+validators.mandatory:x:@.arguments/*/url
+http.get:x:@.arguments/*/url
+xml2lambda:x:@http.get/*/content
+.result
+for-each:x:@xml2lambda/*/urlset/*/url/*/loc/*/\#text
+   unwrap:x:+/*/*
+   add:x:@.result
+      .
+         .:x:@.dp/#
+return-nodes:x:@.result/*

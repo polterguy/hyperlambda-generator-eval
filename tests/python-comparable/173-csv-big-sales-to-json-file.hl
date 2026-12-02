@@ -1,0 +1,19 @@
+/*
+ * Read the CSV file at "/modules/fine-tune-hyperlambda/generator-eval/workdir/sales.csv", whose columns are "id", "amount" and "category"; keep only
+ * the rows whose "amount" value, interpreted as a number, is 100 or greater; write those rows as JSON to
+ * the file "/modules/fine-tune-hyperlambda/generator-eval/workdir/big-sales.json"; and return the number of rows written under [count].
+ */
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/sales.csv
+csv2lambda:x:@io.file.load
+filter:x:@csv2lambda/*
+   mte
+      convert:x:@.dp/#/*/amount
+         type:decimal
+      .:int:100
+   return:x:@mte
+lambda2json:x:@filter/*
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/big-sales.json
+   get-value:x:@lambda2json
+get-count:x:@filter/*
+yield
+   count:x:@get-count

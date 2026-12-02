@@ -1,0 +1,18 @@
+/*
+ * Executable Hyperlambda file that takes a single "long" argument named "albumId", connects to the
+ * "chinook" database, and returns under [tracks] the number of "Track" rows whose "AlbumId" column equals
+ * the argument.
+ */
+.arguments
+   albumId:long
+data.connect:chinook
+   data.read
+      table:Track
+      columns
+         count(*)
+            as:count
+      where
+         and
+            AlbumId.eq:x:@.arguments/*/albumId
+   yield
+      tracks:x:@data.read/*/*/count

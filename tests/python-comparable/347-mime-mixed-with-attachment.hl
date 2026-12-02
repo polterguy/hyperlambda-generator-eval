@@ -1,0 +1,24 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "text". It creates a
+ * "multipart/mixed" MIME message with a "text/plain" part holding [text] and a "text/csv" attachment part
+ * carrying the file "/modules/fine-tune-hyperlambda/generator-eval/workdir/staff.csv", saves the message
+ * as "/modules/fine-tune-hyperlambda/generator-eval/workdir/outgoing.eml", then loads and parses the saved
+ * file, and returns how many parts it has under [parts] and the content of its "text/plain" part under
+ * [text].
+ */
+.arguments
+   text:string
+validators.mandatory:x:@.arguments/*/text
+mime.create:multipart/mixed
+   entity:text/plain
+      content:x:@.arguments/*/text
+   entity:text/csv
+      filename:/modules/fine-tune-hyperlambda/generator-eval/workdir/staff.csv
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/outgoing.eml
+   get-value:x:@mime.create
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/outgoing.eml
+mime.parse:x:-
+get-count:x:@mime.parse/*/entity
+yield
+   parts:x:@get-count
+   text:x:@mime.parse/*/entity/"=text/plain"/*/content

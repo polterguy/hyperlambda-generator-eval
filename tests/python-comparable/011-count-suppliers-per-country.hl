@@ -1,0 +1,20 @@
+/*
+ * Connect to the "generator_eval" database and read the "suppliers" table grouped per distinct "country" value,
+ * returning one entry per country holding the "country" and the number of suppliers in it under "count",
+ * sorted descending by count and then ascending by country.
+ */
+data.connect:generator_eval
+   data.read
+      table:suppliers
+      columns
+         country
+         count(*)
+            as:count
+      group
+         country
+      order:count
+         direction:desc
+      order:country
+         direction:asc
+      limit:int:-1
+   return-nodes:x:@data.read/*

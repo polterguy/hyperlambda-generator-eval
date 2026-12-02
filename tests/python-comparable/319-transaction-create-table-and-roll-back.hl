@@ -1,0 +1,15 @@
+/*
+ * In one database transaction on the "generator_eval" database, create a table named "scratch" with one
+ * integer column named "n", insert a row into it, and then roll the transaction back. Afterwards, return
+ * whether a table named "scratch" exists in that database as a boolean under [exists].
+ */
+data.connect:generator_eval
+   data.transaction.create
+      data.execute:"CREATE TABLE scratch (n INTEGER)"
+      data.execute:"INSERT INTO scratch (n) VALUES (1)"
+      data.transaction.rollback
+   data.scalar:"SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'scratch'"
+   mt:x:@data.scalar
+      .:long:0
+   yield
+      exists:x:@mt

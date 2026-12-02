@@ -1,0 +1,22 @@
+/*
+ * Executable Hyperlambda file that takes three optional "string" arguments named "name", "email" and
+ * "phone". It forwards only the arguments the caller supplied as the JSON payload of an HTTP PUT request
+ * to "http://localhost:5000/magic/modules/fine-tune-hyperlambda/generator-eval/fixtures/echo", and returns
+ * how many fields the endpoint echoes back under [body] as [count], and the echoed [email] as [email]. The
+ * endpoint at "http://localhost:5000/magic/modules/fine-tune-hyperlambda/generator-eval/fixtures/echo"
+ * echoes the request back as JSON, with the HTTP verb under [verb], every argument it received under
+ * [body], and the received "Authorization" and "X-Echo" headers under [authorization] and [x-echo].
+ */
+.arguments
+   name:string
+   email:string
+   phone:string
+add:x:+/*/payload
+   get-nodes:x:@.arguments/*
+http.put:"http://localhost:5000/magic/modules/fine-tune-hyperlambda/generator-eval/fixtures/echo"
+   convert:true
+   payload
+get-count:x:@http.put/*/content/*/body/*
+yield
+   count:x:@get-count
+   email:x:@http.put/*/content/*/body/*/email

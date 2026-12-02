@@ -1,0 +1,21 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "tenant". It creates a
+ * dynamic slot named "eval.ctx.read" that returns the value of the execution context object named
+ * "tenant". Within an execution context named "tenant" holding [tenant], it invokes that slot. It deletes
+ * the slot again, and returns what the slot returned as a plain value.
+ */
+.arguments
+   tenant:string
+validators.mandatory:x:@.arguments/*/tenant
+slots.create:eval.ctx.read
+   get-context:tenant
+   return:x:-
+.result
+context:tenant
+   value:x:@.arguments/*/tenant
+   .lambda
+      signal:eval.ctx.read
+      set-value:x:@.result
+         get-value:x:@signal
+slots.delete:eval.ctx.read
+return:x:@.result

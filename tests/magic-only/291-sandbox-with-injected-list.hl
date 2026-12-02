@@ -1,0 +1,29 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory argument named "numbers", a list of integers, and
+ * one mandatory "string" argument named "code" holding Hyperlambda. It places a node named [.numbers]
+ * holding a copy of every number first in the sandbox, then evaluates [code] in a sandbox that permits only
+ * looping, adding numbers, setting node values, reading node values and returning a value, and returns
+ * what the sandboxed code returns as a plain value.
+ */
+.arguments
+   numbers:*
+   code:string
+validators.mandatory:x:@.arguments/*/numbers
+validators.mandatory:x:@.arguments/*/code
+hyper2lambda:x:@.arguments/*/code
+.inject
+   .numbers
+add:x:@.inject/*/.numbers
+   get-nodes:x:@.arguments/*/numbers/*
+add:x:+/*/.lambda
+   get-nodes:x:@.inject/*
+   get-nodes:x:@hyper2lambda/*
+whitelist
+   vocabulary
+      for-each
+      math.add
+      set-value
+      get-value
+      return
+   .lambda
+return:x:@whitelist

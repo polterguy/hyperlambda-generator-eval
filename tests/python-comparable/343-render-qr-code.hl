@@ -1,0 +1,17 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "text" and one mandatory
+ * "int" argument named "size". It renders [text] as a QR code image using [size] as the QR code's size
+ * setting, saves the image as "/modules/fine-tune-hyperlambda/generator-eval/workdir/generated.png", and
+ * returns the width in pixels of the saved image as a plain value.
+ */
+.arguments
+   text:string
+   size:int
+validators.mandatory:x:@.arguments/*/text
+validators.mandatory:x:@.arguments/*/size
+image.generate-qr:x:@.arguments/*/text
+   size:x:@.arguments/*/size
+io.stream.save-file:/modules/fine-tune-hyperlambda/generator-eval/workdir/generated.png
+   get-value:x:@image.generate-qr
+image.size:/modules/fine-tune-hyperlambda/generator-eval/workdir/generated.png
+return:x:@image.size/*/width

@@ -1,0 +1,28 @@
+/*
+ * Hyperlambda snippet that creates a new HTTP GET endpoint saved in folder "/modules/fine-tune-hyperlambda/generator-eval/endpoints/" as "supplier-orders",
+ * taking a single mandatory "long" argument named "supplier_id" and returning the "po_id", "status" and
+ * "total" columns of all "purchase_orders" rows in the "generator_eval" database belonging to that supplier, sorted
+ * ascending by "po_id". The endpoint validates that the argument is supplied. The snippet returns a success
+ * result.
+ */
+.endpoint
+   .arguments
+      supplier_id:long
+   validators.mandatory:x:@.arguments/*/supplier_id
+   data.connect:generator_eval
+      data.read
+         table:purchase_orders
+         columns
+            po_id
+            status
+            total
+         where
+            and
+               supplier_id.eq:x:@.arguments/*/supplier_id
+         order:po_id
+         limit:int:-1
+      return-nodes:x:@data.read/*
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/endpoints/supplier-orders.get.hl
+   lambda2hyper:x:@.endpoint/*
+return
+   result:ok

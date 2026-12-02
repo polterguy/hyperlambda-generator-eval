@@ -1,0 +1,20 @@
+/*
+ * Executable Hyperlambda file that takes two "date" arguments named "from" and "until", connects to the
+ * "generator_eval" database, and returns under [count] the number of "purchase_orders" rows whose "placed" column is
+ * more than "from" and less than "until".
+ */
+.arguments
+   from:date
+   until:date
+data.connect:generator_eval
+   data.read
+      table:purchase_orders
+      columns
+         count(*)
+            as:count
+      where
+         and
+            placed.mt:x:@.arguments/*/from
+            placed.lt:x:@.arguments/*/until
+   yield
+      count:x:@data.read/*/*/count

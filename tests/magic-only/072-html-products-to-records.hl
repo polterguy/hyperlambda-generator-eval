@@ -1,0 +1,28 @@
+/*
+ * Load the HTML file at "/modules/fine-tune-hyperlambda/generator-eval/workdir/catalog.html". Each product is a "div" element with the CSS class
+ * "product"; its name is the text of its "h4" element and its price is the text of its "span" element with
+ * the CSS class "price". Insert one row per product into the "products" table of the "generator_eval" database, using
+ * the name as "title", the price converted to a decimal as "price", and "2026-07-01 00:00:00" as "added",
+ * then return the number of rows inserted under [imported].
+ */
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/catalog.html
+html2lambda:x:@io.file.load
+.count:int:0
+data.connect:generator_eval
+   for-each:x:"@html2lambda/**/div/*/\\@class/=product/."
+      .price
+      set-value:x:@.price
+         strings.join:x:"@.dp/#/**/span/*/\\@class/=price/./**/#text"
+            .:" "
+      set-value:x:@.price
+         convert:x:@.price
+            type:decimal
+      data.create
+         table:products
+         values
+            title:x:@.dp/#/**/h4/*/#text
+            price:x:@.price
+            added:date:"2026-07-01T00:00:00.000"
+      math.increment:x:@.count
+yield
+   imported:x:@.count

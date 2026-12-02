@@ -1,0 +1,21 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "url", the address of an XML
+ * sitemap. It downloads and parses the sitemap, and returns how many [url] elements it has under [pages],
+ * and how many of their [loc] addresses start with "https://" under [secure].
+ */
+.arguments
+   url:string
+validators.mandatory:x:@.arguments/*/url
+http.get:x:@.arguments/*/url
+xml2lambda:x:@http.get/*/content
+.secure:int:0
+for-each:x:@xml2lambda/*/urlset/*/url/*/loc/*/\#text
+   if
+      strings.starts-with:x:@.dp/#
+         .:"https://"
+      .lambda
+         math.increment:x:@.secure
+get-count:x:@xml2lambda/*/urlset/*/url
+yield
+   pages:x:@get-count
+   secure:x:@.secure

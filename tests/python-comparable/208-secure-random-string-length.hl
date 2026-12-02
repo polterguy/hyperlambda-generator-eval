@@ -1,0 +1,9 @@
+/*
+ * Generate a cryptographically secure random string of exactly 12 characters, and return its length as a
+ * plain value, not wrapped in an object.
+ */
+crypto.random
+   min:12
+   max:12
+strings.length:x:-
+return:x:-

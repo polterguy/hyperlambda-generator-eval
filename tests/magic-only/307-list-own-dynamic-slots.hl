@@ -1,0 +1,23 @@
+/*
+ * Create two dynamic slots, "eval.meta.one" returning 1 and "eval.meta.two" returning 2. List every
+ * dynamic slot, keep the names starting with "eval.meta.", delete both slots again, and return the kept
+ * names as a list of plain values.
+ */
+slots.create:eval.meta.one
+   return:int:1
+slots.create:eval.meta.two
+   return:int:2
+slots.vocabulary
+.result
+for-each:x:@slots.vocabulary/*
+   if
+      strings.starts-with:x:@.dp/#
+         .:eval.meta.
+      .lambda
+         unwrap:x:+/*/*
+         add:x:@.result
+            .
+               .:x:@.dp/#
+slots.delete:eval.meta.one
+slots.delete:eval.meta.two
+return-nodes:x:@.result/*

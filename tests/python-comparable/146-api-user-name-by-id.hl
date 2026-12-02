@@ -1,0 +1,8 @@
+/*
+ * Fetch the JSON array of users from "https://jsonplaceholder.typicode.com/users", where each user has the
+ * fields "id" and "name", and return the "name" of the user whose "id" field equals 1 under [name].
+ */
+http.get:"https://jsonplaceholder.typicode.com/users"
+   convert:true
+yield
+   name:x:@http.get/*/content/*/*/id/=1/[0,1]/./*/name

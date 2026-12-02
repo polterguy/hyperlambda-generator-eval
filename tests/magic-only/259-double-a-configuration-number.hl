@@ -1,0 +1,12 @@
+/*
+ * Read the configuration setting "magic:lambda:maxWhileIterations", convert it to an integer, and return
+ * twice its value under [double].
+ */
+config.get:"magic:lambda:maxWhileIterations"
+convert:x:-
+   type:int
+math.multiply
+   get-value:x:@convert
+   .:int:2
+yield
+   double:x:@math.multiply

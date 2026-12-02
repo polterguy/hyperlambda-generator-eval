@@ -1,0 +1,36 @@
+/*
+ * Run three branches in parallel. The first and third branches uppercase the texts "a" and "c". The
+ * second branch throws an error with the message "boom". Each branch catches its own errors, recording
+ * "ok" when it succeeded and "failed" when it caught an error. Wait for all three, and return the three
+ * recordings in branch order as a list of plain values.
+ */
+.branch
+   fork
+      .status:ok
+      try
+         strings.to-upper:x
+      .catch
+         set-value:x:@.status
+            .:failed
+.run
+   join
+add:x:@.run/*/join
+   get-nodes:x:@.branch/*
+   get-nodes:x:@.branch/*
+   get-nodes:x:@.branch/*
+set-value:x:@.run/*/join/0/*/try/*/strings.to-upper
+   .:a
+set-name:x:@.run/*/join/1/*/try/*/strings.to-upper
+   .:throw
+set-value:x:@.run/*/join/1/*/try/*/throw
+   .:boom
+set-value:x:@.run/*/join/2/*/try/*/strings.to-upper
+   .:c
+eval:x:@.run
+.result
+for-each:x:@.run/*/join/*/fork
+   unwrap:x:+/*/*
+   add:x:@.result
+      .
+         .:x:@.dp/#/*/.status
+return-nodes:x:@.result/*

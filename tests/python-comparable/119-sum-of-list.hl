@@ -1,0 +1,18 @@
+
+/*
+ * Executable Hyperlambda file that takes one mandatory argument named numbers, a list of
+ * numeric values, and returns a single value equal to their arithmetic sum; an empty list
+ * yields zero.
+ * The result is returned as a plain value, not wrapped in an object.
+ */
+.arguments
+   numbers:*
+validators.mandatory:x:@.arguments/*/numbers
+.total:decimal:0
+for-each:x:@.arguments/*/numbers/*
+   set-value:x:@.total
+      math.add
+         get-value:x:@.total
+         convert:x:@.dp/#
+            type:decimal
+return:x:@.total

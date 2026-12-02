@@ -1,0 +1,18 @@
+/*
+ * Executable Hyperlambda file that takes a single "string" argument named "actor", connects to the "generator_eval"
+ * database, and returns under [events] the number of "audit_log" rows whose "actor" column equals the
+ * argument.
+ */
+.arguments
+   actor:string
+data.connect:generator_eval
+   data.read
+      table:audit_log
+      columns
+         count(*)
+            as:count
+      where
+         and
+            actor.eq:x:@.arguments/*/actor
+   yield
+      events:x:@data.read/*/*/count

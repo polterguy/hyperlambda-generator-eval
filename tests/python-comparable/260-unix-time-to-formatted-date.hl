@@ -1,0 +1,8 @@
+/*
+ * Convert the Unix timestamp 1700000000 to a date and return it formatted as "yyyy-MM-dd HH:mm:ss" as a
+ * plain value, not wrapped in an object.
+ */
+date.from-unix:long:1700000000
+date.format:x:-
+   format:"yyyy-MM-dd HH:mm:ss"
+return:x:-

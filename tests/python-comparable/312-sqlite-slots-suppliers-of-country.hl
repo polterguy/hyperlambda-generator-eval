@@ -1,0 +1,13 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "country". Using the
+ * SQLite-specific database slots rather than the generic ones, it connects to the "generator_eval"
+ * database and returns the [name] and [rating] of every row in the "suppliers" table whose [country] is
+ * [country], ordered by [rating] from highest to lowest.
+ */
+.arguments
+   country:string
+validators.mandatory:x:@.arguments/*/country
+sqlite.connect:generator_eval
+   sqlite.select:"SELECT name, rating FROM suppliers WHERE country = @country ORDER BY rating DESC"
+      @country:x:@.arguments/*/country
+   return-nodes:x:@sqlite.select/*

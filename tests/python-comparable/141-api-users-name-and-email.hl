@@ -1,0 +1,13 @@
+/*
+ * Fetch the JSON array of users from "https://jsonplaceholder.typicode.com/users", where each user has the
+ * fields "id", "name", "username" and "email", and return one object per user holding that user's "name"
+ * and "email".
+ */
+http.get:"https://jsonplaceholder.typicode.com/users"
+   convert:true
+map:x:@http.get/*/content/*
+   yield
+      .
+         name:x:@.dp/#/*/name
+         email:x:@.dp/#/*/email
+return-nodes:x:@map/*

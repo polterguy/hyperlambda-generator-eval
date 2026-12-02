@@ -1,0 +1,28 @@
+/*
+ * Hyperlambda snippet that reads the names of all tables in the "generator_eval" database, and for every
+ * table creates the HTTP GET endpoint "modules/fine-tune-hyperlambda/generator-eval/endpoints/" followed
+ * by the table name and "-count", whose folder already exists. Each endpoint takes no arguments and
+ * returns the number of rows in its table under [count]. The snippet returns [result] as "ok".
+ */
+data.connect:generator_eval
+   data.select:"SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
+   for-each:x:@data.select/*
+      .endpoint
+         data.connect:generator_eval
+            data.scalar
+            yield
+               count:x:@data.scalar
+      set-value:x:@.endpoint/*/data.connect/*/data.scalar
+         strings.concat
+            .:"SELECT COUNT(*) FROM "
+            get-value:x:@.dp/#/*/name
+      .file
+      set-value:x:@.file
+         strings.concat
+            .:/modules/fine-tune-hyperlambda/generator-eval/endpoints/
+            get-value:x:@.dp/#/*/name
+            .:-count.get.hl
+      io.file.save:x:@.file
+         lambda2hyper:x:@.endpoint/*
+return
+   result:ok

@@ -1,0 +1,27 @@
+/*
+ * Executable Hyperlambda file that takes an optional "string" argument named "Country.like" plus two
+ * optional "long" arguments named "limit" and "offset". It connects to the "chinook" database and reads the
+ * "Customer" table sorted ascending by "CustomerId", returning the "CustomerId", "LastName" and "Country"
+ * columns, applying the LIKE filter on the "Country" column when supplied and the paging arguments when
+ * supplied; when "limit" is omitted at most 25 rows are returned.
+ */
+.arguments
+   Country.like:string
+   limit:long
+   offset:long
+data.connect:chinook
+   add:x:./*/data.read
+      get-nodes:x:@.arguments/*/limit
+      get-nodes:x:@.arguments/*/offset
+   add:x:./*/data.read/*/where/*/and
+      get-nodes:x:@.arguments/*/Country.like
+   data.read
+      table:Customer
+      columns
+         CustomerId
+         LastName
+         Country
+      order:CustomerId
+      where
+         and
+   return-nodes:x:@data.read/*

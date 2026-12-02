@@ -1,0 +1,14 @@
+/*
+ * Fetch the JSON array of posts from "https://jsonplaceholder.typicode.com/posts", where each post object
+ * has the fields "userId", "id", "title" and "body", and return the number of posts whose "userId" field
+ * equals 1 under [count].
+ */
+http.get:"https://jsonplaceholder.typicode.com/posts"
+   convert:true
+filter:x:@http.get/*/content/*
+   eq:x:@.dp/#/*/userId
+      .:int:1
+   return:x:-
+get-count:x:@filter/*
+yield
+   count:x:@get-count

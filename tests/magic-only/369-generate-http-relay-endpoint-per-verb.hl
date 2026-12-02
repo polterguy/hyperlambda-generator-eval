@@ -1,0 +1,53 @@
+/*
+ * Hyperlambda snippet that, for each of the HTTP verbs "get", "delete", "post" and "put", creates the HTTP
+ * GET endpoint "modules/fine-tune-hyperlambda/generator-eval/endpoints/relay-" followed by the verb, whose
+ * folder already exists. Each endpoint takes no arguments, sends a request with its verb to the URL
+ * "http://localhost:5000/magic/modules/fine-tune-hyperlambda/generator-eval/fixtures/echo", with a JSON
+ * payload holding [ping] as "pong" for "post" and "put", converts the JSON response to nodes, and returns
+ * the response's [verb] field under [verb]. The snippet returns [result] as "ok".
+ */
+.verbs
+   .:get
+   .:delete
+   .:post
+   .:put
+for-each:x:@.verbs/*
+   .endpoint
+      http.get:"http://localhost:5000/magic/modules/fine-tune-hyperlambda/generator-eval/fixtures/echo"
+         convert:bool:true
+      yield
+         verb
+   set-name:x:@.endpoint/0
+      strings.concat
+         .:http.
+         get-value:x:@.dp/#
+   .x
+   set-value:x:@.x
+      strings.concat
+         .:@http.
+         get-value:x:@.dp/#
+         .:/*/content/*/verb
+   set-x:x:@.endpoint/*/yield/*/verb
+      convert:x:@.x
+         type:x
+   if
+      or
+         eq:x:@.dp/#
+            .:post
+         eq:x:@.dp/#
+            .:put
+      .lambda
+         add:x:@.endpoint/0
+            .
+               payload
+                  ping:pong
+   .file
+   set-value:x:@.file
+      strings.concat
+         .:/modules/fine-tune-hyperlambda/generator-eval/endpoints/relay-
+         get-value:x:@.dp/#
+         .:.get.hl
+   io.file.save:x:@.file
+      lambda2hyper:x:@.endpoint/*
+return
+   result:ok

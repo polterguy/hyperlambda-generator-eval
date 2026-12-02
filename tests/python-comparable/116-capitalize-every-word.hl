@@ -1,0 +1,18 @@
+
+/*
+ * Executable Hyperlambda file that takes one mandatory string argument named sentence and
+ * returns it with the first letter of every word capitalized (each word's initial character
+ * upper-cased), leaving the remaining characters of each word as given.
+ * The result is returned as a plain value, not wrapped in an object.
+ */
+.arguments
+   sentence:string
+validators.mandatory:x:@.arguments/*/sentence
+strings.split:x:@.arguments/*/sentence
+   .:" "
+for-each:x:@strings.split/*
+   set-value:x:@.dp/#
+      strings.capitalize:x:@.dp/#
+strings.join:x:@strings.split/*
+   .:" "
+return:x:@strings.join

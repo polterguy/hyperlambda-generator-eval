@@ -1,0 +1,26 @@
+
+// Runs the Hyperlambda the judge sends and returns its result. Only root may invoke it, since it executes any code.
+.arguments
+
+   // Hyperlambda code to execute
+   code:string
+
+// Meta data description for endpoint
+.description:Saves the specified Hyperlambda to a file, executes it, and returns its result to the caller. Root only.
+
+// Only root may execute code.
+auth.ticket.verify:root
+
+// Persisting the code such that it executes as a file.
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/execute-code.hl
+   get-value:x:@.arguments/*/code
+
+// Executing the code.
+execute-file:/modules/fine-tune-hyperlambda/generator-eval/execute-code.hl
+
+// Returning nodes if the code returned nodes, otherwise its value.
+if
+   exists:x:@execute-file/*
+   .lambda
+      return-nodes:x:@execute-file/*
+return-value:x:@execute-file

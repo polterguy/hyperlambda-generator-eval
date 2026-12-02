@@ -1,0 +1,11 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "code" holding Hyperlambda.
+ * It parses [code] into nodes without executing it, and returns how many top-level nodes it has as a
+ * plain value.
+ */
+.arguments
+   code:string
+validators.mandatory:x:@.arguments/*/code
+hyper2lambda:x:@.arguments/*/code
+get-count:x:@hyper2lambda/*
+return:x:-

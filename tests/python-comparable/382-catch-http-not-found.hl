@@ -1,0 +1,27 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "int" argument named "id". It sends a GET request
+ * to "http://localhost:5000/magic/modules/fine-tune-hyperlambda/generator-eval/fixtures/echo", passing
+ * [id] as the query parameter "id". When the response status is between 200 and 299, it returns [found] as
+ * true; otherwise it returns [found] as false and the response's HTTP status code under [status].
+ */
+.arguments
+   id:int
+validators.mandatory:x:@.arguments/*/id
+.url
+set-value:x:@.url
+   strings.concat
+      .:"http://localhost:5000/magic/modules/fine-tune-hyperlambda/generator-eval/fixtures/echo?id="
+      get-value:x:@.arguments/*/id
+http.get:x:@.url
+if
+   and
+      mte:x:@http.get
+         .:int:200
+      lt:x:@http.get
+         .:int:300
+   .lambda
+      yield
+         found:bool:true
+yield
+   found:bool:false
+   status:x:@http.get

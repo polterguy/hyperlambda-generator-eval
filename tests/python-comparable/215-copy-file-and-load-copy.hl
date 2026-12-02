@@ -1,0 +1,9 @@
+/*
+ * Copy the file "/modules/fine-tune-hyperlambda/generator-eval/workdir/io/notes.txt" to "/modules/fine-
+ * tune-hyperlambda/generator-eval/workdir/io/notes-copy.txt", then load the copy and return its content as
+ * a plain value, not wrapped in an object.
+ */
+io.file.copy:/modules/fine-tune-hyperlambda/generator-eval/workdir/io/notes.txt
+   .:/modules/fine-tune-hyperlambda/generator-eval/workdir/io/notes-copy.txt
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/io/notes-copy.txt
+return:x:-

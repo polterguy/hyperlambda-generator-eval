@@ -1,0 +1,15 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "code" holding Hyperlambda.
+ * It creates a dynamic slot named "eval.meta.dynamic" whose body is [code], invokes that slot without
+ * arguments, deletes the slot again, and returns what the slot returned as a plain value.
+ */
+.arguments
+   code:string
+validators.mandatory:x:@.arguments/*/code
+hyper2lambda:x:@.arguments/*/code
+add:x:+
+   get-nodes:x:@hyper2lambda/*
+slots.create:eval.meta.dynamic
+signal:eval.meta.dynamic
+slots.delete:eval.meta.dynamic
+return:x:@signal

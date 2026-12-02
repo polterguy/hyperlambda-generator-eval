@@ -1,0 +1,18 @@
+/*
+ * Read the JSON file at "/modules/fine-tune-hyperlambda/generator-eval/workdir/readings.json", an array of objects with "sensor", "value" and "unit"
+ * properties, and return under [average] the numeric average of the "value" properties across all entries.
+ */
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/readings.json
+json2lambda:x:@io.file.load
+.total:int:0
+for-each:x:@json2lambda/*
+   set-value:x:@.total
+      math.add
+         get-value:x:@.total
+         get-value:x:@.dp/#/*/value
+get-count:x:@json2lambda/*
+math.divide
+   get-value:x:@.total
+   get-value:x:@get-count
+yield
+   average:x:@math.divide

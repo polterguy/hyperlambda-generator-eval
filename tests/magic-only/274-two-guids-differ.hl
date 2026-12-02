@@ -1,0 +1,13 @@
+/*
+ * Create two new GUIDs, and return whether they are different as a boolean under [different], and the
+ * length of the first one as text under [length].
+ */
+guid.new
+guid.new
+neq
+   get-value:x:@guid.new/@guid.new
+   get-value:x:@guid.new
+strings.length:x:@guid.new/@guid.new
+yield
+   different:x:@neq
+   length:x:@strings.length

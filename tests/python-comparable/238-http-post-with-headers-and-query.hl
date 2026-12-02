@@ -1,0 +1,23 @@
+/*
+ * Send an HTTP POST request to "http://localhost:5000/magic/modules/fine-tune-hyperlambda/generator-
+ * eval/fixtures/echo" with the header "X-Echo" set to "trace-42", the header "Content-Type" set to
+ * "application/json", a query parameter named "page" set to 2, and a JSON payload with [a] set to 1.
+ * Return the "X-Echo" header the endpoint echoes back as [echo], and the [page] and [a] values it echoes
+ * back under [body] as [page] and [a]. The endpoint at "http://localhost:5000/magic/modules/fine-tune-
+ * hyperlambda/generator-eval/fixtures/echo" echoes the request back as JSON, with the HTTP verb under
+ * [verb], every argument it received under [body], and the received "Authorization" and "X-Echo" headers
+ * under [authorization] and [x-echo].
+ */
+http.post:"http://localhost:5000/magic/modules/fine-tune-hyperlambda/generator-eval/fixtures/echo"
+   convert:true
+   headers
+      X-Echo:trace-42
+      Content-Type:application/json
+   query
+      page:2
+   payload
+      a:int:1
+yield
+   echo:x:@http.post/*/content/*/x-echo
+   page:x:@http.post/*/content/*/body/*/page
+   a:x:@http.post/*/content/*/body/*/a

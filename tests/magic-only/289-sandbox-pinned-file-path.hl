@@ -1,0 +1,19 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "code" holding Hyperlambda.
+ * It evaluates [code] in a sandbox that permits only loading the file
+ * "/modules/fine-tune-hyperlambda/generator-eval/workdir/products.json", converting JSON to nodes and
+ * returning nodes, and returns the nodes the sandboxed code returns.
+ */
+.arguments
+   code:string
+validators.mandatory:x:@.arguments/*/code
+hyper2lambda:x:@.arguments/*/code
+add:x:+/*/.lambda
+   get-nodes:x:@hyper2lambda/*
+whitelist
+   vocabulary
+      io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/products.json
+      json2lambda
+      return-nodes
+   .lambda
+return-nodes:x:@whitelist/*

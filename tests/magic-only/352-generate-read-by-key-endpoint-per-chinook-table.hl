@@ -1,0 +1,68 @@
+/*
+ * Hyperlambda snippet that reads every table in the "chinook" database, and for every table whose primary
+ * key is exactly one column creates the HTTP GET endpoint
+ * "modules/fine-tune-hyperlambda/generator-eval/endpoints/" followed by the table name and "-item", whose
+ * folder already exists. Each endpoint takes the primary key column as one mandatory typed argument,
+ * validates that it is given, and returns the one row with that key as an object with all its columns.
+ * The snippet returns [result] as "ok".
+ */
+data.connect:chinook
+   data.select:"SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
+   for-each:x:@data.select/*
+      .table
+      set-value:x:@.table
+         get-value:x:@.dp/#/*/name
+      data.select:"SELECT name, CASE WHEN upper(type) LIKE '%INT%' THEN 'long' WHEN upper(type) LIKE '%CHAR%' OR upper(type) LIKE '%TEXT%' OR upper(type) LIKE '%CLOB%' THEN 'string' WHEN upper(type) LIKE '%REAL%' OR upper(type) LIKE '%FLOA%' OR upper(type) LIKE '%DOUB%' THEN 'double' WHEN upper(type) LIKE '%DATE%' OR upper(type) LIKE '%TIME%' THEN 'date' WHEN upper(type) LIKE '%BLOB%' THEN 'bytes' ELSE 'decimal' END AS type FROM pragma_table_info(@table) WHERE pk > 0"
+         @table:x:@.table
+      if
+         eq
+            get-count:x:@data.select/*
+            .:int:1
+         .lambda
+            .endpoint
+               .arguments
+               data.connect:chinook
+                  data.read
+                     table
+                     where
+                        and
+                  return-nodes:x:@data.read/*/*
+            set-value:x:@.endpoint/*/data.connect/*/data.read/*/table
+               get-value:x:@.table
+            unwrap:x:+/*/*
+            add:x:@.endpoint/*/.arguments
+               .
+                  .:x:@data.select/0/*/type
+            set-name:x:@.endpoint/*/.arguments/0
+               get-value:x:@data.select/0/*/name
+            .condition
+               .
+            set-name:x:@.condition/0
+               get-value:x:@data.select/0/*/name
+            .x
+            set-value:x:@.x
+               strings.concat
+                  .:@.arguments/*/
+                  get-value:x:@data.select/0/*/name
+            set-x:x:@.condition/0
+               convert:x:@.x
+                  type:x
+            add:x:@.endpoint/*/data.connect/*/data.read/*/where/*/and
+               get-nodes:x:@.condition/*
+            .validator
+               validators.mandatory
+            set-x:x:@.validator/*/validators.mandatory
+               convert:x:@.x
+                  type:x
+            insert-before:x:@.endpoint/*/data.connect
+               get-nodes:x:@.validator/*
+            .file
+            set-value:x:@.file
+               strings.concat
+                  .:/modules/fine-tune-hyperlambda/generator-eval/endpoints/
+                  get-value:x:@.table
+                  .:-item.get.hl
+            io.file.save:x:@.file
+               lambda2hyper:x:@.endpoint/*
+return
+   result:ok

@@ -1,0 +1,14 @@
+
+/*
+ * Executable Hyperlambda file that takes one mandatory string argument named sentence and
+ * returns an integer count of the words it contains, where words are the segments separated
+ * by single space characters.
+ * The result is returned as a plain value, not wrapped in an object.
+ */
+.arguments
+   sentence:string
+validators.mandatory:x:@.arguments/*/sentence
+strings.split:x:@.arguments/*/sentence
+   .:" "
+get-count:x:@strings.split/*
+return:x:@get-count

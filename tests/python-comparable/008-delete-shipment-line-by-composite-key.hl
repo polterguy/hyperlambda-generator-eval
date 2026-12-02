@@ -1,0 +1,23 @@
+/*
+ * Executable Hyperlambda file that takes three mandatory "long" arguments named "shipment_id", "product_id"
+ * and "batch_no", validating that every one of the three key arguments is supplied before deleting, then
+ * connects to the "generator_eval" database and deletes the "shipment_lines" row matching all three, returning the
+ * number of affected records under [affected].
+ */
+.arguments
+   shipment_id:long
+   product_id:long
+   batch_no:long
+validators.mandatory:x:@.arguments/*/shipment_id
+validators.mandatory:x:@.arguments/*/product_id
+validators.mandatory:x:@.arguments/*/batch_no
+data.connect:generator_eval
+   data.delete
+      table:shipment_lines
+      where
+         and
+            shipment_id.eq:x:@.arguments/*/shipment_id
+            product_id.eq:x:@.arguments/*/product_id
+            batch_no.eq:x:@.arguments/*/batch_no
+   yield
+      affected:x:@data.delete

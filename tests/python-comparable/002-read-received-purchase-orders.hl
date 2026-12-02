@@ -1,0 +1,18 @@
+/*
+ * Connect to the "generator_eval" database and read the "purchase_orders" table, returning the "po_id", "status" and
+ * "total" columns of all rows whose "status" column equals "received", sorted ascending by "po_id".
+ */
+data.connect:generator_eval
+   data.read
+      table:purchase_orders
+      limit:-1
+      columns
+         po_id
+         status
+         total
+      where
+         and
+            status.eq:received
+      order:po_id
+      direction:asc
+   return-nodes:x:@data.read/*

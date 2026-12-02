@@ -1,0 +1,9 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "slot". It returns the
+ * description of the slot named [slot] as a plain value.
+ */
+.arguments
+   slot:string
+validators.mandatory:x:@.arguments/*/slot
+slot.description:x:@.arguments/*/slot
+return:x:-

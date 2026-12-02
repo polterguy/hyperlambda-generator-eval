@@ -1,0 +1,22 @@
+
+/*
+ * Executable Hyperlambda file that takes one mandatory argument named numbers, a list of
+ * numeric values, and returns a new list of the same length holding the cumulative running
+ * totals, where each returned entry is the sum of all input values up to and including that
+ * position. The list is returned as a plain array of values, not wrapped in an object.
+ */
+.arguments
+   numbers:*
+validators.mandatory:x:@.arguments/*/numbers
+.result
+.running_total:decimal:0
+for-each:x:@.arguments/*/numbers/*
+   set-value:x:@.running_total
+      math.add:x:@.running_total
+         convert:x:@.dp/#
+            type:decimal
+   unwrap:x:+/*/*
+   add:x:@.result
+      .
+         .:x:@.running_total
+return-nodes:x:@.result/*

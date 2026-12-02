@@ -1,0 +1,16 @@
+/*
+ * Remove the cache entry "eval.task.326". Create a stored task with the id "eval-run-326" whose body
+ * stores the value "done" in the cache under the key "eval.task.326". Run the task immediately, read the
+ * cache entry "eval.task.326", then delete the task and remove the cache entry again. Return the value
+ * read from the cache as a plain value.
+ */
+cache.set:eval.task.326
+tasks.create:eval-run-326
+   .lambda
+      cache.set:eval.task.326
+         value:done
+tasks.execute:eval-run-326
+cache.get:eval.task.326
+tasks.delete:eval-run-326
+cache.set:eval.task.326
+return:x:@cache.get

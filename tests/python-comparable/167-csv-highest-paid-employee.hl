@@ -1,0 +1,17 @@
+/*
+ * Read the CSV file at "/modules/fine-tune-hyperlambda/generator-eval/workdir/employees.csv", whose columns are "id", "name", "department" and
+ * "salary", and return the "name" of the employee whose "salary" value is the highest under [top_earner].
+ */
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/employees.csv
+csv2lambda:x:@io.file.load
+.max
+set-value:x:@.max
+   convert:x:@csv2lambda/0/*/salary
+      type:decimal
+for-each:x:@csv2lambda/*
+   set-value:x:@.max
+      math.max:x:@.max
+         convert:x:@.dp/#/*/salary
+            type:decimal
+yield
+   top_earner:x:@csv2lambda/*/*/salary/={@.max}/./*/name

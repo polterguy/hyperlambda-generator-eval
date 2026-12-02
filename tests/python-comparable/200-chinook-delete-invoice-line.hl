@@ -1,0 +1,16 @@
+/*
+ * Executable Hyperlambda file that takes a single integer argument named "invoiceLineId", connects to the
+ * "chinook" database, and deletes from the "InvoiceLine" table the row whose "InvoiceLineId" column equals
+ * the argument, returning the number of deleted rows under [deleted].
+ */
+.arguments
+   invoiceLineId:long
+validators.mandatory:x:@.arguments/*/invoiceLineId
+data.connect:chinook
+   data.delete
+      table:InvoiceLine
+      where
+         and
+            InvoiceLineId.eq:x:@.arguments/*/invoiceLineId
+   yield
+      deleted:x:@data.delete

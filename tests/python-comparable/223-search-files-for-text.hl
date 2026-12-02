@@ -1,0 +1,13 @@
+/*
+ * Search all files inside the folder "/modules/fine-tune-hyperlambda/generator-eval/workdir/io/" and its
+ * subfolders for the text "total", and return the full paths of the files containing it as a list of plain
+ * values.
+ */
+io.file.search:/modules/fine-tune-hyperlambda/generator-eval/workdir/io/
+   pattern:total
+for-each:x:@io.file.search/*
+   unwrap:x:+/*/*
+   add:x:../*/return-nodes
+      .
+         .:x:@.dp/#/*/file
+return-nodes

@@ -1,0 +1,22 @@
+/*
+ * Hyperlambda snippet that creates a new HTTP GET endpoint saved in folder "/modules/fine-tune-hyperlambda/generator-eval/endpoints/" as "top-products",
+ * serving the three most expensive rows of the "products" table in the "generator_eval" database - returning their
+ * "title" and "price" columns sorted descending by price. The snippet returns a success result.
+ */
+.lambda
+   .arguments
+   data.connect:generator_eval
+      data.read
+         table:products
+         columns
+            title
+            price
+         order:price
+         direction:desc
+         limit:3
+      return-nodes:x:@data.read/*
+lambda2hyper:x:@.lambda/*
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/endpoints/top-products.get.hl
+   .:x:@lambda2hyper
+return
+   result:ok

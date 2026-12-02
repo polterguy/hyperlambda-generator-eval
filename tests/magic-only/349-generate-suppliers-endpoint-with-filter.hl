@@ -1,0 +1,23 @@
+/*
+ * Hyperlambda snippet that creates the HTTP GET endpoint "modules/fine-tune-hyperlambda/generator-eval/endpoints/suppliers",
+ * whose folder already exists. The endpoint takes one optional "string" argument named "country", and
+ * returns every row of the "suppliers" table in the "generator_eval" database with all its columns, only
+ * the rows whose [country] equals [country] when the argument is given. The snippet returns [result] as
+ * "ok".
+ */
+.endpoint
+   .arguments
+      country:string
+   data.connect:generator_eval
+      add:x:./*/data.read/*/where/*/and
+         get-nodes:x:@.arguments/*
+      data.read
+         table:suppliers
+         limit:long:-1
+         where
+            and
+      return-nodes:x:@data.read/*
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/endpoints/suppliers.get.hl
+   lambda2hyper:x:@.endpoint/*
+return
+   result:ok

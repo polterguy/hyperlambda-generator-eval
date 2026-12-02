@@ -1,0 +1,25 @@
+/*
+ * Executable Hyperlambda file that takes two mandatory "string" arguments named "filename" and "content",
+ * where [content] holds base64 encoded bytes. It converts [content] from base64 to raw bytes, inserts a row
+ * into the "attachments" table of the "generator_eval" database, whose key column is "attachment_id", with [filename] and the bytes as its
+ * [payload], and returns the new row's id under [id] and the length in bytes of the stored payload, as
+ * the database reports it, under [size].
+ */
+.arguments
+   filename:string
+   content:string
+validators.mandatory:x:@.arguments/*/filename
+validators.mandatory:x:@.arguments/*/content
+convert:x:@.arguments/*/content
+   type:from-base64
+data.connect:generator_eval
+   data.create
+      table:attachments
+      values
+         filename:x:@.arguments/*/filename
+         payload:x:@convert
+   data.scalar:"SELECT length(payload) FROM attachments WHERE attachment_id = @id"
+      @id:x:@data.create
+   yield
+      id:x:@data.create
+      size:x:@data.scalar

@@ -1,0 +1,18 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "name". It holds a block of
+ * code that concatenates the text "Hello " with nothing else, appends [name] as one more value to that
+ * concatenation as a node, never by joining Hyperlambda text, evaluates the block, and returns the
+ * concatenated text as a plain value.
+ */
+.arguments
+   name:string
+validators.mandatory:x:@.arguments/*/name
+.code
+   strings.concat
+      .:"Hello "
+unwrap:x:+/*/*
+add:x:@.code/*/strings.concat
+   .
+      .:x:@.arguments/*/name
+eval:x:@.code
+return:x:@.code/*/strings.concat

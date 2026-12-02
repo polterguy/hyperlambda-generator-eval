@@ -1,0 +1,24 @@
+/*
+ * Executable Hyperlambda file that takes four mandatory "int" arguments named "left", "top", "right" and
+ * "bottom". It cuts that many pixels off the respective edges of the image
+ * "/modules/fine-tune-hyperlambda/generator-eval/workdir/qr.png", saving the result as
+ * "/modules/fine-tune-hyperlambda/generator-eval/workdir/cropped.png", then returns the width and height
+ * of the saved file under [width] and [height].
+ */
+.arguments
+   left:int
+   top:int
+   right:int
+   bottom:int
+validators.mandatory:x:@.arguments/*/left
+validators.mandatory:x:@.arguments/*/top
+validators.mandatory:x:@.arguments/*/right
+validators.mandatory:x:@.arguments/*/bottom
+image.crop:/modules/fine-tune-hyperlambda/generator-eval/workdir/qr.png
+   left:x:@.arguments/*/left
+   top:x:@.arguments/*/top
+   right:x:@.arguments/*/right
+   bottom:x:@.arguments/*/bottom
+   dest:/modules/fine-tune-hyperlambda/generator-eval/workdir/cropped.png
+image.size:/modules/fine-tune-hyperlambda/generator-eval/workdir/cropped.png
+return-nodes:x:-/*

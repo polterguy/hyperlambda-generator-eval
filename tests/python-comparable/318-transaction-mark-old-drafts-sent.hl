@@ -1,0 +1,15 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "before" holding a date as
+ * "yyyy-MM-dd". In one database transaction on the "generator_eval" database, it sets the [status] of
+ * every row in the "purchase_orders" table whose status is "draft" and whose [placed] is before [before]
+ * to "sent", commits, and returns how many rows it changed as a plain value.
+ */
+.arguments
+   before:string
+validators.mandatory:x:@.arguments/*/before
+data.connect:generator_eval
+   data.transaction.create
+      data.execute:"UPDATE purchase_orders SET status = 'sent' WHERE status = 'draft' AND placed < @before"
+         @before:x:@.arguments/*/before
+      data.transaction.commit
+      return:x:@data.execute

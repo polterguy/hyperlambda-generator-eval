@@ -1,0 +1,5 @@
+/*
+ * Return the configuration setting "magic:databases:default" as a plain value, not wrapped in an object.
+ */
+config.get:"magic:databases:default"
+return:x:-

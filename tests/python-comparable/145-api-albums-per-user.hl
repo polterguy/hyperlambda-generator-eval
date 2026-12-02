@@ -1,0 +1,21 @@
+/*
+ * Fetch the JSON array of albums from "https://jsonplaceholder.typicode.com/albums", where each album has
+ * the fields "userId", "id" and "title", and return one entry per distinct "userId", each holding the
+ * "userId" and the number of albums for that user under "count".
+ */
+http.get:"https://jsonplaceholder.typicode.com/albums"
+   convert:true
+.groups
+for-each:x:@http.get/*/content/*
+   if
+      exists:x:"@.groups/*/*/userId/\"={@.dp/#/*/userId}\"/."
+      .lambda
+         math.increment:x:"@.groups/*/*/userId/\"={@.dp/#/*/userId}\"/./*/count"
+   else
+      unwrap:x:+/*/*/*
+      add:x:@.groups
+         .
+            .
+               userId:x:@.dp/#/*/userId
+               count:int:1
+return-nodes:x:@.groups/*

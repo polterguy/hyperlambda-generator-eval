@@ -1,0 +1,15 @@
+/*
+ * Load every file inside the folder "/modules/fine-tune-hyperlambda/generator-eval/workdir/io/" and its
+ * subfolders, count the lines of each file's content, and return the total number of lines in all of the
+ * files as a plain value, not wrapped in an object.
+ */
+.total:int:0
+io.file.load-recursively:/modules/fine-tune-hyperlambda/generator-eval/workdir/io/
+for-each:x:@io.file.load-recursively/*
+   strings.split:x:@.dp/#/*/content
+      .:"\n"
+   set-value:x:@.total
+      math.add
+         get-value:x:@.total
+         get-count:x:@strings.split/*
+return:x:@.total

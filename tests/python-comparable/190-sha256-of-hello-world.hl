@@ -1,0 +1,7 @@
+/*
+ * Compute the SHA-256 hash of the exact text "hello world" and return it as a lowercase hexadecimal string
+ * under [hash].
+ */
+crypto.hash.sha256:hello world
+yield
+   hash:x:@crypto.hash.sha256

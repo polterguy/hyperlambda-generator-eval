@@ -1,0 +1,15 @@
+/*
+ * Executable Hyperlambda file that takes two mandatory "string" arguments named "key" and "value". It
+ * stores [value] in the cache under [key] for 60 seconds, reads the cache entry for [key] back, and returns
+ * the value it read as a plain value.
+ */
+.arguments
+   key:string
+   value:string
+validators.mandatory:x:@.arguments/*/key
+validators.mandatory:x:@.arguments/*/value
+cache.set:x:@.arguments/*/key
+   value:x:@.arguments/*/value
+   expiration:long:60
+cache.get:x:@.arguments/*/key
+return:x:-

@@ -1,0 +1,19 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "long" argument named "id". It sends an HTTP DELETE
+ * request to "http://localhost:5000/magic/modules/fine-tune-hyperlambda/generator-eval/fixtures/echo" with
+ * [id] as a query parameter named "id", and returns the HTTP verb the endpoint echoes back as [verb] and
+ * the [id] it echoes back under [body] as [id]. The endpoint at "http://localhost:5000/magic/modules/fine-
+ * tune-hyperlambda/generator-eval/fixtures/echo" echoes the request back as JSON, with the HTTP verb under
+ * [verb], every argument it received under [body], and the received "Authorization" and "X-Echo" headers
+ * under [authorization] and [x-echo].
+ */
+.arguments
+   id:long
+validators.mandatory:x:@.arguments/*/id
+http.delete:"http://localhost:5000/magic/modules/fine-tune-hyperlambda/generator-eval/fixtures/echo"
+   convert:true
+   query
+      id:x:@.arguments/*/id
+yield
+   verb:x:@http.delete/*/content/*/verb
+   id:x:@http.delete/*/content/*/body/*/id

@@ -1,0 +1,20 @@
+/*
+ * Connect to the "generator_eval" database and read the "purchase_orders" table grouped per distinct "status" value,
+ * returning one entry per status holding the "status" and the number of orders with that status under
+ * "how_many", sorted descending by "how_many" and then ascending by "status".
+ */
+data.connect:generator_eval
+   data.read
+      table:purchase_orders
+      columns
+         status
+         count(*)
+            as:how_many
+      group
+         status
+      order:how_many
+         direction:desc
+      order:status
+         direction:asc
+      limit:int:-1
+   return-nodes:x:@data.read/*

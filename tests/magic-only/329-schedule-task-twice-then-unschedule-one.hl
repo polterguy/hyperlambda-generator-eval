@@ -1,0 +1,22 @@
+/*
+ * Create a stored task with the id "eval-unsched-329" whose body writes the informational log entry
+ * "twice", and schedule it twice: once at 2099-01-01T00:00:00 and once at 2099-06-01T00:00:00. Cancel the
+ * first of the two schedules, keeping the task, then read the task back including its schedules, delete
+ * the task, and return how many schedules it still had as a plain value.
+ */
+tasks.create:eval-unsched-329
+   .lambda
+      log.info:twice
+tasks.schedule:eval-unsched-329
+   due:date:"2099-01-01T00:00:00"
+.first
+set-value:x:@.first
+   get-value:x:@tasks.schedule
+tasks.schedule:eval-unsched-329
+   due:date:"2099-06-01T00:00:00"
+tasks.schedule.delete:x:@.first
+tasks.get:eval-unsched-329
+   schedules:true
+tasks.delete:eval-unsched-329
+get-count:x:@tasks.get/*/schedules/*
+return:x:-

@@ -1,0 +1,31 @@
+/*
+ * Fetch the HTML page "https://quotes.toscrape.com/". Each quote is a "div" element with the CSS class
+ * "quote"; its text is the text of the "span" element with the CSS class "text", and its author is the text
+ * of the "small" element with the CSS class "author". Build one record per quote holding "author" and
+ * "text", serialize the records to CSV with a header row whose columns are "author" and "text", write the
+ * CSV to the file "/modules/fine-tune-hyperlambda/generator-eval/workdir/quotes.csv", and return the number of quotes written under [count].
+ */
+http.get:"https://quotes.toscrape.com/"
+html2lambda:x:@http.get/*/content
+.records
+for-each:x:"@html2lambda/**/div/*/\\@class/=quote/."
+   .author
+   set-value:x:@.author
+      strings.join:x:"@.dp/#/**/small/*/\\@class/=author/./**/#text"
+         .:" "
+   .text
+   set-value:x:@.text
+      strings.join:x:"@.dp/#/**/span/*/\\@class/=text/./**/#text"
+         .:" "
+   unwrap:x:+/*/*/*
+   add:x:@.records
+      .
+         .
+            author:x:@.author
+            text:x:@.text
+lambda2csv:x:@.records/*
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/quotes.csv
+   get-value:x:@lambda2csv
+get-count:x:@.records/*
+yield
+   count:x:@get-count

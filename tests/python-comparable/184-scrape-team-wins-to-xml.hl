@@ -1,0 +1,40 @@
+/*
+ * Fetch the HTML page "https://www.scrapethissite.com/pages/forms/". Its table has one data row per team as
+ * a "tr" element with the CSS class "team"; within each row the team name is the trimmed text of the "td"
+ * with CSS class "name" and the wins are the trimmed text of the "td" with CSS class "wins". Build an XML
+ * document whose single root element is named "teams" and which contains one "team" child element per row,
+ * each "team" element having a "name" child element and a "wins" child element. Serialize that XML, write
+ * it to the file "/modules/fine-tune-hyperlambda/generator-eval/workdir/hockey.xml", and return the number of teams written under [count].
+ */
+http.get:"https://www.scrapethissite.com/pages/forms/"
+html2lambda:x:@http.get/*/content
+.dom
+   teams
+for-each:x:"@html2lambda/**/tr/*/\\@class/=team/."
+   .name
+   set-value:x:@.name
+      strings.join:x:"@.dp/#/**/td/*/\\@class/=name/./**/#text"
+         .:" "
+   set-value:x:@.name
+      strings.trim:x:@.name
+   .wins
+   set-value:x:@.wins
+      strings.join:x:"@.dp/#/**/td/*/\\@class/=wins/./**/#text"
+         .:" "
+   set-value:x:@.wins
+      strings.trim:x:@.wins
+   unwrap:x:+/*/*/**
+   add:x:@.dom/*/teams
+      .
+         team
+            name
+               #text:x:@.name
+            wins
+               #text:x:@.wins
+lambda2xml:x:@.dom/*
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/hockey.xml
+   get-value:x:@lambda2xml
+get-count:x:@.dom/*/teams/*
+unwrap:x:+/*
+yield
+   count:x:@get-count

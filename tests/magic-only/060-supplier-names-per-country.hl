@@ -1,0 +1,33 @@
+/*
+ * Connect to the "generator_eval" database and read the "suppliers" table grouped per distinct "country", returning one
+ * entry per country holding the "country" and, under "who", the names of that country's suppliers as a flat
+ * array of plain strings sorted alphabetically; the entries themselves are sorted ascending by country.
+ */
+data.connect:generator_eval
+   data.read
+      table:suppliers
+      limit:-1
+      columns
+         country
+         name
+      order:country
+      order:name
+   .result
+   for-each:x:@data.read/*
+      .country
+      set-value:x:@.country
+         get-value:x:@.dp/#/*/country
+      if
+         not-exists:x:@.result/*/*/country/={@.country}
+         .lambda
+            unwrap:x:+/*/*/*
+            add:x:@.result
+               .
+                  .
+                     country:x:@.country
+                     who
+      unwrap:x:+/*/*
+      add:x:@.result/*/*/country/={@.country}/./*/who
+         .
+            .:x:@.dp/#/*/name
+   return-nodes:x:@.result/*

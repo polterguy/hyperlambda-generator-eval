@@ -1,0 +1,17 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "code" holding Hyperlambda.
+ * Without executing [code], it checks whether every slot the code invokes exists, and returns [valid] as a
+ * boolean, and the names of the slots that do not exist under [unknown] as a list of plain values.
+ */
+.arguments
+   code:string
+validators.mandatory:x:@.arguments/*/code
+hyperlambda.verify-slots:x:@.arguments/*/code
+.result
+   valid
+   unknown
+set-value:x:@.result/*/valid
+   get-value:x:@hyperlambda.verify-slots
+add:x:@.result/*/unknown
+   get-nodes:x:@hyperlambda.verify-slots/*
+return-nodes:x:@.result/*

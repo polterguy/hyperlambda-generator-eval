@@ -1,0 +1,56 @@
+/*
+ * Load the CSV file "/modules/fine-tune-hyperlambda/generator-eval/workdir/sales.csv", which has the
+ * columns id, amount and category, and sum [amount] per category. Render a bar chart 600 pixels wide and
+ * 400 pixels high with one bar per category, labelled with the category and holding its sum, save it as
+ * "/modules/fine-tune-hyperlambda/generator-eval/workdir/chart.png", and return the saved image's width
+ * and height under [width] and [height], and how many bars the chart has under [bars].
+ */
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/sales.csv
+csv2lambda:x:-
+.bars
+for-each:x:@csv2lambda/*
+   .category
+   set-value:x:@.category
+      get-value:x:@.dp/#/*/category
+   .amount
+   set-value:x:@.amount
+      convert:x:@.dp/#/*/amount
+         type:double
+   .found:bool:false
+   for-each:x:@.bars/*
+      if
+         eq
+            get-name:x:@.dp/#
+            get-value:x:@.category
+         .lambda
+            set-value:x:@.dp/#
+               math.add
+                  get-value:x:@.dp/#
+                  get-value:x:@.amount
+            set-value:x:@.found
+               .:bool:true
+   if
+      eq:x:@.found
+         .:bool:false
+      .lambda
+         add:x:@.bars
+            .
+               .
+         set-name:x:@.bars/0/-
+            get-value:x:@.category
+         set-value:x:@.bars/0/-
+            get-value:x:@.amount
+add:x:+/*/bars
+   get-nodes:x:@.bars/*
+image.chart:bars
+   width:600
+   height:400
+   bars
+io.stream.save-file:/modules/fine-tune-hyperlambda/generator-eval/workdir/chart.png
+   get-value:x:@image.chart
+image.size:/modules/fine-tune-hyperlambda/generator-eval/workdir/chart.png
+get-count:x:@.bars/*
+yield
+   width:x:@image.size/*/width
+   height:x:@image.size/*/height
+   bars:x:@get-count

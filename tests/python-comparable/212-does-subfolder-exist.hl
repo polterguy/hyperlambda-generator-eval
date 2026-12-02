@@ -1,0 +1,15 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "folder", being the name of
+ * a subfolder inside "/modules/fine-tune-hyperlambda/generator-eval/workdir/io/". It returns whether that
+ * subfolder exists as a boolean under [exists].
+ */
+.arguments
+   folder:string
+validators.mandatory:x:@.arguments/*/folder
+strings.concat
+   .:/modules/fine-tune-hyperlambda/generator-eval/workdir/io/
+   get-value:x:@.arguments/*/folder
+   .:/
+io.folder.exists:x:@strings.concat
+yield
+   exists:x:@io.folder.exists

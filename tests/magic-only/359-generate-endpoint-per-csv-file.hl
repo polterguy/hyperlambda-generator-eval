@@ -1,0 +1,35 @@
+/*
+ * Hyperlambda snippet that lists the files in the folder
+ * "/modules/fine-tune-hyperlambda/generator-eval/workdir/io/", without looking into subfolders, and for
+ * every file ending with ".csv" creates the HTTP GET endpoint
+ * "modules/fine-tune-hyperlambda/generator-eval/endpoints/" followed by the file name without ".csv",
+ * whose folder already exists. Each endpoint takes no arguments, loads its CSV file, and returns its rows
+ * as a list of objects. The snippet returns [result] as "ok".
+ */
+io.file.list:/modules/fine-tune-hyperlambda/generator-eval/workdir/io/
+for-each:x:@io.file.list/*
+   if
+      strings.ends-with:x:@.dp/#
+         .:.csv
+      .lambda
+         .endpoint
+            io.file.load
+            csv2lambda:x:-
+            return-nodes:x:-/*
+         set-value:x:@.endpoint/*/io.file.load
+            get-value:x:@.dp/#
+         strings.split:x:@.dp/#
+            .:/
+         strings.replace:x:@strings.split/0/-
+            .:.csv
+            .:
+         .file
+         set-value:x:@.file
+            strings.concat
+               .:/modules/fine-tune-hyperlambda/generator-eval/endpoints/
+               get-value:x:@strings.replace
+               .:.get.hl
+         io.file.save:x:@.file
+            lambda2hyper:x:@.endpoint/*
+return
+   result:ok

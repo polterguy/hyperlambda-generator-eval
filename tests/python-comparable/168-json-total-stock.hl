@@ -1,0 +1,14 @@
+/*
+ * Read the JSON file at "/modules/fine-tune-hyperlambda/generator-eval/workdir/products.json", which is an array of objects each having "id", "name",
+ * "price" and "stock", and return the sum of the "stock" field across all objects under [total_stock].
+ */
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/products.json
+json2lambda:x:@io.file.load
+.total:int:0
+for-each:x:@json2lambda/*
+   set-value:x:@.total
+      math.add
+         get-value:x:@.total
+         get-value:x:@.dp/#/*/stock
+yield
+   total_stock:x:@.total

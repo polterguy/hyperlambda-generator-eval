@@ -1,0 +1,15 @@
+
+/*
+ * Executable Hyperlambda file that takes one mandatory integer argument named number and
+ * returns the boolean true when the number is evenly divisible by two (even) and the boolean
+ * false otherwise.
+ * The result is returned as a plain value, not wrapped in an object.
+ */
+.arguments
+   number:int
+validators.mandatory:x:@.arguments/*/number
+math.modulo:x:@.arguments/*/number
+   .:int:2
+eq:x:@math.modulo
+   .:int:0
+return:x:@eq

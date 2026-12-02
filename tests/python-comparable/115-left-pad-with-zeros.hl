@@ -1,0 +1,27 @@
+
+/*
+ * Executable Hyperlambda file that takes a mandatory integer argument named number and a
+ * mandatory integer argument named width, and returns the number rendered as a string left-
+ * padded with leading zero characters until its total length equals width (numbers already
+ * at or above that length are returned unchanged).
+ * The result is returned as a plain value, not wrapped in an object.
+ */
+.arguments
+   number:int
+   width:int
+validators.mandatory:x:@.arguments/*/number
+validators.mandatory:x:@.arguments/*/width
+.result
+set-value:x:@.result
+   convert:x:@.arguments/*/number
+      type:string
+while
+   lt
+      strings.length:x:@.result
+      get-value:x:@.arguments/*/width
+   .lambda
+      set-value:x:@.result
+         strings.concat
+            .:0
+            get-value:x:@.result
+return:x:@.result

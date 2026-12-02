@@ -1,0 +1,31 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "int" argument named "student", and two mandatory
+ * "int" arguments named "from" and "to". In one database transaction on the "generator_eval" database, it
+ * moves [student] from course [from] to course [to] in the "enrollment" table, by deleting the row with
+ * [course_id] [from] and [student_id] [student] and inserting a row with [course_id] [to] and the same
+ * student, and commits. A failing insert, for example because the student is already in course [to],
+ * leaves the table unchanged. It returns [moved] as true.
+ */
+.arguments
+   student:int
+   from:int
+   to:int
+validators.mandatory:x:@.arguments/*/student
+validators.mandatory:x:@.arguments/*/from
+validators.mandatory:x:@.arguments/*/to
+data.connect:generator_eval
+   data.transaction.create
+      data.delete
+         table:enrollment
+         where
+            and
+               course_id.eq:x:@.arguments/*/from
+               student_id.eq:x:@.arguments/*/student
+      data.create
+         table:enrollment
+         values
+            course_id:x:@.arguments/*/to
+            student_id:x:@.arguments/*/student
+      data.transaction.commit
+      yield
+         moved:bool:true

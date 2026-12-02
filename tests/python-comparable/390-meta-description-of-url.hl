@@ -1,0 +1,11 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "url". It downloads the
+ * HTML page at [url], parses the HTML, and returns the [content] attribute of the meta element whose [name]
+ * attribute is "description" as a plain value.
+ */
+.arguments
+   url:string
+validators.mandatory:x:@.arguments/*/url
+http.get:x:@.arguments/*/url
+html2lambda:x:@http.get/*/content
+return:x:@html2lambda/**/meta/*/\@name/=description/./*/\@content

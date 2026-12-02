@@ -1,0 +1,25 @@
+/*
+ * Read the YAML file at "/modules/fine-tune-hyperlambda/generator-eval/workdir/people.yaml", which is a list of entries each having "name", "age" and
+ * "city". Build an HTML unordered list ("ul") containing one list item ("li") per entry, each list item's
+ * text being the person's name, age and city separated by commas. Return the resulting HTML markup as a
+ * string under [html].
+ */
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/people.yaml
+yaml2lambda:x:@io.file.load
+.dom
+   ul
+for-each:x:@yaml2lambda/*
+   strings.concat
+      get-value:x:@.dp/#/*/name
+      .:,
+      get-value:x:@.dp/#/*/age
+      .:,
+      get-value:x:@.dp/#/*/city
+   unwrap:x:+/*/*/**
+   add:x:@.dom/*/ul
+      .
+         li
+            #text:x:@strings.concat
+lambda2html:x:@.dom/*
+yield
+   html:x:@lambda2html

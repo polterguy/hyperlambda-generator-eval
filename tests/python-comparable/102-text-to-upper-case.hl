@@ -1,0 +1,11 @@
+
+/*
+ * Executable Hyperlambda file that takes one mandatory string argument named text and
+ * returns that same text with every letter converted to upper case.
+ * The result is returned as a plain value, not wrapped in an object.
+ */
+.arguments
+   text:string
+validators.mandatory:x:@.arguments/*/text
+strings.to-upper:x:@.arguments/*/text
+return:x:-

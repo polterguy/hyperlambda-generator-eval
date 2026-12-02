@@ -1,0 +1,22 @@
+/*
+ * Store the value "x" in the cache under "eval.cache.clr.x", the value "y" under "eval.cache.clr.y", and
+ * the value "z" under "eval.cache.keep.z". Remove every cache entry whose key starts with
+ * "eval.cache.clr.", then count the cache entries whose keys start with "eval.cache.clr." and read the
+ * entry "eval.cache.keep.z". Remove "eval.cache.keep.z" too, and return the count under [cleared] and the
+ * value read under [kept].
+ */
+cache.set:eval.cache.clr.x
+   value:x
+cache.set:eval.cache.clr.y
+   value:y
+cache.set:eval.cache.keep.z
+   value:z
+cache.clear
+   filter:eval.cache.clr.
+cache.count
+   filter:eval.cache.clr.
+cache.get:eval.cache.keep.z
+cache.set:eval.cache.keep.z
+yield
+   cleared:x:@cache.count
+   kept:x:@cache.get

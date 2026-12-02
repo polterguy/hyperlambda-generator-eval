@@ -1,0 +1,25 @@
+/*
+ * Executable Hyperlambda file that takes two mandatory "string" arguments named "name" and "city". It
+ * sends them as a URL encoded form, with the Content-Type "application/x-www-form-urlencoded", in an HTTP
+ * POST request to "http://localhost:5000/magic/modules/fine-tune-hyperlambda/generator-
+ * eval/fixtures/echo", and returns the [name] and [city] the endpoint echoes back under [body] as [name]
+ * and [city]. The endpoint at "http://localhost:5000/magic/modules/fine-tune-hyperlambda/generator-
+ * eval/fixtures/echo" echoes the request back as JSON, with the HTTP verb under [verb], every argument it
+ * received under [body], and the received "Authorization" and "X-Echo" headers under [authorization] and
+ * [x-echo].
+ */
+.arguments
+   name:string
+   city:string
+validators.mandatory:x:@.arguments/*/name
+validators.mandatory:x:@.arguments/*/city
+http.post:"http://localhost:5000/magic/modules/fine-tune-hyperlambda/generator-eval/fixtures/echo"
+   convert:true
+   headers
+      Content-Type:application/x-www-form-urlencoded
+   payload
+      name:x:@.arguments/*/name
+      city:x:@.arguments/*/city
+yield
+   name:x:@http.post/*/content/*/body/*/name
+   city:x:@http.post/*/content/*/body/*/city

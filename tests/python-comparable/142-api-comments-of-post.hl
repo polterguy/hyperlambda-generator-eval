@@ -1,0 +1,14 @@
+/*
+ * Fetch the JSON array of comments from "https://jsonplaceholder.typicode.com/comments", where each comment
+ * has the fields "postId", "id", "name", "email" and "body", and return the number of comments whose
+ * "postId" field equals 1 under [count].
+ */
+http.get:"https://jsonplaceholder.typicode.com/comments"
+   convert:true
+filter:x:@http.get/*/content/*
+   eq:x:@.dp/#/*/postId
+      .:int:1
+   return:x:-
+get-count:x:@filter/*
+yield
+   count:x:@get-count

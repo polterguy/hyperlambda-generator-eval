@@ -1,0 +1,36 @@
+/*
+ * Connect to the "generator_eval" database, read all rows of the "stock_levels" table, and build an HTML table out of
+ * them - a header row with the three column names followed by one row per record - returning the markup as
+ * a string under [html].
+ */
+.dom
+   table
+      tr
+         th
+            #text:product
+         th
+            #text:warehouse
+         th
+            #text:qty
+data.connect:generator_eval
+   data.read
+      table:stock_levels
+      limit:-1
+      columns
+         product
+         warehouse
+         qty
+   for-each:x:@data.read/*
+      unwrap:x:+/*/*/**
+      add:x:@.dom/*/table
+         .
+            tr
+               td
+                  #text:x:@.dp/#/*/product
+               td
+                  #text:x:@.dp/#/*/warehouse
+               td
+                  #text:x:@.dp/#/*/qty
+lambda2html:x:@.dom/*
+yield
+   html:x:@lambda2html

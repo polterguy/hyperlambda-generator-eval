@@ -1,0 +1,22 @@
+/*
+ * Executable Hyperlambda file that takes a single "long" argument named "shipment_id", connects to the "generator_eval"
+ * database, and reads the "shipment_lines" table, returning the "product_id", "batch_no" and "qty" columns
+ * of all rows whose "shipment_id" equals the argument, sorted ascending by "product_id" and then by
+ * "batch_no".
+ */
+.arguments
+   shipment_id:long
+data.connect:generator_eval
+   data.read
+      table:shipment_lines
+      limit:-1
+      columns
+         product_id
+         batch_no
+         qty
+      where
+         and
+            shipment_id.eq:x:@.arguments/*/shipment_id
+      order:product_id
+      order:batch_no
+   return-nodes:x:@data.read/*

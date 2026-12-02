@@ -1,0 +1,6 @@
+/*
+ * List the files directly inside the folder "/modules/fine-tune-hyperlambda/generator-eval/workdir/io/",
+ * without looking into its subfolders, and return their full paths as a list of plain values.
+ */
+io.file.list:/modules/fine-tune-hyperlambda/generator-eval/workdir/io/
+return-nodes:x:-/*

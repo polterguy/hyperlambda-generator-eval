@@ -1,0 +1,30 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "int" argument named "supplier". In one database
+ * transaction on the "generator_eval" database, it deletes every row in the "purchase_orders" table whose
+ * [supplier_id] is [supplier], then deletes the row in the "suppliers" table whose [supplier_id] is
+ * [supplier], and commits. It returns how many purchase orders it deleted under [orders] and how many
+ * suppliers it deleted under [suppliers].
+ */
+.arguments
+   supplier:int
+validators.mandatory:x:@.arguments/*/supplier
+data.connect:generator_eval
+   data.transaction.create
+      .orders
+      set-value:x:@.orders
+         data.delete
+            table:purchase_orders
+            where
+               and
+                  supplier_id.eq:x:@.arguments/*/supplier
+      .suppliers
+      set-value:x:@.suppliers
+         data.delete
+            table:suppliers
+            where
+               and
+                  supplier_id.eq:x:@.arguments/*/supplier
+      data.transaction.commit
+      yield
+         orders:x:@.orders
+         suppliers:x:@.suppliers

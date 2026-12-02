@@ -1,0 +1,30 @@
+/*
+ * Executable Hyperlambda file that takes two mandatory "string" arguments named "database" and "table",
+ * validating both, then connects to the specified SQLite database and returns one record per index declared
+ * on the specified table, each record holding the index [name] and a [columns] section listing the names of
+ * the columns the index covers in order.
+ */
+.arguments
+   database:string
+   table:string
+validators.mandatory:x:@.arguments/*/database
+validators.mandatory:x:@.arguments/*/table
+.result
+data.connect:x:@.arguments/*/database
+   data.select:"SELECT name FROM pragma_index_list(@table)"
+      @table:x:@.arguments/*/table
+   for-each:x:@data.select/*
+      unwrap:x:+/*/*/*
+      add:x:@.result
+         .
+            .
+               name:x:@.dp/#/*/name
+               columns
+      data.select:"SELECT name FROM pragma_index_info(@index) ORDER BY seqno"
+         @index:x:@.dp/#/*/name
+      for-each:x:@data.select/*
+         unwrap:x:+/*/*
+         add:x:@.result/0/-/*/columns
+            .
+               .:x:@.dp/#/*/name
+return-nodes:x:@.result/*

@@ -1,0 +1,29 @@
+/*
+ * Store the values "a", "b" and "c" in the cache under the keys "eval.cache.list.a", "eval.cache.list.b"
+ * and "eval.cache.list.c". Count the cache entries whose keys start with "eval.cache.list.", and list
+ * them. Then remove every cache entry whose key starts with "eval.cache.list.", and return the count under
+ * [count] and the listed keys under [keys] as a list of plain values.
+ */
+cache.set:eval.cache.list.a
+   value:a
+cache.set:eval.cache.list.b
+   value:b
+cache.set:eval.cache.list.c
+   value:c
+cache.count
+   filter:eval.cache.list.
+cache.list
+   filter:eval.cache.list.
+.result
+   count
+   keys
+set-value:x:@.result/*/count
+   get-value:x:@cache.count
+for-each:x:@cache.list/*
+   unwrap:x:+/*/*
+   add:x:@.result/*/keys
+      .
+         .:x:@.dp/#/*/key
+cache.clear
+   filter:eval.cache.list.
+return-nodes:x:@.result/*

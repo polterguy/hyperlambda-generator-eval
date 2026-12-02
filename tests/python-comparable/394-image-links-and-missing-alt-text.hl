@@ -1,0 +1,21 @@
+/*
+ * Download the HTML page "https://crawler-test.com/links/image_links" and parse it. Look at every image
+ * element inside a link element, and return how many there are under [images], and how many of them have
+ * no [alt] attribute or an empty one under [missingAlt].
+ */
+http.get:"https://crawler-test.com/links/image_links"
+html2lambda:x:@http.get/*/content
+.images:int:0
+.missing:int:0
+for-each:x:@html2lambda/**/a/*/img
+   math.increment:x:@.images
+   if
+      or
+         not-exists:x:@.dp/#/*/\@alt
+         eq:x:@.dp/#/*/\@alt
+            .:
+      .lambda
+         math.increment:x:@.missing
+yield
+   images:x:@.images
+   missingAlt:x:@.missing

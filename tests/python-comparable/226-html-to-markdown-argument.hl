@@ -1,0 +1,9 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "html", converts it from
+ * HTML to Markdown, and returns the Markdown as a plain value, not wrapped in an object.
+ */
+.arguments
+   html:string
+validators.mandatory:x:@.arguments/*/html
+html2markdown:x:@.arguments/*/html
+return:x:-

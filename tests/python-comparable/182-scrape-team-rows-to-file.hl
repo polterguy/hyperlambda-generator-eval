@@ -1,0 +1,48 @@
+/*
+ * Fetch the HTML page "https://www.scrapethissite.com/pages/forms/". The page has a table whose data rows
+ * are "tr" elements with the CSS class "team"; within each such row the team name is the text of the "td"
+ * with CSS class "name", the season year is the text of the "td" with CSS class "year", the wins are the
+ * text of the "td" with CSS class "wins", and the losses are the text of the "td" with CSS class "losses";
+ * every cell text has surrounding whitespace that must be trimmed. Build one record per team holding
+ * "name", "year", "wins" and "losses", serialize the records to CSV with a header row of those four column
+ * names, write the CSV to the file "/modules/fine-tune-hyperlambda/generator-eval/workdir/hockey.csv", and return the number of team rows written
+ * under [count].
+ */
+http.get:"https://www.scrapethissite.com/pages/forms/"
+html2lambda:x:@http.get/*/content
+.rows
+for-each:x:"@html2lambda/**/tr/*/\\@class/=team/."
+   .name
+   strings.join:x:"@.dp/#/**/td/*/\\@class/=name/./**/#text"
+      .:" "
+   set-value:x:@.name
+      strings.trim:x:@strings.join
+   .year
+   strings.join:x:"@.dp/#/**/td/*/\\@class/=year/./**/#text"
+      .:" "
+   set-value:x:@.year
+      strings.trim:x:@strings.join
+   .wins
+   strings.join:x:"@.dp/#/**/td/*/\\@class/=wins/./**/#text"
+      .:" "
+   set-value:x:@.wins
+      strings.trim:x:@strings.join
+   .losses
+   strings.join:x:"@.dp/#/**/td/*/\\@class/=losses/./**/#text"
+      .:" "
+   set-value:x:@.losses
+      strings.trim:x:@strings.join
+   unwrap:x:+/*/*/*
+   add:x:@.rows
+      .
+         .
+            name:x:@.name
+            year:x:@.year
+            wins:x:@.wins
+            losses:x:@.losses
+lambda2csv:x:@.rows/*
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/hockey.csv
+   get-value:x:@lambda2csv
+get-count:x:@.rows/*
+yield
+   count:x:@get-count

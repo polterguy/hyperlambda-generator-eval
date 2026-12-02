@@ -1,0 +1,12 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "theme". It sets an HTTP
+ * cookie named "theme" to [theme], marked as HTTP only, and returns true under [ok].
+ */
+.arguments
+   theme:string
+validators.mandatory:x:@.arguments/*/theme
+response.cookies.set:theme
+   value:x:@.arguments/*/theme
+   http-only:bool:true
+return
+   ok:bool:true

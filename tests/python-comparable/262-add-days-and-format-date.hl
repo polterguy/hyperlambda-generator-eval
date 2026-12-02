@@ -1,0 +1,18 @@
+/*
+ * Executable Hyperlambda file that takes a mandatory "date" argument named "start" and a mandatory "int"
+ * argument named "days". It adds [days] days to [start], and returns the resulting date formatted as
+ * "yyyy-MM-dd" under [due].
+ */
+.arguments
+   start:date
+   days:int
+validators.mandatory:x:@.arguments/*/start
+validators.mandatory:x:@.arguments/*/days
+math.add
+   get-value:x:@.arguments/*/start
+   time
+      days:x:@.arguments/*/days
+date.format:x:@math.add
+   format:yyyy-MM-dd
+yield
+   due:x:@date.format

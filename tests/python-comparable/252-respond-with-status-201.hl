@@ -1,0 +1,11 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "title". It sets the HTTP
+ * status code of the response to 201, and returns [title] under [title] and true under [created].
+ */
+.arguments
+   title:string
+validators.mandatory:x:@.arguments/*/title
+response.status.set:201
+yield
+   title:x:@.arguments/*/title
+   created:bool:true

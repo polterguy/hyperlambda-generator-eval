@@ -1,0 +1,19 @@
+/*
+ * Executable Hyperlambda file that takes two mandatory "string" arguments named "product" and "warehouse",
+ * validating that both are supplied before deleting, then connects to the "generator_eval" database and deletes the
+ * "stock_levels" row matching both key columns, returning the number of affected records under [affected].
+ */
+.arguments
+   product:string
+   warehouse:string
+validators.mandatory:x:@.arguments/*/product
+validators.mandatory:x:@.arguments/*/warehouse
+data.connect:generator_eval
+   data.delete
+      table:stock_levels
+      where
+         and
+            product.eq:x:@.arguments/*/product
+            warehouse.eq:x:@.arguments/*/warehouse
+   yield
+      affected:x:@data.delete

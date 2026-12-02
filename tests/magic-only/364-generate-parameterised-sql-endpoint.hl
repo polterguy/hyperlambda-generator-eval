@@ -1,0 +1,62 @@
+/*
+ * Executable Hyperlambda file that takes two mandatory "string" arguments named "name" and "sql", and one
+ * mandatory argument named "parameters", a list of parameter names. It creates the HTTP GET endpoint
+ * "modules/fine-tune-hyperlambda/generator-eval/endpoints/" followed by [name], whose folder already
+ * exists. The endpoint takes one mandatory "string" argument per name in [parameters], validates that each
+ * is given, runs [sql] as a SELECT statement against the "generator_eval" database, passing each argument
+ * as the SQL parameter of the same name prefixed with "@", and returns the rows it selects. It returns
+ * [result] as "ok".
+ */
+.arguments
+   name:string
+   sql:string
+   parameters:*
+validators.mandatory:x:@.arguments/*/name
+validators.mandatory:x:@.arguments/*/sql
+validators.mandatory:x:@.arguments/*/parameters
+.endpoint
+   .arguments
+   data.connect:generator_eval
+      data.select
+      return-nodes:x:@data.select/*
+set-value:x:@.endpoint/*/data.connect/*/data.select
+   get-value:x:@.arguments/*/sql
+for-each:x:@.arguments/*/parameters/*
+   add:x:@.endpoint/*/.arguments
+      .
+         .:string
+   set-name:x:@.endpoint/*/.arguments/0/-
+      get-value:x:@.dp/#
+   .x
+   set-value:x:@.x
+      strings.concat
+         .:@.arguments/*/
+         get-value:x:@.dp/#
+   .validator
+      validators.mandatory
+   set-x:x:@.validator/*/validators.mandatory
+      convert:x:@.x
+         type:x
+   insert-before:x:@.endpoint/*/data.connect
+      get-nodes:x:@.validator/*
+   .parameter
+      .
+   set-name:x:@.parameter/0
+      strings.concat
+         .:@
+         get-value:x:@.dp/#
+   set-x:x:@.parameter/0
+      convert:x:@.x
+         type:x
+   add:x:@.endpoint/*/data.connect/*/data.select
+      get-nodes:x:@.parameter/*
+.file
+set-value:x:@.file
+   strings.concat
+      .:/modules/fine-tune-hyperlambda/generator-eval/endpoints/
+      get-value:x:@.arguments/*/name
+      .:.get.hl
+io.file.save:x:@.file
+   lambda2hyper:x:@.endpoint/*
+return
+   result:ok

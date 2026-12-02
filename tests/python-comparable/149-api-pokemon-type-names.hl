@@ -1,0 +1,9 @@
+/*
+ * Fetch the JSON object for the Pokemon from "https://pokeapi.co/api/v2/pokemon/pikachu", whose "types"
+ * field is an array of objects, each having a nested "type" object with a "name" field, and return the
+ * "name" of the first type under [type].
+ */
+http.get:"https://pokeapi.co/api/v2/pokemon/pikachu"
+json2lambda:x:@http.get/*/content
+yield
+   type:x:@json2lambda/*/types/0/*/type/*/name

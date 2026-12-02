@@ -1,0 +1,24 @@
+/*
+ * Executable Hyperlambda file that takes two mandatory "string" arguments named "text" and "html". It
+ * creates a "multipart/alternative" MIME message with a "text/plain" part holding [text] and a "text/html"
+ * part holding [html], parses the created message back, and returns the content types of its parts, in
+ * order, as a list of plain values.
+ */
+.arguments
+   text:string
+   html:string
+validators.mandatory:x:@.arguments/*/text
+validators.mandatory:x:@.arguments/*/html
+mime.create:multipart/alternative
+   entity:text/plain
+      content:x:@.arguments/*/text
+   entity:text/html
+      content:x:@.arguments/*/html
+mime.parse:x:@mime.create
+.result
+for-each:x:@mime.parse/*/entity
+   unwrap:x:+/*/*
+   add:x:@.result
+      .
+         .:x:@.dp/#
+return-nodes:x:@.result/*

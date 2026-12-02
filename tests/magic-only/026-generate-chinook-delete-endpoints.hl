@@ -1,0 +1,76 @@
+/*
+ * Hyperlambda snippet that reads the names of all tables in the "chinook" database and loops through them,
+ * dynamically creating one DELETE HTTP endpoint per table, saving a DELETE endpoint named after each table
+ * in folder "/modules/fine-tune-hyperlambda/generator-eval/endpoints/". Each endpoint takes one typed argument per primary key column, validates that every
+ * primary key argument is supplied before deleting, requires the caller to be authenticated and authorized
+ * for the admin role, writes the static informational log entry "Item deleted" after deleting, and returns
+ * the number of affected records under [affected]. The snippet returns a success result.
+ */
+data.connect:chinook
+   data.select:"SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
+   for-each:x:@data.select/*
+      .table
+      set-value:x:@.table
+         get-value:x:@.dp/#/*/name
+      data.select:"SELECT name, pk, CASE WHEN upper(type) LIKE '%INT%' THEN 'long' WHEN upper(type) LIKE '%CHAR%' OR upper(type) LIKE '%TEXT%' OR upper(type) LIKE '%CLOB%' THEN 'string' WHEN upper(type) LIKE '%REAL%' OR upper(type) LIKE '%FLOA%' OR upper(type) LIKE '%DOUB%' THEN 'double' WHEN upper(type) LIKE '%DATE%' OR upper(type) LIKE '%TIME%' THEN 'date' WHEN upper(type) LIKE '%BLOB%' THEN 'bytes' ELSE 'decimal' END AS type FROM pragma_table_info(@table) ORDER BY pk, cid"
+         @table:x:@.table
+      .keys
+      .others
+      for-each:x:@data.select/*
+         if
+            eq:x:@.dp/#/*/pk
+               .:long:0
+            .lambda
+               add:x:@.others
+                  get-nodes:x:@.dp/#
+         else
+            add:x:@.keys
+               get-nodes:x:@.dp/#
+      if
+         exists:x:@.keys/*
+         .lambda
+            .delete-endpoint
+               .arguments
+               auth.ticket.verify:admin
+               data.connect:chinook
+                  add:x:./*/data.delete/*/where/*/and
+                     get-nodes:x:@.arguments/*
+                  data.delete
+                     table
+                     where
+                        and
+                  log.info:Item deleted
+                  yield
+                     affected:x:@data.delete
+            set-value:x:@.delete-endpoint/*/data.connect/*/data.delete/*/table
+               get-value:x:@.table
+            for-each:x:@.keys/*
+               unwrap:x:+/*/*
+               add:x:@.delete-endpoint/*/.arguments
+                  .
+                     .:x:@.dp/#/*/type
+               set-name:x:@.delete-endpoint/*/.arguments/0/-
+                  get-value:x:@.dp/#/*/name
+            for-each:x:@.keys/*
+               .x
+               set-value:x:@.x
+                  strings.concat
+                     .:@.arguments/*/
+                     get-value:x:@.dp/#/*/name
+               .validator
+                  validators.mandatory
+               set-x:x:@.validator/*/validators.mandatory
+                  convert:x:@.x
+                     type:x
+               insert-before:x:@.delete-endpoint/*/data.connect
+                  get-nodes:x:@.validator/*
+            .file
+            set-value:x:@.file
+               strings.concat
+                  .:/modules/fine-tune-hyperlambda/generator-eval/endpoints/
+                  get-value:x:@.table
+                  .:.delete.hl
+            io.file.save:x:@.file
+               lambda2hyper:x:@.delete-endpoint/*
+return
+   result:success

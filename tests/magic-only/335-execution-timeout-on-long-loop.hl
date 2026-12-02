@@ -1,0 +1,18 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "int" argument named "iterations". It limits its own
+ * execution time to 1000 milliseconds, then loops [iterations] times, waiting 50 milliseconds and counting
+ * once per iteration, and returns the count as a plain value. When the time limit is exceeded, the
+ * execution is cancelled.
+ */
+.arguments
+   iterations:int
+validators.mandatory:x:@.arguments/*/iterations
+execution.timeout:int:1000
+.count:int:0
+while
+   lt:x:@.count
+      get-value:x:@.arguments/*/iterations
+   .lambda
+      sleep:50
+      math.increment:x:@.count
+return:x:@.count

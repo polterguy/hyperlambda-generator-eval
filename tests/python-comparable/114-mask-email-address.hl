@@ -1,0 +1,23 @@
+
+/*
+ * Executable Hyperlambda file that takes one mandatory string argument named email and
+ * returns a masked version of it that reveals only the first character of the local part
+ * (the portion before the "@"), replaces the rest of the local part with the fixed literal
+ * "****", and preserves the full domain portion after the "@" unchanged (for example
+ * "john@example.com" yields "j****@example.com").
+ * The result is returned as a plain value, not wrapped in an object.
+ */
+.arguments
+   email:string
+validators.mandatory:x:@.arguments/*/email
+strings.split:x:@.arguments/*/email
+   .:@
+strings.substring:x:@strings.split/0
+   .:int:0
+   .:int:1
+strings.concat
+   get-value:x:@strings.substring
+   .:****
+   .:@
+   get-value:x:@strings.split/1
+return:x:@strings.concat

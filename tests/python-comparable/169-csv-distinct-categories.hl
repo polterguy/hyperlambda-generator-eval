@@ -1,0 +1,18 @@
+/*
+ * Read the CSV file at "/modules/fine-tune-hyperlambda/generator-eval/workdir/sales.csv", whose columns are "id", "amount" and "category", and return
+ * a list of the distinct values found in the "category" column.
+ * The list is returned as a plain array of strings, not wrapped in an object.
+ */
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/sales.csv
+csv2lambda:x:-
+.categories
+for-each:x:@csv2lambda/*
+   if
+      not
+         exists:x:"@.categories/*/\"={@.dp/#/*/category}\""
+      .lambda
+         unwrap:x:+/*/*
+         add:x:@.categories
+            .
+               .:x:@.dp/#/*/category
+return-nodes:x:@.categories/*

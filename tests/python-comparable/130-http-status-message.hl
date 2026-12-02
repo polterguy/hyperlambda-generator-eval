@@ -1,0 +1,19 @@
+
+/*
+ * Executable Hyperlambda file that takes one mandatory integer argument named code (an HTTP
+ * status code) and returns a short text message: "OK" for 200, "Not Found" for 404, "Server
+ * Error" for 500, and "Unknown" for any other value.
+ * The result is returned as a plain value, not wrapped in an object.
+ */
+.arguments
+   code:int
+validators.mandatory:x:@.arguments/*/code
+switch:x:@.arguments/*/code
+   case:int:200
+      return-value:OK
+   case:int:404
+      return-value:Not Found
+   case:int:500
+      return-value:Server Error
+   default
+      return-value:Unknown

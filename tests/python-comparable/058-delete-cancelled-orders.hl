@@ -1,0 +1,12 @@
+/*
+ * Connect to the "generator_eval" database and delete ALL rows from the "purchase_orders" table whose "status" column
+ * equals "cancelled", returning the number of rows deleted under [rows_changed].
+ */
+data.connect:generator_eval
+   data.delete
+      table:purchase_orders
+      where
+         and
+            status.eq:cancelled
+   yield
+      rows_changed:x:@data.delete

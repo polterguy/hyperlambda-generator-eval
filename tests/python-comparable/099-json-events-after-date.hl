@@ -1,0 +1,19 @@
+/*
+ * Executable Hyperlambda file that takes a single "date" argument named "after". It reads the JSON file at
+ * "/modules/fine-tune-hyperlambda/generator-eval/workdir/events.json", an array of objects with "name" and "when" properties where "when" is an ISO
+ * formatted date and time, and returns under [count] the number of events whose "when", converted to a
+ * date, is later than the "after" argument.
+ */
+.arguments
+   after:date
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/events.json
+json2lambda:x:@io.file.load
+filter:x:@json2lambda/*
+   mt
+      convert:x:@.dp/#/*/when
+         type:date
+      get-value:x:@.arguments/*/after
+   return:x:@mt
+get-count:x:@filter/*
+yield
+   count:x:@get-count

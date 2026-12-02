@@ -1,0 +1,12 @@
+
+/*
+ * Executable Hyperlambda file that computes a cryptographic digest of a string. It takes one
+ * mandatory string argument text. Returns the SHA-512 hash of text as a lowercase
+ * hexadecimal string.
+ * The result is returned as a plain value, not wrapped in an object.
+ */
+.arguments
+   text:string
+validators.mandatory:x:@.arguments/*/text
+crypto.hash.sha512:x:@.arguments/*/text
+return:x:-

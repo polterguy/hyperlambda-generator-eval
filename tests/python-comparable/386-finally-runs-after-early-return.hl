@@ -1,0 +1,9 @@
+/*
+ * Return the text "early" as a plain value from inside a block that catches errors, and make sure that a
+ * block that always runs afterwards writes the informational log entry "cleanup ran", also when the code
+ * returns early.
+ */
+try
+   return:early
+.finally
+   log.info:cleanup ran

@@ -1,0 +1,13 @@
+
+/*
+ * Executable Hyperlambda file that applies a default to an optional argument. It takes one
+ * optional integer argument page-size; when page-size is not supplied it defaults to 25.
+ * Returns the effective value of page-size (the supplied value, or 25 when none was given).
+ * The result is returned as a plain value, not wrapped in an object.
+ */
+.arguments
+   page-size:int
+get-first-value
+   get-value:x:@.arguments/*/page-size
+   .:int:25
+return:x:-

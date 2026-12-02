@@ -1,0 +1,21 @@
+
+/*
+ * Executable Hyperlambda file that takes one mandatory argument named values, a list of
+ * scalar values, and returns a new list with duplicate values removed, keeping only the
+ * first occurrence of each distinct value in original order. The list is returned as a plain
+ * array of values, not wrapped in an object.
+ */
+.arguments
+   values:*
+validators.mandatory:x:@.arguments/*/values
+.result
+for-each:x:@.arguments/*/values/*
+   if
+      not
+         exists:x:"@.result/*/\"={@.dp/#}\""
+      .lambda
+         unwrap:x:+/*/*
+         add:x:@.result
+            .
+               .:x:@.dp/#
+return-nodes:x:@.result/*

@@ -1,0 +1,36 @@
+/*
+ * Hyperlambda snippet that creates two HTTP endpoints for the "products" table in the "generator_eval"
+ * database at the URL "modules/fine-tune-hyperlambda/generator-eval/endpoints/products", whose folder
+ * already exists. The GET endpoint can be invoked by anyone without authentication, takes no arguments,
+ * and returns every row with all its columns. The POST endpoint requires the caller to be authenticated,
+ * in any role, takes the mandatory "string" argument "title" and the mandatory "decimal" argument "price",
+ * validates them, inserts a row, and returns the new row's id under [id]. The snippet returns [result] as
+ * "ok".
+ */
+.get
+   data.connect:generator_eval
+      data.read
+         table:products
+         limit:long:-1
+      return-nodes:x:@data.read/*
+.post
+   .arguments
+      title:string
+      price:decimal
+   auth.ticket.verify
+   validators.mandatory:x:@.arguments/*/title
+   validators.mandatory:x:@.arguments/*/price
+   data.connect:generator_eval
+      data.create
+         table:products
+         values
+            title:x:@.arguments/*/title
+            price:x:@.arguments/*/price
+      yield
+         id:x:@data.create
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/endpoints/products.get.hl
+   lambda2hyper:x:@.get/*
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/endpoints/products.post.hl
+   lambda2hyper:x:@.post/*
+return
+   result:ok

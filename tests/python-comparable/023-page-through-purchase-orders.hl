@@ -1,0 +1,21 @@
+/*
+ * Executable Hyperlambda file that takes two optional "long" arguments named "limit" and "offset", connects
+ * to the "generator_eval" database, and reads the "purchase_orders" table sorted ascending by "po_id", returning the
+ * "po_id" and "total" columns. Supplied paging arguments are applied; when "limit" is omitted at most 25
+ * rows are returned.
+ */
+.arguments
+   limit:long
+   offset:long
+data.connect:generator_eval
+   add:x:./*/data.read
+      get-nodes:x:@.arguments/*/limit
+      get-nodes:x:@.arguments/*/offset
+   data.read
+      table:purchase_orders
+      columns
+         po_id
+         total
+      order:po_id
+         direction:asc
+   return-nodes:x:@data.read/*

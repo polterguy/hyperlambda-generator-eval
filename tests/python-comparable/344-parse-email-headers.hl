@@ -1,0 +1,12 @@
+/*
+ * Load the email message file "/modules/fine-tune-hyperlambda/generator-eval/workdir/message.eml" and
+ * parse it as a MIME message. Return its "Subject" header under [subject], its "From" header under [from],
+ * and how many parts the message has under [parts].
+ */
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/message.eml
+mime.parse:x:-
+get-count:x:@mime.parse/*/entity
+yield
+   subject:x:@mime.parse/*/headers/*/Subject
+   from:x:@mime.parse/*/headers/*/From
+   parts:x:@get-count

@@ -1,0 +1,17 @@
+/*
+ * Remove the cache entry "eval.cache.331". Then read the cache entry "eval.cache.331" twice, each time
+ * creating it when it does not exist: the first read creates it with the value "first", and the second
+ * read would create it with the value "second". Remove the cache entry again, and return what the first
+ * read gave under [first] and what the second read gave under [second].
+ */
+cache.set:eval.cache.331
+cache.try-get:eval.cache.331
+   .lambda
+      return:first
+cache.try-get:eval.cache.331
+   .lambda
+      return:second
+cache.set:eval.cache.331
+yield
+   first:x:@cache.try-get/@cache.try-get
+   second:x:@cache.try-get

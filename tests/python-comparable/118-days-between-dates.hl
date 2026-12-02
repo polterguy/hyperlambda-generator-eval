@@ -1,0 +1,19 @@
+
+/*
+ * Executable Hyperlambda file that takes two mandatory date arguments named start and end
+ * and returns the whole number of days between the two dates as a single numeric value.
+ * The result is returned as a plain value, not wrapped in an object.
+ */
+.arguments
+   start:date
+   end:date
+validators.mandatory:x:@.arguments/*/start
+validators.mandatory:x:@.arguments/*/end
+math.subtract
+   get-value:x:@.arguments/*/end
+   get-value:x:@.arguments/*/start
+time.total-milliseconds:x:@math.subtract
+math.divide:x:@time.total-milliseconds
+   .:double:86400000
+math.floor:x:@math.divide
+return:x:@math.floor

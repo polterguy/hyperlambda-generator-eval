@@ -1,0 +1,20 @@
+/*
+ * Executable Hyperlambda file that takes two mandatory "string" arguments named "code", holding
+ * Hyperlambda, and "slot". It parses [code] without executing it, and returns how many nodes named [slot]
+ * it contains at any depth, as a plain value.
+ */
+.arguments
+   code:string
+   slot:string
+validators.mandatory:x:@.arguments/*/code
+validators.mandatory:x:@.arguments/*/slot
+hyper2lambda:x:@.arguments/*/code
+.count:int:0
+for-each:x:@hyper2lambda/**
+   if
+      eq
+         get-name:x:@.dp/#
+         get-value:x:@.arguments/*/slot
+      .lambda
+         math.increment:x:@.count
+return:x:@.count

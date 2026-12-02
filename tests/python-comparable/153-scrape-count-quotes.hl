@@ -1,0 +1,11 @@
+/*
+ * Fetch the HTML page "https://quotes.toscrape.com/" and return, under [count], the number of quotes on the
+ * page, where each quote is a "div" element having the CSS class "quote".
+ */
+http.get:"https://quotes.toscrape.com/"
+html2lambda:x:-/*/content
+.count:int:0
+set-value:x:@.count
+   get-count:x:"@html2lambda/**/div/*/\\@class/=quote/."
+yield
+   count:x:@.count

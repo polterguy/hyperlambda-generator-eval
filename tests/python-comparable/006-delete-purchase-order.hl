@@ -1,0 +1,16 @@
+/*
+ * Executable Hyperlambda file that takes a mandatory "long" argument named "po_id", validating that it is
+ * supplied before deleting, then connects to the "generator_eval" database and deletes the "purchase_orders" row whose
+ * "po_id" matches, returning the number of affected records under [affected].
+ */
+.arguments
+   po_id:long
+validators.mandatory:x:@.arguments/*/po_id
+data.connect:generator_eval
+   data.delete
+      table:purchase_orders
+      where
+         and
+            po_id.eq:x:@.arguments/*/po_id
+   yield
+      affected:x:@data.delete

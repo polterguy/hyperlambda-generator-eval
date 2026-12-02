@@ -1,0 +1,43 @@
+/*
+ * Hyperlambda snippet that reads the names of all tables in the "generator_eval" database, and for every
+ * table saves a Hyperlambda file named "/modules/fine-tune-hyperlambda/generator-eval/workdir/counter-"
+ * followed by the table name and ".hl", which returns the number of rows in its table when executed. It
+ * then executes every saved file, and returns one field per table, named after the table, holding the
+ * count that table's file returned.
+ */
+.files
+data.connect:generator_eval
+   data.select:"SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
+   for-each:x:@data.select/*
+      .code
+         data.connect:generator_eval
+            data.scalar
+            return:x:-
+      set-value:x:@.code/*/data.connect/*/data.scalar
+         strings.concat
+            .:"SELECT COUNT(*) FROM "
+            get-value:x:@.dp/#/*/name
+      .file
+      set-value:x:@.file
+         strings.concat
+            .:/modules/fine-tune-hyperlambda/generator-eval/workdir/counter-
+            get-value:x:@.dp/#/*/name
+            .:.hl
+      io.file.save:x:@.file
+         lambda2hyper:x:@.code/*
+      unwrap:x:+/*/*
+      add:x:@.files
+         .
+            .:x:@.file
+      set-name:x:@.files/0/-
+         get-value:x:@.dp/#/*/name
+.result
+for-each:x:@.files/*
+   execute-file:x:@.dp/#
+   unwrap:x:+/*/*
+   add:x:@.result
+      .
+         .:x:@execute-file
+   set-name:x:@.result/0/-
+      get-name:x:@.dp/#
+return-nodes:x:@.result/*

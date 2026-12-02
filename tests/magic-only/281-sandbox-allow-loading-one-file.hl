@@ -1,0 +1,21 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "code" holding Hyperlambda.
+ * It evaluates [code] in a sandbox that permits loading only the file
+ * "/modules/fine-tune-hyperlambda/generator-eval/workdir/io/notes.txt", and returning a value. It returns
+ * what the sandboxed code returns as a plain value, or the text "denied" when the sandbox rejects the code.
+ */
+.arguments
+   code:string
+validators.mandatory:x:@.arguments/*/code
+hyper2lambda:x:@.arguments/*/code
+try
+   add:x:+/*/.lambda
+      get-nodes:x:@hyper2lambda/*
+   whitelist
+      vocabulary
+         io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/io/notes.txt
+         return
+      .lambda
+   return:x:@whitelist
+.catch
+   return:denied

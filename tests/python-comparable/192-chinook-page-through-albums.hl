@@ -1,0 +1,19 @@
+/*
+ * Executable Hyperlambda file that takes two integer arguments named "limit" and "offset", connects to the
+ * "chinook" database, and reads the "Album" table ordered by "AlbumId" ascending, returning the "AlbumId"
+ * and "Title" columns of "limit" rows, skipping the first "offset" rows.
+ */
+.arguments
+   limit:long
+   offset:long
+data.connect:chinook
+   data.read
+      table:Album
+      columns
+         AlbumId
+         Title
+      order:AlbumId
+         direction:asc
+      limit:x:@.arguments/*/limit
+      offset:x:@.arguments/*/offset
+   return-nodes:x:@data.read/*

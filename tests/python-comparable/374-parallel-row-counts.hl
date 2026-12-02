@@ -1,0 +1,20 @@
+/*
+ * In three branches running in parallel, count the rows of the "suppliers", "products" and
+ * "purchase_orders" tables of the "generator_eval" database, one table per branch, each branch with its
+ * own database connection. Wait for all three, and return the counts under [suppliers], [products] and
+ * [purchase_orders].
+ */
+join
+   fork
+      data.connect:generator_eval
+         data.scalar:"SELECT COUNT(*) FROM suppliers"
+   fork
+      data.connect:generator_eval
+         data.scalar:"SELECT COUNT(*) FROM products"
+   fork
+      data.connect:generator_eval
+         data.scalar:"SELECT COUNT(*) FROM purchase_orders"
+yield
+   suppliers:x:@join/0/*/data.connect/*/data.scalar
+   products:x:@join/1/*/data.connect/*/data.scalar
+   purchase_orders:x:@join/2/*/data.connect/*/data.scalar

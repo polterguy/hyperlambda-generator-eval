@@ -1,0 +1,7 @@
+/*
+ * Convert the HTML "<h1>Release notes</h1><p>Version <strong>2.4</strong> is out.</p>" to Markdown, and
+ * return the Markdown as a plain value, not wrapped in an object.
+ */
+.html:"<h1>Release notes</h1><p>Version <strong>2.4</strong> is out.</p>"
+html2markdown:x:@.html
+return:x:-

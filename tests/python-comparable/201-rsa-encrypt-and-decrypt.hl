@@ -1,0 +1,16 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "text". It creates an RSA
+ * key pair with a strength of 1024 bits, encrypts [text] with the public key using RSA encryption, then
+ * decrypts the encrypted result with the private key. It returns the decrypted text as a plain value, not
+ * wrapped in an object.
+ */
+.arguments
+   text:string
+validators.mandatory:x:@.arguments/*/text
+crypto.rsa.create-key
+   strength:1024
+crypto.rsa.encrypt:x:@.arguments/*/text
+   public-key:x:@crypto.rsa.create-key/*/public
+crypto.rsa.decrypt:x:@crypto.rsa.encrypt
+   private-key:x:@crypto.rsa.create-key/*/private
+return:x:@crypto.rsa.decrypt

@@ -1,0 +1,14 @@
+/*
+ * Fetch the JSON array of to-do items from "https://jsonplaceholder.typicode.com/todos", where each item
+ * has the fields "userId", "id", "title" and a boolean "completed", and return the number of items whose
+ * "completed" field is true under [completed_count].
+ */
+http.get:"https://jsonplaceholder.typicode.com/todos"
+   convert:true
+filter:x:@http.get/*/content/*
+   eq:x:@.dp/#/*/completed
+      .:bool:true
+   return:x:-
+get-count:x:@filter/*
+yield
+   completed_count:x:@get-count

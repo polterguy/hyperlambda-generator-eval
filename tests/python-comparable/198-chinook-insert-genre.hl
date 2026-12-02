@@ -1,0 +1,14 @@
+/*
+ * Executable Hyperlambda file that takes a single string argument named "name", connects to the "chinook"
+ * database, and inserts a new row into the "Genre" table with its "Name" column set to the argument,
+ * returning the newly created row's id under [id].
+ */
+.arguments
+   name:string
+data.connect:chinook
+   data.create
+      table:Genre
+      values
+         Name:x:@.arguments/*/name
+   yield
+      id:x:@data.create

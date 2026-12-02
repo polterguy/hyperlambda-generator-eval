@@ -1,0 +1,15 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "text". It converts [text]
+ * to bytes, saves the bytes as the binary file "/modules/fine-tune-hyperlambda/generator-
+ * eval/workdir/io/payload.bin", loads that file back as text, and returns the loaded text as a plain
+ * value, not wrapped in an object.
+ */
+.arguments
+   text:string
+validators.mandatory:x:@.arguments/*/text
+convert:x:@.arguments/*/text
+   type:bytes
+io.file.save.binary:/modules/fine-tune-hyperlambda/generator-eval/workdir/io/payload.bin
+   get-value:x:@convert
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/io/payload.bin
+return:x:-

@@ -1,0 +1,17 @@
+/*
+ * Fetch the HTML page "https://books.toscrape.com/" and, for the first "h3" element on the page, return the
+ * "title" attribute of the "a" anchor inside it under [title], and the text of the following "p" element
+ * having the CSS class "price_color" under [price].
+ */
+http.get:"https://books.toscrape.com/"
+html2lambda:x:@http.get/*/content
+.title
+set-value:x:@.title
+   get-value:x:"@html2lambda/**/h3/[0,1]/*/a/*/\\@title"
+.price
+set-value:x:@.price
+   strings.join:x:"@html2lambda/**/p/*/\\@class/=price_color/[0,1]/./**/#text"
+      .:" "
+yield
+   title:x:@.title
+   price:x:@.price

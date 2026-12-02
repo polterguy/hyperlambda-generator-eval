@@ -1,0 +1,23 @@
+/*
+ * Read the CSV file at "/modules/fine-tune-hyperlambda/generator-eval/workdir/sales.csv", whose columns are "id", "amount" and "category", and return
+ * the integer average of the "amount" column, computed as its numeric sum divided by the number of rows,
+ * under [avg_amount].
+ */
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/sales.csv
+csv2lambda:x:@io.file.load
+.total:decimal:0
+for-each:x:@csv2lambda/*
+   set-value:x:@.total
+      math.add
+         get-value:x:@.total
+         convert:x:@.dp/#/*/amount
+            type:decimal
+get-count:x:@csv2lambda/*
+math.divide:x:@.total
+   convert:x:@get-count
+      type:decimal
+math.floor:x:@math.divide
+convert:x:@math.floor
+   type:int
+yield
+   avg_amount:x:@convert

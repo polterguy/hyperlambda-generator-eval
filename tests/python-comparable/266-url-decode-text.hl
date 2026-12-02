@@ -1,0 +1,9 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "query", URL decodes it,
+ * and returns the decoded text as a plain value, not wrapped in an object.
+ */
+.arguments
+   query:string
+validators.mandatory:x:@.arguments/*/query
+strings.url-decode:x:@.arguments/*/query
+return:x:-

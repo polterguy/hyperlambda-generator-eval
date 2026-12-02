@@ -1,0 +1,32 @@
+
+/*
+ * Executable Hyperlambda file that takes two mandatory integer arguments named a and b and
+ * returns their greatest common divisor computed by the iterative Euclidean algorithm
+ * (repeatedly replacing the pair by the divisor and the remainder until the remainder is 0,
+ * then returning the last non-zero divisor).
+ * The result is returned as a plain value, not wrapped in an object.
+ */
+.arguments
+   a:int
+   b:int
+validators.mandatory:x:@.arguments/*/a
+validators.mandatory:x:@.arguments/*/b
+.a
+set-value:x:@.a
+   get-value:x:@.arguments/*/a
+.b
+set-value:x:@.b
+   get-value:x:@.arguments/*/b
+while
+   neq:x:@.b
+      .:int:0
+   .lambda
+      .t
+      set-value:x:@.t
+         get-value:x:@.b
+      set-value:x:@.b
+         math.modulo:x:@.a
+            get-value:x:@.b
+      set-value:x:@.a
+         get-value:x:@.t
+return:x:@.a

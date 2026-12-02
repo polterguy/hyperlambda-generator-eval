@@ -1,0 +1,37 @@
+/*
+ * Executable Hyperlambda file that takes two mandatory "string" arguments named "name" and "country", and
+ * one mandatory "decimal" argument named "total". In one database transaction on the "generator_eval"
+ * database, it inserts a supplier with [name] and [country] into the "suppliers" table, then inserts a
+ * purchase order for that new supplier into the "purchase_orders" table with the status "draft", [total]
+ * as its total and the current date and time as [placed], and commits. It returns the new supplier's id
+ * under [supplier] and the new purchase order's id under [order].
+ */
+.arguments
+   name:string
+   country:string
+   total:decimal
+validators.mandatory:x:@.arguments/*/name
+validators.mandatory:x:@.arguments/*/country
+validators.mandatory:x:@.arguments/*/total
+data.connect:generator_eval
+   data.transaction.create
+      data.create
+         table:suppliers
+         values
+            name:x:@.arguments/*/name
+            country:x:@.arguments/*/country
+      .supplier
+      set-value:x:@.supplier
+         get-value:x:@data.create
+      date.now
+      data.create
+         table:purchase_orders
+         values
+            supplier_id:x:@.supplier
+            status:draft
+            total:x:@.arguments/*/total
+            placed:x:@date.now
+      data.transaction.commit
+      yield
+         supplier:x:@.supplier
+         order:x:@data.create

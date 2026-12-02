@@ -1,0 +1,51 @@
+
+/*
+ * Executable Hyperlambda file that takes one mandatory integer argument named n and returns
+ * a list of n string entries representing the FizzBuzz sequence for the integers 1 through n
+ * inclusive: each entry is "Fizz" when the integer is divisible by 3, "Buzz" when divisible
+ * by 5, "FizzBuzz" when divisible by both 3 and 5, and otherwise the integer itself as text.
+ * The list is returned as a plain array of values, not wrapped in an object.
+ */
+.arguments
+   n:int
+validators.mandatory:x:@.arguments/*/n
+.i:int:1
+.result
+while
+   lte:x:@.i
+      get-value:x:@.arguments/*/n
+   .lambda
+      .s:
+      if
+         eq
+            math.modulo:x:@.i
+               .:int:3
+            .:int:0
+         .lambda
+            set-value:x:@.s
+               strings.concat
+                  get-value:x:@.s
+                  .:Fizz
+      if
+         eq
+            math.modulo:x:@.i
+               .:int:5
+            .:int:0
+         .lambda
+            set-value:x:@.s
+               strings.concat
+                  get-value:x:@.s
+                  .:Buzz
+      if
+         eq:x:@.s
+            .:
+         .lambda
+            set-value:x:@.s
+               convert:x:@.i
+                  type:string
+      unwrap:x:+/*/*
+      add:x:@.result
+         .
+            .:x:@.s
+      math.increment:x:@.i
+return-nodes:x:@.result/*

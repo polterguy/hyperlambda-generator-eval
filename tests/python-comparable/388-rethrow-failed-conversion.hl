@@ -1,0 +1,23 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "value". It converts [value]
+ * to an integer, and when that conversion fails, it throws a new error with the message "Not a number"
+ * instead. An outer error handler catches that error and returns "Wrapped: " followed by its message under
+ * [error]. When the conversion succeeds, it returns the integer under [number].
+ */
+.arguments
+   value:string
+validators.mandatory:x:@.arguments/*/value
+try
+   try
+      convert:x:@.arguments/*/value
+         type:int
+      yield
+         number:x:@convert
+   .catch
+      throw:Not a number
+.catch
+   strings.concat
+      .:"Wrapped: "
+      get-value:x:@.arguments/*/message
+   yield
+      error:x:@strings.concat

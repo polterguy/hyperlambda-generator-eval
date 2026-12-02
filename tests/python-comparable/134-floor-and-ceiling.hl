@@ -1,0 +1,15 @@
+
+/*
+ * Executable Hyperlambda file that computes the two nearest integer bounds of a number. It
+ * takes one mandatory decimal argument value. Returns an object with two fields: floor
+ * (value rounded down to the nearest integer) and ceil (value rounded up to the nearest
+ * integer).
+ */
+.arguments
+   value:decimal
+validators.mandatory:x:@.arguments/*/value
+math.floor:x:@.arguments/*/value
+math.ceil:x:@.arguments/*/value
+yield
+   floor:x:@math.floor
+   ceil:x:@math.ceil

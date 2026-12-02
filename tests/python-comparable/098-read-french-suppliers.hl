@@ -1,0 +1,16 @@
+/*
+ * Connect to the "generator_eval" database and read the "suppliers" table, returning the "supplier_id" and "name"
+ * columns of all rows whose "country" column equals "France", sorted ascending by "supplier_id".
+ */
+data.connect:generator_eval
+   data.read
+      table:suppliers
+      columns
+         supplier_id
+         name
+      where
+         and
+            country.eq:France
+      order:supplier_id
+         direction:asc
+   return-nodes:x:@data.read/*

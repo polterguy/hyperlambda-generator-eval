@@ -1,0 +1,15 @@
+/*
+ * Evaluate code in a sandbox that permits only counting the length of text, adding numbers, listing the
+ * permitted vocabulary and returning nodes. Inside the sandbox, list the slots the sandbox permits, and
+ * return them as a list of plain values.
+ */
+whitelist
+   vocabulary
+      strings.length
+      math.add
+      vocabulary
+      return-nodes
+   .lambda
+      vocabulary
+      return-nodes:x:-/*
+return-nodes:x:@whitelist/*

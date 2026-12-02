@@ -1,0 +1,12 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "int" argument named "number". It executes the
+ * Hyperlambda file "/modules/fine-tune-hyperlambda/generator-eval/workdir/multiply.hl", passing [number]
+ * as its argument named "a", and returns the result of that file as a plain value, not wrapped in an
+ * object.
+ */
+.arguments
+   number:int
+validators.mandatory:x:@.arguments/*/number
+execute-file:/modules/fine-tune-hyperlambda/generator-eval/workdir/multiply.hl
+   a:x:@.arguments/*/number
+return:x:-

@@ -1,0 +1,18 @@
+
+/*
+ * Executable Hyperlambda file that takes one mandatory decimal argument named celsius (a
+ * temperature in degrees Celsius) and returns the equivalent temperature in degrees
+ * Fahrenheit, computed as the Celsius value multiplied by 9, divided by 5, then increased by
+ * 32, returned as a single decimal value.
+ * The result is returned as a plain value, not wrapped in an object.
+ */
+.arguments
+   celsius:decimal
+validators.mandatory:x:@.arguments/*/celsius
+math.multiply:x:@.arguments/*/celsius
+   .:decimal:9
+math.divide:x:@math.multiply
+   .:decimal:5
+math.add:x:@math.divide
+   .:decimal:32
+return:x:@math.add

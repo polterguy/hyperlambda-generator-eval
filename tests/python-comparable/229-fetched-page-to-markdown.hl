@@ -1,0 +1,8 @@
+/*
+ * Fetch the HTML page at "http://localhost:5000/magic/modules/fine-tune-hyperlambda/generator-
+ * eval/fixtures/page" with an HTTP GET request, convert the returned HTML to Markdown, and return the
+ * Markdown as a plain value, not wrapped in an object.
+ */
+http.get:"http://localhost:5000/magic/modules/fine-tune-hyperlambda/generator-eval/fixtures/page"
+html2markdown:x:@http.get/*/content
+return:x:-

@@ -1,0 +1,8 @@
+/*
+ * Load the file "/modules/fine-tune-hyperlambda/generator-eval/workdir/io/blob.bin" as binary data and
+ * return its content base64 encoded as a plain value, not wrapped in an object.
+ */
+io.file.load.binary:/modules/fine-tune-hyperlambda/generator-eval/workdir/io/blob.bin
+convert:x:-
+   type:base64
+return:x:-

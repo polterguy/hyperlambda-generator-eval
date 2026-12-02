@@ -1,0 +1,71 @@
+/*
+ * Hyperlambda snippet that reads the names of all tables in the "chinook" database and loops through them,
+ * dynamically creating one GET HTTP endpoint per table listing all rows, saving a GET endpoint named after
+ * each table in folder "/modules/fine-tune-hyperlambda/generator-eval/endpoints/". For every date column the endpoint takes two optional "date" arguments named
+ * after the column with ".mt" and ".lt" suffixes, returning only rows where the column is more than
+ * respectively less than the value; no other columns are filterable. The snippet returns a success result.
+ */
+data.connect:chinook
+   data.select:"SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
+   for-each:x:@data.select/*
+      .table
+      set-value:x:@.table
+         get-value:x:@.dp/#/*/name
+      data.select:"SELECT name, pk, CASE WHEN upper(type) LIKE '%INT%' THEN 'long' WHEN upper(type) LIKE '%CHAR%' OR upper(type) LIKE '%TEXT%' OR upper(type) LIKE '%CLOB%' THEN 'string' WHEN upper(type) LIKE '%REAL%' OR upper(type) LIKE '%FLOA%' OR upper(type) LIKE '%DOUB%' THEN 'double' WHEN upper(type) LIKE '%DATE%' OR upper(type) LIKE '%TIME%' THEN 'date' WHEN upper(type) LIKE '%BLOB%' THEN 'bytes' ELSE 'decimal' END AS type FROM pragma_table_info(@table) ORDER BY pk, cid"
+         @table:x:@.table
+      .keys
+      .others
+      for-each:x:@data.select/*
+         if
+            eq:x:@.dp/#/*/pk
+               .:long:0
+            .lambda
+               add:x:@.others
+                  get-nodes:x:@.dp/#
+         else
+            add:x:@.keys
+               get-nodes:x:@.dp/#
+      .dates
+      add:x:@.dates
+         get-nodes:x:"@data.select/*/*/type/=date/."
+      .get-endpoint
+         .arguments
+         data.connect:chinook
+            add:x:./*/data.read/*/where/*/and
+               get-nodes:x:@.arguments/*
+            data.read
+               table
+               limit:-1
+               where
+                  and
+            return-nodes:x:@data.read/*
+      set-value:x:@.get-endpoint/*/data.connect/*/data.read/*/table
+         get-value:x:@.table
+      for-each:x:@.dates/*
+         unwrap:x:+/*/*
+         add:x:@.get-endpoint/*/.arguments
+            .
+               .:date
+         set-name:x:@.get-endpoint/*/.arguments/0/-
+            strings.concat
+               get-value:x:@.dp/#/*/name
+               .:.mt
+      for-each:x:@.dates/*
+         unwrap:x:+/*/*
+         add:x:@.get-endpoint/*/.arguments
+            .
+               .:date
+         set-name:x:@.get-endpoint/*/.arguments/0/-
+            strings.concat
+               get-value:x:@.dp/#/*/name
+               .:.lt
+      .file
+      set-value:x:@.file
+         strings.concat
+            .:/modules/fine-tune-hyperlambda/generator-eval/endpoints/
+            get-value:x:@.table
+            .:.get.hl
+      io.file.save:x:@.file
+         lambda2hyper:x:@.get-endpoint/*
+return
+   result:success

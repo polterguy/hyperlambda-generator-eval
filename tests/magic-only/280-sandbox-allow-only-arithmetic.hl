@@ -1,0 +1,26 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "code" holding Hyperlambda.
+ * It evaluates [code] in a sandbox that permits only adding numbers, multiplying numbers and returning a
+ * value. When the sandbox accepts the code, it returns [allowed] as true and the value the code returns
+ * under [result]. When the code uses anything else and the sandbox rejects it, it returns [allowed] as
+ * false.
+ */
+.arguments
+   code:string
+validators.mandatory:x:@.arguments/*/code
+hyper2lambda:x:@.arguments/*/code
+try
+   add:x:+/*/.lambda
+      get-nodes:x:@hyper2lambda/*
+   whitelist
+      vocabulary
+         math.add
+         math.multiply
+         return
+      .lambda
+   yield
+      allowed:bool:true
+      result:x:@whitelist
+.catch
+   yield
+      allowed:bool:false

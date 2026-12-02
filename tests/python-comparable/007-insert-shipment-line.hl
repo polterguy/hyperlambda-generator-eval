@@ -1,0 +1,28 @@
+/*
+ * Executable Hyperlambda file that takes three mandatory "long" arguments named "shipment_id", "product_id"
+ * and "batch_no" plus a "long" argument named "qty", validating that all three key arguments are supplied,
+ * then connects to the "generator_eval" database and inserts a new row into the "shipment_lines" table, returning all
+ * three key columns under [shipment_id], [product_id] and [batch_no].
+ */
+.arguments
+   shipment_id:long
+   product_id:long
+   batch_no:long
+   qty:long
+validators.mandatory:x:@.arguments/*/shipment_id
+validators.mandatory:x:@.arguments/*/product_id
+validators.mandatory:x:@.arguments/*/batch_no
+data.connect:generator_eval
+   add:x:./*/data.create/*/values
+      get-nodes:x:@.arguments/*/qty
+   data.create
+      table:shipment_lines
+      return-id:bool:false
+      values
+         shipment_id:x:@.arguments/*/shipment_id
+         product_id:x:@.arguments/*/product_id
+         batch_no:x:@.arguments/*/batch_no
+   yield
+      shipment_id:x:@.arguments/*/shipment_id
+      product_id:x:@.arguments/*/product_id
+      batch_no:x:@.arguments/*/batch_no

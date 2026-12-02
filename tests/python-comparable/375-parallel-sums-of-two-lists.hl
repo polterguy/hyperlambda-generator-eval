@@ -1,0 +1,42 @@
+/*
+ * Executable Hyperlambda file that takes two mandatory arguments named "a" and "b", each a list of
+ * integers. In two branches running in parallel, it sums [a] in one branch and [b] in the other. A branch
+ * cannot read anything outside itself, so each branch gets a copy of its list before the branches start.
+ * It waits for both, and returns the sum of [a] under [a], the sum of [b] under [b], and the sum of both
+ * under [total].
+ */
+.arguments
+   a:*
+   b:*
+validators.mandatory:x:@.arguments/*/a
+validators.mandatory:x:@.arguments/*/b
+.run
+   join
+      fork
+         .numbers
+         .sum:int:0
+         for-each:x:@.numbers/*
+            set-value:x:@.sum
+               math.add
+                  get-value:x:@.sum
+                  get-value:x:@.dp/#
+      fork
+         .numbers
+         .sum:int:0
+         for-each:x:@.numbers/*
+            set-value:x:@.sum
+               math.add
+                  get-value:x:@.sum
+                  get-value:x:@.dp/#
+add:x:@.run/*/join/0/*/.numbers
+   get-nodes:x:@.arguments/*/a/*
+add:x:@.run/*/join/1/*/.numbers
+   get-nodes:x:@.arguments/*/b/*
+eval:x:@.run
+math.add
+   get-value:x:@.run/*/join/0/*/.sum
+   get-value:x:@.run/*/join/1/*/.sum
+yield
+   a:x:@.run/*/join/0/*/.sum
+   b:x:@.run/*/join/1/*/.sum
+   total:x:@math.add

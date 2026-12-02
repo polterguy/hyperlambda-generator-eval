@@ -1,0 +1,14 @@
+/*
+ * Fetch the JSON array of photos from "https://jsonplaceholder.typicode.com/photos", where each photo has
+ * the fields "albumId", "id", "title" and "url", and return the number of photos whose "albumId" field
+ * equals 1 under [count].
+ */
+http.get:"https://jsonplaceholder.typicode.com/photos"
+   convert:true
+filter:x:@http.get/*/content/*
+   eq:x:@.dp/#/*/albumId
+      .:int:1
+   return:x:-
+get-count:x:@filter/*
+yield
+   count:x:@get-count

@@ -1,0 +1,18 @@
+/*
+ * Executable Hyperlambda file that takes a single "decimal" argument named "cap", connects to the "generator_eval"
+ * database, and returns under [count] the number of "purchase_orders" rows whose "total" column is less
+ * than or equal to "cap".
+ */
+.arguments
+   cap:decimal
+data.connect:generator_eval
+   data.read
+      table:purchase_orders
+      columns
+         count(*)
+            as:count
+      where
+         and
+            total.lte:x:@.arguments/*/cap
+   yield
+      count:x:@data.read/*/*/count

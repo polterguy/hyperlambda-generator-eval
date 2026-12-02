@@ -1,0 +1,18 @@
+/*
+ * Executable Hyperlambda file that takes a single string argument named "billingCountry", connects to the
+ * "chinook" database, and reads the "Invoice" table, returning under [total] the sum of the "Total" column
+ * across all rows whose "BillingCountry" column equals the argument.
+ */
+.arguments
+   billingCountry:string
+data.connect:chinook
+   data.read
+      table:Invoice
+      columns
+         sum(Total)
+            as:sum
+      where
+         and
+            BillingCountry.eq:x:@.arguments/*/billingCountry
+   yield
+      total:x:@data.read/*/*/sum

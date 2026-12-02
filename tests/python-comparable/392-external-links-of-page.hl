@@ -1,0 +1,28 @@
+/*
+ * Download the HTML page "https://crawler-test.com/links/page_with_external_links" and parse it. Return
+ * the [href] attribute of every link element whose [href] starts with "http://" or "https://" and does not
+ * start with "https://crawler-test.com", each address only once, in the order it first appears, as a list
+ * of plain values.
+ */
+http.get:"https://crawler-test.com/links/page_with_external_links"
+html2lambda:x:@http.get/*/content
+.result
+for-each:x:@html2lambda/**/a/*/\@href
+   if
+      and
+         or
+            strings.starts-with:x:@.dp/#
+               .:"http://"
+            strings.starts-with:x:@.dp/#
+               .:"https://"
+         not
+            strings.starts-with:x:@.dp/#
+               .:"https://crawler-test.com"
+         not-exists:x:@.result/*/={0}
+            :x:@.dp/#
+      .lambda
+         unwrap:x:+/*/*
+         add:x:@.result
+            .
+               .:x:@.dp/#
+return-nodes:x:@.result/*

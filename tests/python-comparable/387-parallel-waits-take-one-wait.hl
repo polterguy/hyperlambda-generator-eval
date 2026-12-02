@@ -1,0 +1,25 @@
+/*
+ * Run three branches in parallel, each waiting 500 milliseconds. Measure the time from before the branches
+ * start until all three are done, and return whether it took less than 1200 milliseconds as a boolean
+ * under [parallel].
+ */
+date.now
+join
+   fork
+      sleep:500
+   fork
+      sleep:500
+   fork
+      sleep:500
+.start
+set-value:x:@.start
+   get-value:x:@date.now
+date.now
+math.subtract
+   get-value:x:@date.now
+   get-value:x:@.start
+time.total-milliseconds:x:@math.subtract
+lt:x:@time.total-milliseconds
+   .:double:1200
+yield
+   parallel:x:@lt

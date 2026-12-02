@@ -1,0 +1,24 @@
+/*
+ * Executable Hyperlambda file that takes a mandatory "long" argument named "product_id" plus an optional
+ * "string" argument named "title" and an optional "decimal" argument named "price", validating that
+ * "product_id" is supplied before updating. It connects to the "generator_eval" database and updates only the columns
+ * actually supplied on the "products" row whose "product_id" matches, returning the number of affected
+ * records under [affected].
+ */
+.arguments
+   product_id:long
+   title:string
+   price:decimal
+validators.mandatory:x:@.arguments/*/product_id
+data.connect:generator_eval
+   add:x:./*/data.update/*/values
+      get-nodes:x:@.arguments/*/title
+      get-nodes:x:@.arguments/*/price
+   data.update
+      table:products
+      values
+      where
+         and
+            product_id.eq:x:@.arguments/*/product_id
+   yield
+      affected:x:@data.update

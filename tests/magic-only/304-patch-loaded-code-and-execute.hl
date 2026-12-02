@@ -1,0 +1,19 @@
+/*
+ * Executable Hyperlambda file that takes two mandatory "int" arguments named "number" and "factor". It
+ * loads the Hyperlambda file "/modules/fine-tune-hyperlambda/generator-eval/workdir/multiply.hl", which
+ * multiplies its argument [a] by 3 and returns the product, and parses it into nodes. It replaces the 3
+ * in the parsed code with [factor], sets the code's own [a] argument to [number], then evaluates the
+ * modified code, and returns its result as a plain value. The file itself is not changed.
+ */
+.arguments
+   number:int
+   factor:int
+validators.mandatory:x:@.arguments/*/number
+validators.mandatory:x:@.arguments/*/factor
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/multiply.hl
+hyper2lambda:x:-
+set-value:x:@hyper2lambda/*/math.multiply/1
+   get-value:x:@.arguments/*/factor
+set-value:x:@hyper2lambda/*/.arguments/*/a
+   get-value:x:@.arguments/*/number
+eval:x:@hyper2lambda

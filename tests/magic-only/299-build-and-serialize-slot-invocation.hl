@@ -1,0 +1,18 @@
+/*
+ * Executable Hyperlambda file that takes two mandatory "string" arguments named "slot" and "argument". It
+ * builds a node named after [slot] whose value is [argument], building it as a node and never by joining
+ * text, converts that node to Hyperlambda text, and returns the text as a plain value.
+ */
+.arguments
+   slot:string
+   argument:string
+validators.mandatory:x:@.arguments/*/slot
+validators.mandatory:x:@.arguments/*/argument
+.code
+   .
+set-name:x:@.code/*
+   get-value:x:@.arguments/*/slot
+set-value:x:@.code/*
+   get-value:x:@.arguments/*/argument
+lambda2hyper:x:@.code/*
+return:x:-

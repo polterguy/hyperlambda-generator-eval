@@ -1,0 +1,68 @@
+/*
+ * Hyperlambda snippet that reads every table in the "generator_eval" database, and for every table whose
+ * primary key is exactly one INTEGER column creates the HTTP POST endpoint
+ * "modules/fine-tune-hyperlambda/generator-eval/endpoints/" followed by the table name, whose folder
+ * already exists. Each endpoint requires the caller to be authenticated and in the "admin" role, takes one
+ * typed argument per column except the primary key, inserts a row with the arguments it is given, and
+ * returns the new row's id under [id]. Tables with any other primary key get no endpoint. The snippet
+ * returns [result] as "ok".
+ */
+data.connect:generator_eval
+   data.select:"SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
+   for-each:x:@data.select/*
+      .table
+      set-value:x:@.table
+         get-value:x:@.dp/#/*/name
+      data.select:"SELECT name, pk, upper(type) AS raw, CASE WHEN upper(type) LIKE '%INT%' THEN 'long' WHEN upper(type) LIKE '%CHAR%' OR upper(type) LIKE '%TEXT%' OR upper(type) LIKE '%CLOB%' THEN 'string' WHEN upper(type) LIKE '%REAL%' OR upper(type) LIKE '%FLOA%' OR upper(type) LIKE '%DOUB%' THEN 'double' WHEN upper(type) LIKE '%DATE%' OR upper(type) LIKE '%TIME%' THEN 'date' WHEN upper(type) LIKE '%BLOB%' THEN 'bytes' ELSE 'decimal' END AS type FROM pragma_table_info(@table) ORDER BY cid"
+         @table:x:@.table
+      .keys:int:0
+      .integer:bool:false
+      .endpoint
+         .arguments
+         auth.ticket.verify:admin
+         data.connect:generator_eval
+            add:x:./*/data.create/*/values
+               get-nodes:x:@.arguments/*
+            data.create
+               table
+               values
+            yield
+               id:x:@data.create
+      set-value:x:@.endpoint/*/data.connect/*/data.create/*/table
+         get-value:x:@.table
+      for-each:x:@data.select/*
+         if
+            eq:x:@.dp/#/*/pk
+               .:long:0
+            .lambda
+               unwrap:x:+/*/*
+               add:x:@.endpoint/*/.arguments
+                  .
+                     .:x:@.dp/#/*/type
+               set-name:x:@.endpoint/*/.arguments/0/-
+                  get-value:x:@.dp/#/*/name
+         else
+            math.increment:x:@.keys
+            if
+               eq:x:@.dp/#/*/raw
+                  .:INTEGER
+               .lambda
+                  set-value:x:@.integer
+                     .:bool:true
+      if
+         and
+            eq:x:@.keys
+               .:int:1
+            eq:x:@.integer
+               .:bool:true
+         .lambda
+            .file
+            set-value:x:@.file
+               strings.concat
+                  .:/modules/fine-tune-hyperlambda/generator-eval/endpoints/
+                  get-value:x:@.table
+                  .:.post.hl
+            io.file.save:x:@.file
+               lambda2hyper:x:@.endpoint/*
+return
+   result:ok

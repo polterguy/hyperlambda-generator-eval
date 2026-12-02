@@ -1,0 +1,19 @@
+/*
+ * Executable Hyperlambda file that takes an integer argument named "artistId" and a string argument named
+ * "name", connects to the "chinook" database, and updates the "Artist" table, setting the "Name" column to
+ * the "name" argument for the row whose "ArtistId" column equals the "artistId" argument, returning the
+ * number of updated rows under [affected].
+ */
+.arguments
+   artistId:int
+   name:string
+data.connect:chinook
+   data.update
+      table:Artist
+      values
+         Name:x:@.arguments/*/name
+      where
+         and
+            ArtistId.eq:x:@.arguments/*/artistId
+   yield
+      affected:x:@data.update

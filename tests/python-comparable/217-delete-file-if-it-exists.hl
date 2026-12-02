@@ -1,0 +1,18 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "filename", being the name
+ * of a file inside "/modules/fine-tune-hyperlambda/generator-eval/workdir/io/". It deletes the file if it
+ * exists, and returns whether the file exists afterwards as a boolean under [exists].
+ */
+.arguments
+   filename:string
+validators.mandatory:x:@.arguments/*/filename
+strings.concat
+   .:/modules/fine-tune-hyperlambda/generator-eval/workdir/io/
+   get-value:x:@.arguments/*/filename
+if
+   io.file.exists:x:@strings.concat
+   .lambda
+      io.file.delete:x:@strings.concat
+io.file.exists:x:@strings.concat
+yield
+   exists:x:@io.file.exists

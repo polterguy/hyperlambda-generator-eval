@@ -1,0 +1,17 @@
+/*
+ * Connect to the "generator_eval" database and append a row to the "audit_log" table with "happened" set to "2026-07-01
+ * 08:00:00", "actor" set to "system" and "action" set to "cleanup", then return the total number of rows in
+ * the table under [rows].
+ */
+data.connect:generator_eval
+   data.create
+      table:audit_log
+      values
+         happened:date:"2026-07-01T08:00:00.000"
+         actor:system
+         action:cleanup
+   .count
+   set-value:x:@.count
+      data.scalar:select count(*) from audit_log
+   yield
+      rows:x:@.count

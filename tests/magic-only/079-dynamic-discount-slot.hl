@@ -1,0 +1,20 @@
+/*
+ * Create a dynamic slot named "t5.discount" that takes two arguments, "price" and "percent", and returns
+ * the price reduced by that percentage. Invoke it with a price of 200 and a percent of 10, and return the
+ * result under [discounted].
+ */
+slots.create:t5.discount
+   math.multiply
+      get-value:x:@.arguments/*/price
+      math.subtract
+         .:int:100
+         get-value:x:@.arguments/*/percent
+   math.divide:x:@math.multiply
+      .:int:100
+   yield
+      discounted:x:@math.divide
+signal:t5.discount
+   price:double:200
+   percent:int:10
+yield
+   discounted:x:@signal/*/discounted

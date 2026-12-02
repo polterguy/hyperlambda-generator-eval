@@ -1,0 +1,8 @@
+/*
+ * Read the YAML file at "/modules/fine-tune-hyperlambda/generator-eval/workdir/config.yaml", which has the top-level keys "app_name", "currency" and
+ * "max_items", and return the value of the "currency" key under [currency].
+ */
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/config.yaml
+yaml2lambda:x:@io.file.load
+yield
+   currency:x:@yaml2lambda/*/currency

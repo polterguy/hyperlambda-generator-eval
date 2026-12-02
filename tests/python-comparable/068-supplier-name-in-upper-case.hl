@@ -1,0 +1,15 @@
+/*
+ * Connect to the "generator_eval" database, read the "name" column of the "suppliers" row whose "supplier_id" equals 4,
+ * and return the name converted to upper-case under [shout].
+ */
+data.connect:generator_eval
+   data.read
+      table:suppliers
+      columns
+         name
+      where
+         and
+            supplier_id.eq:int:4
+strings.to-upper:x:@data.connect/*/data.read/*/*/name
+yield
+   shout:x:@strings.to-upper

@@ -1,0 +1,19 @@
+
+/*
+ * Executable Hyperlambda file that converts a date into epoch time. It takes one mandatory
+ * argument date of type date. Returns the corresponding Unix timestamp, in whole seconds
+ * since the Unix epoch, as an integer.
+ * The result is returned as a plain value, not wrapped in an object.
+ */
+.arguments
+   date:date
+validators.mandatory:x:@.arguments/*/date
+math.subtract
+   get-value:x:@.arguments/*/date
+   .:date:"1970-01-01T00:00:00"
+time.total-milliseconds:x:@math.subtract
+math.divide:x:@time.total-milliseconds
+   .:double:1000
+convert:x:@math.divide
+   type:long
+return:x:@convert

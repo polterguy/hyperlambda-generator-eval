@@ -1,0 +1,23 @@
+
+/*
+ * Executable Hyperlambda file that takes two mandatory decimal arguments named part and
+ * total and returns part expressed as a percentage of total (part multiplied by 100 then
+ * divided by total); when total equals zero it returns the fixed value zero instead of
+ * performing the division.
+ * The result is returned as a plain value, not wrapped in an object.
+ */
+.arguments
+   part:decimal
+   total:decimal
+validators.mandatory:x:@.arguments/*/part
+validators.mandatory:x:@.arguments/*/total
+if
+   eq:x:@.arguments/*/total
+      .:decimal:0
+   .lambda
+      return:decimal:0
+math.multiply:x:@.arguments/*/part
+   .:decimal:100
+math.divide:x:@math.multiply
+   get-value:x:@.arguments/*/total
+return:x:@math.divide

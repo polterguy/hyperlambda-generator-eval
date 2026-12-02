@@ -1,0 +1,26 @@
+/*
+ * Executable Hyperlambda file that takes a single integer argument named "minAlbums", connects to the
+ * "chinook" database, and reads the "Album" table, returning one entry per distinct "ArtistId" value that
+ * has at least "minAlbums" albums, each entry holding the "ArtistId" and the number of that artist's albums
+ * under [albums], ordered by [albums] descending.
+ */
+.arguments
+   minAlbums:long
+data.connect:chinook
+   data.read
+      table:Album
+      columns
+         ArtistId
+         count(*)
+            as:albums
+      group
+         ArtistId
+      order:albums
+         direction:desc
+      limit:int:-1
+   filter:x:@data.read/*
+      mte
+         get-value:x:@.dp/#/*/albums
+         get-value:x:@.arguments/*/minAlbums
+      return:x:@mte
+   return-nodes:x:@filter/*

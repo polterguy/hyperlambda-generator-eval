@@ -1,0 +1,19 @@
+/*
+ * Fetch the JSON array of posts from "https://jsonplaceholder.typicode.com/posts", where each post has a
+ * "title" field, and return the integer average of the character lengths of the post titles under
+ * [avg_title_length].
+ */
+http.get:"https://jsonplaceholder.typicode.com/posts"
+   convert:true
+.sum:int:0
+for-each:x:@http.get/*/content/*
+   set-value:x:@.sum
+      math.add
+         get-value:x:@.sum
+         strings.length:x:@.dp/#/*/title
+get-count:x:@http.get/*/content/*
+math.divide
+   get-value:x:@.sum
+   get-value:x:@get-count
+yield
+   avg_title_length:x:@math.divide

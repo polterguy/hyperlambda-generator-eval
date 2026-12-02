@@ -1,0 +1,17 @@
+/*
+ * Run three branches in parallel, uppercasing "alpha", "beta" and "gamma" in one branch each, wait for all
+ * of them to finish, and return the three uppercased words in branch order as a list of plain values.
+ */
+join
+   fork
+      strings.to-upper:alpha
+   fork
+      strings.to-upper:beta
+   fork
+      strings.to-upper:gamma
+for-each:x:@join/*/*/strings.to-upper
+   unwrap:x:+/*/*
+   add:x:../*/return-nodes
+      .
+         .:x:@.dp/#
+return-nodes

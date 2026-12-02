@@ -1,0 +1,9 @@
+/*
+ * Executable Hyperlambda file that returns whether the authenticated caller belongs to the role "root" as
+ * a boolean under [root], and whether it belongs to the role "guest" as a boolean under [guest].
+ */
+auth.ticket.in-role:root
+auth.ticket.in-role:guest
+yield
+   root:x:@auth.ticket.in-role/@auth.ticket.in-role
+   guest:x:@auth.ticket.in-role

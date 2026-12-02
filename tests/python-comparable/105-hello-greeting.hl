@@ -1,0 +1,15 @@
+
+/*
+ * Executable Hyperlambda file that takes one mandatory string argument named name and
+ * returns the single string formed by the literal "Hello, " followed by the supplied name
+ * followed by the literal "!" (for example, name "Sam" yields "Hello, Sam!").
+ * The result is returned as a plain value, not wrapped in an object.
+ */
+.arguments
+   name:string
+validators.mandatory:x:@.arguments/*/name
+strings.concat
+   .:"Hello, "
+   get-value:x:@.arguments/*/name
+   .:!
+return:x:@strings.concat

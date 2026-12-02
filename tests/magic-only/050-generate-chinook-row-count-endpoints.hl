@@ -1,0 +1,30 @@
+/*
+ * Hyperlambda snippet that reads the names of all tables in the "chinook" database and loops through them,
+ * dynamically creating one GET HTTP endpoint per table that returns nothing but the number of rows in that
+ * table under [count], saving a GET endpoint named after each table in folder "/modules/fine-tune-hyperlambda/generator-eval/endpoints/". The snippet returns a
+ * success result.
+ */
+data.connect:chinook
+   data.select:"SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
+   for-each:x:@data.select/*
+      .get-endpoint
+         .arguments
+         data.connect:chinook
+            data.scalar
+            yield
+               count:x:@data.scalar
+      set-value:x:@.get-endpoint/*/data.connect/*/data.scalar
+         strings.concat
+            .:"SELECT count(*) FROM ["
+            get-value:x:@.dp/#/*/name
+            .:"]"
+      .file
+      set-value:x:@.file
+         strings.concat
+            .:/modules/fine-tune-hyperlambda/generator-eval/endpoints/
+            get-value:x:@.dp/#/*/name
+            .:.get.hl
+      io.file.save:x:@.file
+         lambda2hyper:x:@.get-endpoint/*
+return
+   result:success

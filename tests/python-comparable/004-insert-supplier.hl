@@ -1,0 +1,22 @@
+/*
+ * Executable Hyperlambda file that takes a "string" argument named "name", a "string" argument named
+ * "country" and a "double" argument named "rating", validating that all three are supplied, then connects
+ * to the "generator_eval" database and inserts a new row into the "suppliers" table with those values, returning the
+ * inserted primary key under [supplier_id].
+ */
+.arguments
+   name:string
+   country:string
+   rating:double
+validators.mandatory:x:@.arguments/*/name
+validators.mandatory:x:@.arguments/*/country
+validators.mandatory:x:@.arguments/*/rating
+data.connect:generator_eval
+   data.create
+      table:suppliers
+      values
+         name:x:@.arguments/*/name
+         country:x:@.arguments/*/country
+         rating:x:@.arguments/*/rating
+   yield
+      supplier_id:x:@data.create

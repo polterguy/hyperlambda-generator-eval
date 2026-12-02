@@ -1,0 +1,9 @@
+/*
+ * Fetch the HTML page "https://books.toscrape.com/catalogue/page-2.html" and return, under [count], how
+ * many books are listed on that page (one "article" element per book).
+ */
+http.get:"https://books.toscrape.com/catalogue/page-2.html"
+html2lambda:x:-/*/content
+get-count:x:@html2lambda/**/article
+yield
+   count:x:@get-count

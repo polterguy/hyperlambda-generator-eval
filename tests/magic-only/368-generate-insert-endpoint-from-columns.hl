@@ -1,0 +1,50 @@
+/*
+ * Hyperlambda snippet that reads the columns of the "products" table in the "generator_eval" database
+ * and creates the HTTP POST endpoint "modules/fine-tune-hyperlambda/generator-eval/endpoints/products",
+ * whose folder already exists. The endpoint takes one typed argument per column except the primary key,
+ * validates that every argument for a column declared NOT NULL is given, inserts a row with the arguments
+ * it is given, and returns the new row's id under [id]. The snippet returns [result] as "ok".
+ */
+.endpoint
+   .arguments
+   data.connect:generator_eval
+      add:x:./*/data.create/*/values
+         get-nodes:x:@.arguments/*
+      data.create
+         table:products
+         values
+      yield
+         id:x:@data.create
+data.connect:generator_eval
+   data.select:"SELECT name, pk, [notnull] AS required, CASE WHEN upper(type) LIKE '%INT%' THEN 'long' WHEN upper(type) LIKE '%CHAR%' OR upper(type) LIKE '%TEXT%' OR upper(type) LIKE '%CLOB%' THEN 'string' WHEN upper(type) LIKE '%REAL%' OR upper(type) LIKE '%FLOA%' OR upper(type) LIKE '%DOUB%' THEN 'double' WHEN upper(type) LIKE '%DATE%' OR upper(type) LIKE '%TIME%' THEN 'date' WHEN upper(type) LIKE '%BLOB%' THEN 'bytes' ELSE 'decimal' END AS type FROM pragma_table_info('products') ORDER BY cid"
+   for-each:x:@data.select/*
+      if
+         eq:x:@.dp/#/*/pk
+            .:long:0
+         .lambda
+            unwrap:x:+/*/*
+            add:x:@.endpoint/*/.arguments
+               .
+                  .:x:@.dp/#/*/type
+            set-name:x:@.endpoint/*/.arguments/0/-
+               get-value:x:@.dp/#/*/name
+            if
+               eq:x:@.dp/#/*/required
+                  .:long:1
+               .lambda
+                  .x
+                  set-value:x:@.x
+                     strings.concat
+                        .:@.arguments/*/
+                        get-value:x:@.dp/#/*/name
+                  .validator
+                     validators.mandatory
+                  set-x:x:@.validator/*/validators.mandatory
+                     convert:x:@.x
+                        type:x
+                  insert-before:x:@.endpoint/*/data.connect
+                     get-nodes:x:@.validator/*
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/endpoints/products.post.hl
+   lambda2hyper:x:@.endpoint/*
+return
+   result:ok

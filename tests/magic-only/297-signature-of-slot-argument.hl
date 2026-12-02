@@ -1,0 +1,23 @@
+/*
+ * Executable Hyperlambda file that takes two mandatory "string" arguments named "slot" and "argument". It
+ * looks up the declared signature of the slot named [slot], and returns the declared type of that slot's
+ * argument named [argument] under [type], and whether that argument is required as a boolean under
+ * [required].
+ */
+.arguments
+   slot:string
+   argument:string
+validators.mandatory:x:@.arguments/*/slot
+validators.mandatory:x:@.arguments/*/argument
+slot.signature:x:@.arguments/*/slot
+.type
+set-value:x:@.type
+   get-value:x:@slot.signature/*/children/*/{0}/*/type
+      :x:@.arguments/*/argument
+.required
+set-value:x:@.required
+   get-value:x:@slot.signature/*/children/*/{0}/*/required
+      :x:@.arguments/*/argument
+yield
+   type:x:@.type
+   required:x:@.required

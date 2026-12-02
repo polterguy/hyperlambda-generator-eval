@@ -1,0 +1,34 @@
+/*
+ * Executable Hyperlambda file that takes a mandatory "string" argument named "message" and an optional
+ * "string" argument named "tampered". It creates an RSA key pair with a strength of 1024 bits and signs
+ * [message] with the private key using RSA signing. It then verifies the signature with the public key
+ * against [tampered] when it is supplied, and against [message] otherwise. Verifying an invalid signature
+ * throws, so it returns [valid] as true when the verification succeeds, and as false when it throws.
+ */
+.arguments
+   message:string
+   tampered:string
+validators.mandatory:x:@.arguments/*/message
+crypto.rsa.create-key
+   strength:1024
+crypto.rsa.sign:x:@.arguments/*/message
+   private-key:x:@crypto.rsa.create-key/*/private
+.checked
+set-value:x:@.checked
+   get-value:x:@.arguments/*/message
+if
+   and
+      exists:x:@.arguments/*/tampered
+      not-null:x:@.arguments/*/tampered
+   .lambda
+      set-value:x:@.checked
+         get-value:x:@.arguments/*/tampered
+try
+   crypto.rsa.verify:x:@.checked
+      signature:x:@crypto.rsa.sign
+      public-key:x:@crypto.rsa.create-key/*/public
+   return
+      valid:bool:true
+.catch
+   return
+      valid:bool:false

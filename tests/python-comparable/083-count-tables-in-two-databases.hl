@@ -1,0 +1,18 @@
+/*
+ * Connect to the "chinook" database and count its tables, then connect to the "generator_eval" database and count its
+ * tables, excluding tables with names starting with "sqlite_" in both, and return the two counts under
+ * [chinook] and [generator_eval].
+ */
+.chinook
+.generator_eval
+data.connect:chinook
+   data.scalar:"SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'"
+   set-value:x:@.chinook
+      get-value:x:@data.scalar
+data.connect:generator_eval
+   data.scalar:"SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'"
+   set-value:x:@.generator_eval
+      get-value:x:@data.scalar
+yield
+   chinook:x:@.chinook
+   generator_eval:x:@.generator_eval

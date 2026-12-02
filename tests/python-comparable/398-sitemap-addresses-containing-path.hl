@@ -1,0 +1,21 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "path". It downloads the
+ * XML sitemap "https://crawler-test.com/test_sitemap.xml", parses it, and returns the page addresses in its
+ * [loc] elements that contain [path], in order, as a list of plain values.
+ */
+.arguments
+   path:string
+validators.mandatory:x:@.arguments/*/path
+http.get:"https://crawler-test.com/test_sitemap.xml"
+xml2lambda:x:@http.get/*/content
+.result
+for-each:x:@xml2lambda/*/urlset/*/url/*/loc/*/\#text
+   if
+      strings.contains:x:@.dp/#
+         get-value:x:@.arguments/*/path
+      .lambda
+         unwrap:x:+/*/*
+         add:x:@.result
+            .
+               .:x:@.dp/#
+return-nodes:x:@.result/*

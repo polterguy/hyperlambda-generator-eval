@@ -1,0 +1,9 @@
+/*
+ * Convert the HTML "<html><body><h1>Invoice 42</h1><p>Total due 99 EUR</p></body></html>" to a PDF
+ * document, then extract the text from that PDF, and return the extracted text as a plain value, not
+ * wrapped in an object.
+ */
+.html:"<html><body><h1>Invoice 42</h1><p>Total due 99 EUR</p></body></html>"
+html2pdf:x:@.html
+pdf2text:x:-
+return:x:-

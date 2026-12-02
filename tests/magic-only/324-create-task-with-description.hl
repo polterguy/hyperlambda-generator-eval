@@ -1,0 +1,19 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "id". It creates a stored
+ * task with [id] as its id, the description "Nightly cleanup", and a body that writes the informational
+ * log entry "cleanup". It reads the task back, deletes it, and returns the description it read under
+ * [description], and how many tasks with exactly [id] as their id exist after deleting under [remaining].
+ */
+.arguments
+   id:string
+validators.mandatory:x:@.arguments/*/id
+tasks.create:x:@.arguments/*/id
+   description:Nightly cleanup
+   .lambda
+      log.info:cleanup
+tasks.get:x:@.arguments/*/id
+tasks.delete:x:@.arguments/*/id
+tasks.count:x:@.arguments/*/id
+yield
+   description:x:@tasks.get/*/description
+   remaining:x:@tasks.count

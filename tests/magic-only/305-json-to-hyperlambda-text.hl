@@ -1,0 +1,11 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "json" holding a JSON
+ * object. It converts [json] to nodes, converts those nodes to Hyperlambda text, and returns the text as a
+ * plain value.
+ */
+.arguments
+   json:string
+validators.mandatory:x:@.arguments/*/json
+json2lambda:x:@.arguments/*/json
+lambda2hyper:x:@json2lambda/*
+return:x:-

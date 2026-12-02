@@ -1,0 +1,8 @@
+/*
+ * Connect to the "chinook" database, look the "Track" table up in the schema catalog, and return one record
+ * holding the field [sql] with the complete create statement for the table exactly as the database stores
+ * it.
+ */
+data.connect:chinook
+   data.select:"SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'Track'"
+   return-nodes:x:@data.select/*

@@ -1,0 +1,11 @@
+/*
+ * Load the file "/modules/fine-tune-hyperlambda/generator-eval/workdir/staff.csv", compute the SHA-256 hash of its exact contents as a lowercase
+ * hexadecimal string, save that hash text to the file "/modules/fine-tune-hyperlambda/generator-eval/workdir/staff.sha256", and return the hash under
+ * [digest].
+ */
+crypto.hash.sha256
+   filename:/modules/fine-tune-hyperlambda/generator-eval/workdir/staff.csv
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/staff.sha256
+   get-value:x:@crypto.hash.sha256
+yield
+   digest:x:@crypto.hash.sha256

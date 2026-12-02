@@ -1,0 +1,26 @@
+/*
+ * Create three stored tasks with the ids "eval-list-a", "eval-list-b" and "eval-list-c", each with a body
+ * that writes the informational log entry "listed". List the stored tasks whose ids start with
+ * "eval-list-", delete the three tasks again, and return the ids that were listed as a list of plain
+ * values.
+ */
+tasks.create:eval-list-a
+   .lambda
+      log.info:listed
+tasks.create:eval-list-b
+   .lambda
+      log.info:listed
+tasks.create:eval-list-c
+   .lambda
+      log.info:listed
+tasks.list:eval-list-
+.result
+for-each:x:@tasks.list/*
+   unwrap:x:+/*/*
+   add:x:@.result
+      .
+         .:x:@.dp/#/*/id
+tasks.delete:eval-list-a
+tasks.delete:eval-list-b
+tasks.delete:eval-list-c
+return-nodes:x:@.result/*

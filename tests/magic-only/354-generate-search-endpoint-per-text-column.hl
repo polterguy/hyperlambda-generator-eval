@@ -1,0 +1,35 @@
+/*
+ * Hyperlambda snippet that reads the columns of the "suppliers" table in the "generator_eval" database,
+ * and for every column whose declared type is TEXT creates the HTTP GET endpoint
+ * "modules/fine-tune-hyperlambda/generator-eval/endpoints/suppliers-distinct-" followed by the column
+ * name, whose folder already exists. Each endpoint takes no arguments and returns the distinct values of
+ * its column, sorted alphabetically, as a list of plain values. The snippet returns [result] as "ok".
+ */
+data.connect:generator_eval
+   data.select:"SELECT name FROM pragma_table_info('suppliers') WHERE upper(type) = 'TEXT'"
+   for-each:x:@data.select/*
+      .endpoint
+         data.connect:generator_eval
+            data.select
+            .result
+            for-each:x:@data.select/*
+               unwrap:x:+/*/*
+               add:x:@.result
+                  .
+                     .:x:@.dp/#/*/value
+            return-nodes:x:@.result/*
+      set-value:x:@.endpoint/*/data.connect/*/data.select
+         strings.concat
+            .:"SELECT DISTINCT "
+            get-value:x:@.dp/#/*/name
+            .:" AS value FROM suppliers ORDER BY 1"
+      .file
+      set-value:x:@.file
+         strings.concat
+            .:/modules/fine-tune-hyperlambda/generator-eval/endpoints/suppliers-distinct-
+            get-value:x:@.dp/#/*/name
+            .:.get.hl
+      io.file.save:x:@.file
+         lambda2hyper:x:@.endpoint/*
+return
+   result:ok

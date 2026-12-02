@@ -1,0 +1,18 @@
+/*
+ * Executable Hyperlambda file that takes a single "decimal" argument named "price", connects to the
+ * "chinook" database, and returns under [count] the number of "Track" rows whose "UnitPrice" column equals
+ * the argument exactly.
+ */
+.arguments
+   price:decimal
+data.connect:chinook
+   data.read
+      table:Track
+      columns
+         COUNT(*)
+            as:count
+      where
+         and
+            UnitPrice.eq:x:@.arguments/*/price
+   yield
+      count:x:@data.read/*/*/count

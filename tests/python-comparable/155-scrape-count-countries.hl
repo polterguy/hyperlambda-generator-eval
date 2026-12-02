@@ -1,0 +1,11 @@
+/*
+ * Fetch the HTML page "https://www.scrapethissite.com/pages/simple/" and return, under [count], the number
+ * of countries on the page, where each country has an "h3" heading with the CSS class "country-name".
+ */
+http.get:"https://www.scrapethissite.com/pages/simple/"
+html2lambda:x:-/*/content
+.count:int:0
+set-value:x:@.count
+   get-count:x:"@html2lambda/**/h3/*/\\@class/=country-name/."
+yield
+   count:x:@.count

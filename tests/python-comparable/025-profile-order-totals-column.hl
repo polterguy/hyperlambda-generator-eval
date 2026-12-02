@@ -1,0 +1,9 @@
+/*
+ * Connect to the "generator_eval" database and return a single record profiling the "total" column of the
+ * "purchase_orders" table, holding the total number of rows under [count], the number of rows where the
+ * column is null under [null-count], the number of distinct non-null values under [distinct], and the
+ * smallest and largest values under [min] and [max].
+ */
+data.connect:generator_eval
+   data.select:"SELECT count(*) AS [count], sum(CASE WHEN total IS NULL THEN 1 ELSE 0 END) AS [null-count], count(DISTINCT total) AS [distinct], min(total) AS [min], max(total) AS [max] FROM purchase_orders"
+   return-nodes:x:@data.select/*/*

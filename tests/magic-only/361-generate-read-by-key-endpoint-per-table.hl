@@ -1,0 +1,46 @@
+/*
+ * Hyperlambda snippet that reads every table in the "generator_eval" database, and for every table whose
+ * primary key is exactly one column creates the HTTP GET endpoint
+ * "modules/fine-tune-hyperlambda/generator-eval/endpoints/" followed by the table name and "-page", whose
+ * folder already exists. Each endpoint takes two optional "long" arguments named "limit", defaulting to
+ * 10, and "offset", defaulting to 0, and returns [limit] rows of its table with all columns, skipping the
+ * first [offset] rows, ordered by the primary key. The snippet returns [result] as "ok".
+ */
+data.connect:generator_eval
+   data.select:"SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
+   for-each:x:@data.select/*
+      data.select:"SELECT name FROM pragma_table_info(@table) WHERE pk > 0"
+         @table:x:@.dp/#/*/name
+      if
+         eq
+            get-count:x:@data.select/*
+            .:int:1
+         .lambda
+            .endpoint
+               .arguments
+                  limit:long
+                  offset:long
+               validators.default:x:@.arguments
+                  limit:long:10
+                  offset:long:0
+               data.connect:generator_eval
+                  data.read
+                     table
+                     limit:x:@.arguments/*/limit
+                     offset:x:@.arguments/*/offset
+                     order
+                  return-nodes:x:@data.read/*
+            set-value:x:@.endpoint/*/data.connect/*/data.read/*/table
+               get-value:x:@.dp/#/*/name
+            set-value:x:@.endpoint/*/data.connect/*/data.read/*/order
+               get-value:x:@data.select/0/*/name
+            .file
+            set-value:x:@.file
+               strings.concat
+                  .:/modules/fine-tune-hyperlambda/generator-eval/endpoints/
+                  get-value:x:@.dp/#/*/name
+                  .:-page.get.hl
+            io.file.save:x:@.file
+               lambda2hyper:x:@.endpoint/*
+return
+   result:ok

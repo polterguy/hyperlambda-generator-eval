@@ -1,0 +1,36 @@
+/*
+ * Fetch the HTML page "https://quotes.toscrape.com/". Each quote is a "div" element with the CSS class
+ * "quote"; its author is the text of the "small" element with the CSS class "author", and its text is the
+ * text of the "span" element with the CSS class "text". Build an XML document whose single root element is
+ * named "quotes" and which contains one "quote" child element per quote, each "quote" element having an
+ * "author" child element and a "text" child element. Serialize that XML, write it to the file
+ * "/modules/fine-tune-hyperlambda/generator-eval/workdir/quotes.xml", and return the number of quotes written under [count].
+ */
+http.get:"https://quotes.toscrape.com/"
+html2lambda:x:@http.get/*/content
+.dom
+   quotes
+for-each:x:"@html2lambda/**/div/*/\\@class/=quote/."
+   .author
+   set-value:x:@.author
+      strings.join:x:"@.dp/#/**/small/*/\\@class/=author/[0,1]/./**/#text"
+         .:" "
+   .text
+   set-value:x:@.text
+      strings.join:x:"@.dp/#/**/span/*/\\@class/=text/[0,1]/./**/#text"
+         .:" "
+   unwrap:x:+/*/*/**
+   add:x:@.dom/*/quotes
+      .
+         quote
+            author
+               #text:x:@.author
+            text
+               #text:x:@.text
+lambda2xml:x:@.dom/*
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/quotes.xml
+   get-value:x:@lambda2xml
+get-count:x:@.dom/*/quotes/*
+unwrap:x:+/*
+yield
+   count:x:@get-count

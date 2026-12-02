@@ -1,0 +1,9 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "json", converts it from
+ * JSON to YAML, and returns the YAML as a plain value, not wrapped in an object.
+ */
+.arguments
+   json:string
+validators.mandatory:x:@.arguments/*/json
+json2yaml:x:@.arguments/*/json
+return:x:-

@@ -1,0 +1,53 @@
+/*
+ * Read the JSON file at "/modules/fine-tune-hyperlambda/generator-eval/workdir/readings.json", an array of objects with "sensor", "value" and "unit"
+ * properties, and return one entry per distinct sensor, each holding the sensor name under "probe" and the
+ * numeric average of its "value" properties under "avg_c", sorted ascending by "probe".
+ */
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/readings.json
+json2lambda:x:@io.file.load
+.probes
+for-each:x:@json2lambda/*
+   if
+      not
+         exists:x:"@.probes/*/*/probe/\"={@.dp/#/*/sensor}\""
+      .lambda
+         unwrap:x:+/*/*/*
+         add:x:@.probes
+            .
+               .
+                  probe:x:@.dp/#/*/sensor
+                  sum:decimal:0
+                  count:int:0
+   set-value:x:"@.probes/*/*/probe/\"={@.dp/#/*/sensor}\"/./*/sum"
+      math.add
+         get-value:x:"@.probes/*/*/probe/\"={@.dp/#/*/sensor}\"/./*/sum"
+         convert:x:@.dp/#/*/value
+            type:decimal
+   math.increment:x:"@.probes/*/*/probe/\"={@.dp/#/*/sensor}\"/./*/count"
+for-each:x:@.probes/*
+   add:x:@.dp/#
+      .
+         avg_c
+   set-value:x:@.dp/#/*/avg_c
+      math.divide
+         get-value:x:@.dp/#/*/sum
+         get-value:x:@.dp/#/*/count
+   remove-nodes:x:@.dp/#/*/sum
+   remove-nodes:x:@.dp/#/*/count
+sort:x:@.probes/*
+   if
+      lt:x:@.lhs/#/*/probe
+         get-value:x:@.rhs/#/*/probe
+      .lambda
+         set-value:x:@.result
+            .:int:-1
+   else-if
+      mt:x:@.lhs/#/*/probe
+         get-value:x:@.rhs/#/*/probe
+      .lambda
+         set-value:x:@.result
+            .:int:1
+   else
+      set-value:x:@.result
+         .:int:0
+return-nodes:x:@sort/*

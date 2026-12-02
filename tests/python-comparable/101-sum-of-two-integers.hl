@@ -1,0 +1,15 @@
+
+/*
+ * Executable Hyperlambda file that takes two mandatory integer arguments named x and y, and
+ * returns their arithmetic sum as a single number.
+ * The result is returned as a plain value, not wrapped in an object.
+ */
+.arguments
+   x:int
+   y:int
+validators.mandatory:x:@.arguments/*/x
+validators.mandatory:x:@.arguments/*/y
+math.add
+   get-value:x:@.arguments/*/x
+   get-value:x:@.arguments/*/y
+return:x:@math.add

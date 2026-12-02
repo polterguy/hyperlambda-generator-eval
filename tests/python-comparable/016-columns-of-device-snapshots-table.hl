@@ -1,0 +1,10 @@
+/*
+ * Executable Hyperlambda file that takes no arguments beyond none, reading the table definition for the
+ * "device_snapshots" table from the "generator_eval" database, and returning one record per column in the table, each
+ * record holding the fields [cid], [name], [type], [notnull], [dflt_value] and [pk] exactly as the database
+ * reports them.
+ */
+.arguments
+data.connect:generator_eval
+   data.select:"PRAGMA table_info('device_snapshots')"
+   return-nodes:x:@data.select/*

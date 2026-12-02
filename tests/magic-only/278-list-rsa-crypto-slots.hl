@@ -1,0 +1,5 @@
+/*
+ * Return the names of all slots whose names start with "crypto.rsa." as a list of plain values.
+ */
+vocabulary:crypto.rsa.
+return-nodes:x:-/*

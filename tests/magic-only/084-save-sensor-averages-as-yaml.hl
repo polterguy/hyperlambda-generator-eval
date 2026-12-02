@@ -1,0 +1,40 @@
+/*
+ * Read the JSON file at "/modules/fine-tune-hyperlambda/generator-eval/workdir/readings.json", an array of objects with "sensor", "value" and "unit"
+ * properties, compute the numeric average of "value" per distinct sensor, save the per-sensor averages as
+ * YAML to "/modules/fine-tune-hyperlambda/generator-eval/workdir/averages.yaml", and return the number of distinct sensors under [sensors].
+ */
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/readings.json
+json2lambda:x:-
+.groups
+for-each:x:@json2lambda/*
+   if
+      exists:x:"@.groups/*/*/sensor/\"={@.dp/#/*/sensor}\"/."
+      .lambda
+         set-value:x:"@.groups/*/*/sensor/\"={@.dp/#/*/sensor}\"/./*/sum"
+            math.add
+               get-value:x:"@.groups/*/*/sensor/\"={@.dp/#/*/sensor}\"/./*/sum"
+               get-value:x:@.dp/#/*/value
+         math.increment:x:"@.groups/*/*/sensor/\"={@.dp/#/*/sensor}\"/./*/count"
+   else
+      unwrap:x:+/*/*/*
+      add:x:@.groups
+         .
+            .
+               sensor:x:@.dp/#/*/sensor
+               sum:x:@.dp/#/*/value
+               count:int:1
+for-each:x:@.groups/*
+   add:x:@.dp/#
+      .
+         average
+   set-value:x:@.dp/#/*/average
+      math.divide
+         get-value:x:@.dp/#/*/sum
+         get-value:x:@.dp/#/*/count
+   remove-nodes:x:@.dp/#/*/sum
+   remove-nodes:x:@.dp/#/*/count
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/averages.yaml
+   lambda2yaml:x:@.groups/*
+get-count:x:@.groups/*
+yield
+   sensors:x:@get-count

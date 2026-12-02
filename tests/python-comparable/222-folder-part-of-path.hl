@@ -1,0 +1,9 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "path", being the path of a
+ * file, and returns the folder part of that path as a plain value, not wrapped in an object.
+ */
+.arguments
+   path:string
+validators.mandatory:x:@.arguments/*/path
+io.path.get-folder:x:@.arguments/*/path
+return:x:-

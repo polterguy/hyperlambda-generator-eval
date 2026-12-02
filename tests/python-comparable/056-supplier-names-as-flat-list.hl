@@ -1,0 +1,10 @@
+/*
+ * Connect to the "generator_eval" database and return the "name" values of all rows in the "suppliers" table as a flat
+ * array of plain strings - not objects - sorted alphabetically.
+ */
+data.connect:generator_eval
+   data.select:select name from suppliers order by name
+   map:x:@data.select/*
+      yield
+         .:x:@.dp/#/*/name
+   return-nodes:x:@map/*

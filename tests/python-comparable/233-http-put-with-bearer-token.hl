@@ -1,0 +1,21 @@
+/*
+ * Executable Hyperlambda file that takes two mandatory "string" arguments named "token" and "name". It
+ * sends an HTTP PUT request to "http://localhost:5000/magic/modules/fine-tune-hyperlambda/generator-
+ * eval/fixtures/echo" with a JSON payload holding [name], authorizing the request with [token] as a bearer
+ * token, and returns the "Authorization" header the endpoint echoes back as [authorization]. The endpoint
+ * at "http://localhost:5000/magic/modules/fine-tune-hyperlambda/generator-eval/fixtures/echo" echoes the
+ * request back as JSON, with the HTTP verb under [verb], every argument it received under [body], and the
+ * received "Authorization" and "X-Echo" headers under [authorization] and [x-echo].
+ */
+.arguments
+   token:string
+   name:string
+validators.mandatory:x:@.arguments/*/token
+validators.mandatory:x:@.arguments/*/name
+http.put:"http://localhost:5000/magic/modules/fine-tune-hyperlambda/generator-eval/fixtures/echo"
+   convert:true
+   token:x:@.arguments/*/token
+   payload
+      name:x:@.arguments/*/name
+yield
+   authorization:x:@http.put/*/content/*/authorization

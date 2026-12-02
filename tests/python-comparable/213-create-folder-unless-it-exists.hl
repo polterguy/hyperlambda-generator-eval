@@ -1,0 +1,20 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "name". It creates the
+ * folder "/modules/fine-tune-hyperlambda/generator-eval/workdir/io/{name}/" unless it already exists, and
+ * returns whether the folder exists afterwards as a boolean under [exists].
+ */
+.arguments
+   name:string
+validators.mandatory:x:@.arguments/*/name
+strings.concat
+   .:/modules/fine-tune-hyperlambda/generator-eval/workdir/io/
+   get-value:x:@.arguments/*/name
+   .:/
+if
+   not
+      io.folder.exists:x:@strings.concat
+   .lambda
+      io.folder.create:x:@strings.concat
+io.folder.exists:x:@strings.concat
+yield
+   exists:x:@io.folder.exists

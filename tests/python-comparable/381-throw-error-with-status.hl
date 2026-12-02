@@ -1,0 +1,18 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "message". It throws an
+ * error with [message] as its message, visible to the caller, with the HTTP status 418, catches it, and
+ * returns the caught error's message under [message], its HTTP status under [status], and whether it was
+ * visible to the caller as a boolean under [public].
+ */
+.arguments
+   message:string
+validators.mandatory:x:@.arguments/*/message
+try
+   throw:x:@.arguments/*/message
+      public:bool:true
+      status:int:418
+.catch
+   yield
+      message:x:@.arguments/*/message
+      status:x:@.arguments/*/status
+      public:x:@.arguments/*/public

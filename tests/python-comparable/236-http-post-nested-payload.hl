@@ -1,0 +1,26 @@
+/*
+ * Send an HTTP POST request to "http://localhost:5000/magic/modules/fine-tune-hyperlambda/generator-
+ * eval/fixtures/echo" with a JSON payload having a [customer] object with [name] set to "Ada", and an
+ * [items] array of two objects, the first with [sku] "A-1" and [qty] 2, and the second with [sku] "B-7"
+ * and [qty] 1. Return the customer name the endpoint echoes back under [body] as [customer], and how many
+ * items it echoes back as [items]. The endpoint at "http://localhost:5000/magic/modules/fine-tune-
+ * hyperlambda/generator-eval/fixtures/echo" echoes the request back as JSON, with the HTTP verb under
+ * [verb], every argument it received under [body], and the received "Authorization" and "X-Echo" headers
+ * under [authorization] and [x-echo].
+ */
+http.post:"http://localhost:5000/magic/modules/fine-tune-hyperlambda/generator-eval/fixtures/echo"
+   convert:true
+   payload
+      customer
+         name:Ada
+      items
+         .
+            sku:A-1
+            qty:int:2
+         .
+            sku:B-7
+            qty:int:1
+get-count:x:@http.post/*/content/*/body/*/items/*
+yield
+   customer:x:@http.post/*/content/*/body/*/customer/*/name
+   items:x:@get-count

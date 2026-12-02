@@ -1,0 +1,10 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "date" argument named "when", and returns it
+ * formatted as "dd.MM.yyyy" as a plain value, not wrapped in an object.
+ */
+.arguments
+   when:date
+validators.mandatory:x:@.arguments/*/when
+date.format:x:@.arguments/*/when
+   format:dd.MM.yyyy
+return:x:-

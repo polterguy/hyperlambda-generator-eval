@@ -1,0 +1,200 @@
+/*
+ * Fixture reset for the generator eval. Deterministically recreates the "generator_eval" SQLite
+ * database content (DROP + CREATE + INSERT - never deletes the database file, which breaks under
+ * connection pooling), and recreates the "/modules/fine-tune-hyperlambda/generator-eval/workdir/" folder with every file
+ * fixture the tests read, removing whatever files earlier test runs wrote into it.
+ *
+ * Executed by the startup file of this module, and by judge.py before every run and after every
+ * test that changes data.
+ */
+sqlite.connections.flush
+if
+   io.folder.exists:/modules/fine-tune-hyperlambda/generator-eval/workdir/
+   .lambda
+      io.folder.delete:/modules/fine-tune-hyperlambda/generator-eval/workdir/
+io.folder.create:/modules/fine-tune-hyperlambda/generator-eval/workdir/
+data.connect:generator_eval
+   data.execute:DROP TABLE IF EXISTS purchase_orders
+   data.execute:DROP TABLE IF EXISTS shipment_lines
+   data.execute:DROP TABLE IF EXISTS suppliers
+   data.execute:DROP TABLE IF EXISTS products
+   data.execute:DROP TABLE IF EXISTS stock_levels
+   data.execute:DROP TABLE IF EXISTS enrollment
+   data.execute:DROP TABLE IF EXISTS audit_log
+   data.execute:DROP TABLE IF EXISTS device_snapshots
+   data.execute:DROP TABLE IF EXISTS attachments
+   data.execute:CREATE TABLE suppliers (supplier_id INTEGER PRIMARY KEY, name TEXT NOT NULL, country TEXT NOT NULL, rating REAL)
+   data.execute:CREATE TABLE products (product_id INTEGER PRIMARY KEY, title TEXT NOT NULL, price NUMERIC NOT NULL, added DATETIME)
+   data.execute:CREATE TABLE purchase_orders (po_id INTEGER PRIMARY KEY, supplier_id INTEGER NOT NULL REFERENCES suppliers (supplier_id), status TEXT NOT NULL, total NUMERIC NOT NULL, placed DATETIME NOT NULL)
+   data.execute:CREATE TABLE stock_levels (product TEXT NOT NULL, warehouse TEXT NOT NULL, qty INTEGER NOT NULL, PRIMARY KEY (product, warehouse))
+   data.execute:CREATE TABLE shipment_lines (shipment_id INTEGER NOT NULL, product_id INTEGER NOT NULL REFERENCES products (product_id), batch_no INTEGER NOT NULL, qty INTEGER NOT NULL, PRIMARY KEY (shipment_id, product_id, batch_no))
+   data.execute:CREATE TABLE enrollment (course_id INTEGER NOT NULL, student_id INTEGER NOT NULL, PRIMARY KEY (course_id, student_id))
+   data.execute:CREATE TABLE audit_log (happened DATETIME NOT NULL, actor TEXT NOT NULL, action TEXT NOT NULL)
+   data.execute:CREATE TABLE device_snapshots (snapshot_id INTEGER PRIMARY KEY, device TEXT NOT NULL, site TEXT NOT NULL, zone TEXT, mode TEXT, firmware TEXT, ok INTEGER NOT NULL, battery INTEGER, signal INTEGER, uptime INTEGER, temp REAL, humidity REAL, pressure REAL, lat REAL, lon REAL, taken DATETIME NOT NULL)
+   data.execute:CREATE TABLE attachments (attachment_id INTEGER PRIMARY KEY, filename TEXT NOT NULL, payload BLOB NOT NULL)
+   data.execute:"INSERT INTO suppliers (supplier_id, name, country, rating) VALUES (1, 'Nordic Components', 'Norway', 4.5), (2, 'Baltic Metals', 'Sweden', 3.9), (3, 'Fjord Plastics', 'Norway', 4.1), (4, 'Hansa Tools', 'Germany', 4.8), (5, 'Rhine Optics', 'Germany', 3.2), (6, 'Alpine Bearings', 'Switzerland', 4.9), (7, 'Polar Fasteners', 'Norway', 2.8), (8, 'Elbe Ceramics', 'Germany', 4.0)"
+   data.execute:"INSERT INTO products (product_id, title, price, added) VALUES (1, 'Hex Bolt M8', 0.35, '2025-11-02 10:00:00'), (2, 'Ball Bearing 6204', 4.9, '2025-11-15 09:30:00'), (3, 'Nylon Washer', 0.05, '2025-12-01 14:20:00'), (4, 'Steel Plate A4', 12.5, '2025-12-10 11:45:00'), (5, 'Copper Wire 2mm', 8.75, '2026-01-05 08:15:00'), (6, 'Lens 50mm', 149.0, '2026-01-20 16:40:00'), (7, 'Ceramic Insulator', 3.2, '2026-02-03 13:10:00'), (8, 'Rubber Gasket', 0.8, '2026-02-14 10:05:00'), (9, 'Aluminium Rod 1m', 6.4, '2026-03-01 09:00:00'), (10, 'Titanium Screw M4', 2.1, '2026-03-18 15:30:00'), (11, 'Glass Fiber Sheet', 22.0, '2026-04-02 12:25:00'), (12, 'Brass Fitting', 5.6, '2026-04-22 17:55:00')"
+   data.execute:"INSERT INTO purchase_orders (po_id, supplier_id, status, total, placed) VALUES (1, 1, 'cancelled', 87.25, '2025-11-06 09:30:00'), (2, 2, 'draft', 124.5, '2025-12-11 10:30:00'), (3, 3, 'sent', 161.75, '2026-01-16 11:30:00'), (4, 4, 'received', 199.0, '2026-02-21 12:30:00'), (5, 5, 'cancelled', 236.25, '2026-03-26 13:30:00'), (6, 6, 'draft', 273.5, '2026-04-04 14:30:00'), (7, 7, 'received', 310.75, '2026-05-09 15:30:00'), (8, 8, 'received', 348.0, '2026-06-14 16:30:00'), (9, 1, 'cancelled', 385.25, '2025-10-19 17:30:00'), (10, 2, 'draft', 422.5, '2025-11-24 08:30:00'), (11, 3, 'sent', 459.75, '2025-12-02 09:30:00'), (12, 4, 'received', 497.0, '2026-01-07 10:30:00'), (13, 5, 'cancelled', 534.25, '2026-02-12 11:30:00'), (14, 6, 'received', 571.5, '2026-03-17 12:30:00'), (15, 7, 'sent', 608.75, '2026-04-22 13:30:00'), (16, 8, 'received', 646.0, '2026-05-27 14:30:00'), (17, 1, 'cancelled', 683.25, '2026-06-05 15:30:00'), (18, 2, 'draft', 720.5, '2025-10-10 16:30:00'), (19, 3, 'sent', 757.75, '2025-11-15 17:30:00'), (20, 4, 'received', 795.0, '2025-12-20 08:30:00'), (21, 5, 'received', 832.25, '2026-01-25 09:30:00'), (22, 6, 'draft', 869.5, '2026-02-03 10:30:00'), (23, 7, 'sent', 906.75, '2026-03-08 11:30:00'), (24, 8, 'received', 944.0, '2026-04-13 12:30:00'), (25, 1, 'cancelled', 81.25, '2026-05-18 13:30:00'), (26, 2, 'draft', 118.5, '2026-06-23 14:30:00'), (27, 3, 'sent', 155.75, '2025-10-01 15:30:00'), (28, 4, 'received', 193.0, '2025-11-06 16:30:00'), (29, 5, 'cancelled', 230.25, '2025-12-11 17:30:00'), (30, 6, 'draft', 267.5, '2026-01-16 08:30:00'), (31, 7, 'sent', 304.75, '2026-02-21 09:30:00'), (32, 8, 'received', 342.0, '2026-03-26 10:30:00'), (33, 1, 'cancelled', 379.25, '2026-04-04 11:30:00'), (34, 2, 'draft', 416.5, '2026-05-09 12:30:00'), (35, 3, 'received', 453.75, '2026-06-14 13:30:00'), (36, 4, 'received', 491.0, '2025-10-19 14:30:00'), (37, 5, 'cancelled', 528.25, '2025-11-24 15:30:00'), (38, 6, 'draft', 565.5, '2025-12-02 16:30:00'), (39, 7, 'sent', 602.75, '2026-01-07 17:30:00'), (40, 8, 'received', 640.0, '2026-02-12 08:30:00')"
+   data.execute:"INSERT INTO stock_levels (product, warehouse, qty) VALUES ('Bolt', 'OSL', 10), ('Bolt', 'BER', 17), ('Bolt', 'STO', 24), ('Bearing', 'OSL', 31), ('Bearing', 'BER', 38), ('Bearing', 'STO', 45), ('Washer', 'OSL', 52), ('Washer', 'BER', 59), ('Washer', 'STO', 66), ('Plate', 'OSL', 73), ('Plate', 'BER', 80), ('Plate', 'STO', 87)"
+   data.execute:"INSERT INTO shipment_lines (shipment_id, product_id, batch_no, qty) VALUES (1, 1, 1, 5), (1, 6, 2, 16), (1, 11, 3, 27), (1, 4, 1, 38), (2, 9, 2, 49), (2, 2, 3, 60), (2, 7, 1, 11), (2, 12, 2, 22), (3, 5, 3, 33), (3, 10, 1, 44), (3, 3, 2, 55), (3, 8, 3, 6), (4, 1, 1, 17), (4, 6, 2, 28), (4, 11, 3, 39), (4, 4, 1, 50), (5, 9, 2, 61), (5, 2, 3, 12), (5, 7, 1, 23), (5, 12, 2, 34)"
+   data.execute:"INSERT INTO enrollment (course_id, student_id) VALUES (101, 1), (101, 2), (101, 3), (101, 4), (102, 1), (102, 2), (102, 3), (102, 4), (103, 1), (103, 2)"
+   data.execute:"INSERT INTO audit_log (happened, actor, action) VALUES ('2026-01-01 07:15:00', 'alice', 'login'), ('2026-02-04 08:15:00', 'bob', 'update'), ('2026-03-07 09:15:00', 'carol', 'delete'), ('2026-04-10 10:15:00', 'alice', 'export'), ('2026-05-13 11:15:00', 'bob', 'login'), ('2026-06-16 12:15:00', 'carol', 'update'), ('2026-01-19 13:15:00', 'alice', 'delete'), ('2026-02-22 14:15:00', 'bob', 'export'), ('2026-03-25 15:15:00', 'carol', 'login'), ('2026-04-01 16:15:00', 'alice', 'update'), ('2026-05-04 17:15:00', 'bob', 'delete'), ('2026-06-07 18:15:00', 'carol', 'export'), ('2026-01-10 07:15:00', 'alice', 'login'), ('2026-02-13 08:15:00', 'bob', 'update'), ('2026-03-16 09:15:00', 'carol', 'delete')"
+   data.execute:"INSERT INTO device_snapshots (snapshot_id, device, site, zone, mode, firmware, ok, battery, signal, uptime, temp, humidity, pressure, lat, lon, taken) VALUES (1, 'D-02', 'south', 'z2', 'eco', '1.1.1', 1, 27, -41, 3600, 16.7, 32.3, 990.9, 59.01, 10.02, '2026-02-03 01:00:00'), (2, 'D-03', 'north', 'z3', 'boost', '1.2.2', 1, 34, -42, 7200, 18.4, 34.6, 991.8, 59.02, 10.04, '2026-03-05 02:00:00'), (3, 'D-04', 'south', 'z1', 'normal', '1.0.3', 1, 41, -43, 10800, 20.1, 36.9, 992.7, 59.03, 10.06, '2026-04-07 03:00:00'), (4, 'D-05', 'north', 'z2', 'eco', '1.1.4', 0, 48, -44, 14400, 21.8, 39.2, 993.6, 59.04, 10.08, '2026-05-09 04:00:00'), (5, 'D-01', 'south', 'z3', 'boost', '1.2.0', 1, 55, -45, 18000, 23.5, 41.5, 994.5, 59.05, 10.1, '2026-06-11 05:00:00'), (6, 'D-02', 'north', 'z1', 'normal', '1.0.1', 1, 62, -46, 21600, 25.2, 43.8, 995.4, 59.06, 10.12, '2026-01-13 06:00:00'), (7, 'D-03', 'south', 'z2', 'eco', '1.1.2', 1, 69, -47, 25200, 26.9, 46.1, 996.3, 59.07, 10.14, '2026-02-15 07:00:00'), (8, 'D-04', 'north', 'z3', 'boost', '1.2.3', 0, 76, -48, 28800, 28.6, 48.4, 997.2, 59.08, 10.16, '2026-03-17 08:00:00'), (9, 'D-05', 'south', 'z1', 'normal', '1.0.4', 1, 83, -49, 32400, 30.3, 50.7, 998.1, 59.09, 10.18, '2026-04-19 09:00:00'), (10, 'D-01', 'north', 'z2', 'eco', '1.1.0', 1, 90, -50, 36000, 32.0, 53.0, 999.0, 59.1, 10.2, '2026-05-21 10:00:00'), (11, 'D-02', 'south', 'z3', 'boost', '1.2.1', 1, 97, -51, 39600, 33.7, 55.3, 999.9, 59.11, 10.22, '2026-06-23 11:00:00'), (12, 'D-03', 'north', 'z1', 'normal', '1.0.2', 0, 24, -52, 43200, 15.4, 57.6, 1000.8, 59.12, 10.24, '2026-01-25 12:00:00'), (13, 'D-04', 'south', 'z2', 'eco', '1.1.3', 1, 31, -53, 46800, 17.1, 59.9, 1001.7, 59.13, 10.26, '2026-02-27 13:00:00'), (14, 'D-05', 'north', 'z3', 'boost', '1.2.4', 1, 38, -54, 50400, 18.8, 62.2, 1002.6, 59.14, 10.28, '2026-03-02 14:00:00'), (15, 'D-01', 'south', 'z1', 'normal', '1.0.0', 1, 45, -55, 54000, 20.5, 64.5, 1003.5, 59.15, 10.3, '2026-04-04 15:00:00'), (16, 'D-02', 'north', 'z2', 'eco', '1.1.1', 0, 52, -56, 57600, 22.2, 66.8, 1004.4, 59.16, 10.32, '2026-05-06 16:00:00'), (17, 'D-03', 'south', 'z3', 'boost', '1.2.2', 1, 59, -57, 61200, 23.9, 69.1, 1005.3, 59.17, 10.34, '2026-06-08 17:00:00'), (18, 'D-04', 'north', 'z1', 'normal', '1.0.3', 1, 66, -58, 64800, 25.6, 71.4, 1006.2, 59.18, 10.36, '2026-01-10 18:00:00'), (19, 'D-05', 'south', 'z2', 'eco', '1.1.4', 1, 73, -59, 68400, 27.3, 73.7, 1007.1, 59.19, 10.38, '2026-02-12 19:00:00'), (20, 'D-01', 'north', 'z3', 'boost', '1.2.0', 0, 80, -60, 72000, 29.0, 76.0, 1008.0, 59.2, 10.4, '2026-03-14 20:00:00'), (21, 'D-02', 'south', 'z1', 'normal', '1.0.1', 1, 87, -61, 75600, 30.7, 78.3, 1008.9, 59.21, 10.42, '2026-04-16 21:00:00'), (22, 'D-03', 'north', 'z2', 'eco', '1.1.2', 1, 94, -62, 79200, 32.4, 80.6, 1009.8, 59.22, 10.44, '2026-05-18 22:00:00'), (23, 'D-04', 'south', 'z3', 'boost', '1.2.3', 1, 21, -63, 82800, 34.1, 82.9, 1010.7, 59.23, 10.46, '2026-06-20 23:00:00'), (24, 'D-05', 'north', 'z1', 'normal', '1.0.4', 0, 28, -64, 86400, 15.8, 85.2, 1011.6, 59.24, 10.48, '2026-01-22 00:00:00'), (25, 'D-01', 'south', 'z2', 'eco', '1.1.0', 1, 35, -65, 90000, 17.5, 87.5, 1012.5, 59.25, 10.5, '2026-02-24 01:00:00')"
+   data.execute:"INSERT INTO attachments (attachment_id, filename, payload) VALUES (1, 'spec.pdf', x'25504446'), (2, 'logo.png', x'89504E470D0A1A0A'), (3, 'data.bin', x'0001020304')"
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/staff.csv
+   .:@"id,name,department,salary
+1,Alice,sales,52000
+2,Bob,engineering,71000
+3,Carol,sales,61000
+4,Dave,support,43000
+5,Eve,engineering,83000
+6,Frank,engineering,67000
+7,Grace,sales,58000
+8,Heidi,support,41000
+9,Ivan,engineering,90000
+10,Judy,sales,49000
+11,Ken,support,45000
+12,Lena,engineering,76000"
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/readings.json
+   .:@"[{""sensor"": ""t1"", ""value"": 18.5, ""unit"": ""C""}, {""sensor"": ""t2"", ""value"": 21.0, ""unit"": ""C""}, {""sensor"": ""t1"", ""value"": 19.25, ""unit"": ""C""}, {""sensor"": ""t2"", ""value"": 22.5, ""unit"": ""C""}, {""sensor"": ""t1"", ""value"": 17.75, ""unit"": ""C""}, {""sensor"": ""t2"", ""value"": 20.0, ""unit"": ""C""}, {""sensor"": ""t1"", ""value"": 18.0, ""unit"": ""C""}, {""sensor"": ""t2"", ""value"": 23.25, ""unit"": ""C""}, {""sensor"": ""t1"", ""value"": 20.5, ""unit"": ""C""}, {""sensor"": ""t2"", ""value"": 21.75, ""unit"": ""C""}]"
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/catalog.html
+   .:@"<html><body><div class='listing'><div class='product'><h4>Anvil</h4><span class='price'>89.00</span><a class='view' href='/p/1'>View</a></div><div class='product'><h4>Crowbar</h4><span class='price'>12.50</span><a class='view' href='/p/2'>View</a></div><div class='product'><h4>Ladder</h4><span class='price'>54.25</span><a class='view' href='/p/3'>View</a></div><div class='product'><h4>Toolbox</h4><span class='price'>33.10</span><a class='view' href='/p/4'>View</a></div><div class='product'><h4>Workbench</h4><span class='price'>210.00</span><a class='view' href='/p/5'>View</a></div></div><ul class='tags'><li>hardware</li><li>garage</li><li>steel</li></ul></body></html>"
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/events.json
+   .:@"[{""name"": ""event-1"", ""when"": ""2026-01-10T09:00:00""}, {""name"": ""event-2"", ""when"": ""2026-02-05T09:00:00""}, {""name"": ""event-3"", ""when"": ""2026-02-20T09:00:00""}, {""name"": ""event-4"", ""when"": ""2026-03-03T09:00:00""}, {""name"": ""event-5"", ""when"": ""2026-03-18T09:00:00""}, {""name"": ""event-6"", ""when"": ""2026-04-01T09:00:00""}, {""name"": ""event-7"", ""when"": ""2026-04-19T09:00:00""}, {""name"": ""event-8"", ""when"": ""2026-05-06T09:00:00""}, {""name"": ""event-9"", ""when"": ""2026-05-21T09:00:00""}, {""name"": ""event-10"", ""when"": ""2026-06-02T09:00:00""}]"
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/sales.csv
+   .:@"id,amount,category
+1,150.00,books
+2,75.50,toys
+3,100.00,books
+4,20.25,games
+5,300.75,toys
+6,99.99,books
+7,180.00,games
+8,45.00,toys"
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/employees.csv
+   .:@"id,name,department,salary
+1,Anna,Engineering,85000
+2,Ben,Sales,52000
+3,Cara,Engineering,92000
+4,Dan,Support,41000
+5,Ella,Sales,61000
+6,Finn,Engineering,78000"
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/products.json
+   .:@"[{""id"": 1, ""name"": ""Pen"", ""price"": 2.5, ""stock"": 100}, {""id"": 2, ""name"": ""Desk Lamp"", ""price"": 45.0, ""stock"": 12}, {""id"": 3, ""name"": ""Office Chair"", ""price"": 189.99, ""stock"": 5}, {""id"": 4, ""name"": ""Standing Desk"", ""price"": 549.0, ""stock"": 2}, {""id"": 5, ""name"": ""Notebook"", ""price"": 4.75, ""stock"": 60}]"
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/config.yaml
+   .:@"app_name: Workflow Demo
+currency: EUR
+max_items: 50"
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/people.csv
+   .:@"name,age,city
+Alice,34,Oslo
+Bob,28,Bergen
+Carol,45,Trondheim"
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/people.yaml
+   .:@"- name: Alice
+  age: 34
+  city: Oslo
+- name: Bob
+  age: 28
+  city: Bergen
+- name: Carol
+  age: 45
+  city: Trondheim"
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/people.xml
+   .:@"<people><person><name>Alice</name><age>34</age><city>Oslo</city></person><person><name>Bob</name><age>28</age><city>Bergen</city></person><person><name>Carol</name><age>45</age><city>Trondheim</city></person></people>"
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/people.html
+   .:@"<html><body><table><tr><th>Name</th><th>City</th></tr><tr class=""person""><td class=""name"">Alice</td><td class=""city"">Oslo</td></tr><tr class=""person""><td class=""name"">Bob</td><td class=""city"">Bergen</td></tr><tr class=""person""><td class=""name"">Carol</td><td class=""city"">Trondheim</td></tr></table></body></html>"
+io.folder.create:/modules/fine-tune-hyperlambda/generator-eval/workdir/io/
+io.folder.create:/modules/fine-tune-hyperlambda/generator-eval/workdir/io/archive/
+io.folder.create:/modules/fine-tune-hyperlambda/generator-eval/workdir/io/archive/2025/
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/io/notes.txt
+   .:@"alpha
+beta
+gamma"
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/io/todo.txt
+   .:@"buy milk
+call Ada"
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/io/orders.csv
+   .:@"id,total
+1,10
+2,20"
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/io/customers.csv
+   .:@"id,name
+1,Ada
+2,Bob
+3,Cy"
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/io/blob.bin
+   .:MAGIC-BINARY-FIXTURE-0123456789
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/io/archive/old-orders.csv
+   .:@"id,total
+9,90"
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/io/archive/2025/summary.txt
+   .:total 120
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/article.html
+   .:"<html><body><h2>Shipping</h2><p>Orders ship within <em>two</em> days.</p><table><tr><th>Zone</th><th>Days</th></tr><tr><td>Europe</td><td>2</td></tr><tr><td>Asia</td><td>5</td></tr></table></body></html>"
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/multiply.hl
+   .:@".arguments
+   a:int
+math.multiply
+   get-value:x:@.arguments/*/a
+   .:int:3
+return:x:-"
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/stats.hl
+   .:@".arguments
+   numbers:*
+.sum:int:0
+.min
+.max
+for-each:x:@.arguments/*/numbers/*
+   set-value:x:@.sum
+      math.add
+         get-value:x:@.sum
+         get-value:x:@.dp/#
+   if
+      or
+         null:x:@.min
+         lt:x:@.dp/#
+            get-value:x:@.min
+      .lambda
+         set-value:x:@.min
+            get-value:x:@.dp/#
+   if
+      or
+         null:x:@.max
+         mt:x:@.dp/#
+            get-value:x:@.max
+      .lambda
+         set-value:x:@.max
+            get-value:x:@.dp/#
+yield
+   min:x:@.min
+   max:x:@.max
+   sum:x:@.sum"
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/message.eml
+   .:@"From: Ada <ada@example.com>
+To: Bob <bob@example.com>
+Subject: Quarterly figures
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary=""eval-boundary""
+
+--eval-boundary
+Content-Type: text/plain
+
+Figures attached.
+--eval-boundary
+Content-Type: text/csv
+Content-Disposition: attachment; filename=figures.csv
+
+quarter,revenue
+Q1,100
+Q2,150
+--eval-boundary--
+"
+image.generate-qr:"https://example.com/eval"
+   size:int:4
+io.stream.save-file:/modules/fine-tune-hyperlambda/generator-eval/workdir/qr.png
+   get-value:x:@image.generate-qr
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/spec.json
+   .:@"[{""name"": ""greet"", ""message"": ""Hello""}, {""name"": ""bye"", ""message"": ""Goodbye""}]"
+return
+   result:success

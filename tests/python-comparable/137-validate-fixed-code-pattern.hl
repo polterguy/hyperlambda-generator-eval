@@ -1,0 +1,14 @@
+
+/*
+ * Executable Hyperlambda file that validates a string against a fixed pattern. It takes one
+ * mandatory string argument code. The value is valid only when it consists of exactly three
+ * upper-case letters (A-Z) immediately followed by exactly three digits (0-9), with nothing
+ * before or after. When code matches, returns the literal string "OK"; when it does not
+ * match, aborts with a validation error.
+ * The result is returned as a plain value, not wrapped in an object.
+ */
+.arguments
+   code:string
+validators.regex:x:@.arguments/*/code
+   regex:^[A-Z]{3}[0-9]{3}$
+return:OK

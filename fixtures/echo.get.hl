@@ -1,0 +1,44 @@
+/*
+ * Echo endpoint the generator eval invokes over HTTP. Returns the HTTP verb, every argument it was
+ * given under [body], and the values of the "Authorization" and "X-Echo" request headers.
+ *
+ * Answers 400 when a [quantity] argument is negative, and 404 when an [id] argument is 999, so tests
+ * can check how generated code handles failing responses.
+ */
+.arguments:*
+if
+   and
+      exists:x:@.arguments/*/quantity
+      lt
+         convert:x:@.arguments/*/quantity
+            type:decimal
+         .:decimal:0
+   .lambda
+      response.status.set:400
+      return
+         error:quantity cannot be negative
+if
+   and
+      exists:x:@.arguments/*/id
+      eq
+         convert:x:@.arguments/*/id
+            type:string
+         .:999
+   .lambda
+      response.status.set:404
+      return
+         error:no such item
+.result
+   verb
+   authorization
+   x-echo
+   body
+set-value:x:@.result/*/verb
+   request.verb
+set-value:x:@.result/*/authorization
+   request.headers.get:Authorization
+set-value:x:@.result/*/x-echo
+   request.headers.get:X-Echo
+add:x:@.result/*/body
+   get-nodes:x:@.arguments/*
+return-nodes:x:@.result/*

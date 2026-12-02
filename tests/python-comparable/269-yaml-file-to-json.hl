@@ -1,0 +1,8 @@
+/*
+ * Load the YAML file "/modules/fine-tune-hyperlambda/generator-eval/workdir/config.yaml", convert its
+ * content to JSON, and return the JSON text under [json].
+ */
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/config.yaml
+yaml2json:x:-
+yield
+   json:x:@yaml2json

@@ -1,0 +1,43 @@
+/*
+ * Hyperlambda snippet that reads every table in the "generator_eval" database, and for every column whose
+ * declared type is REAL or NUMERIC creates the HTTP GET endpoint
+ * "modules/fine-tune-hyperlambda/generator-eval/endpoints/" followed by the table name, "-", the column
+ * name and "-stats", whose folder already exists. Each endpoint takes no arguments and returns the
+ * smallest value of its column under [min], the largest under [max], and the average under [avg]. The
+ * snippet returns [result] as "ok".
+ */
+data.connect:generator_eval
+   data.select:"SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
+   for-each:x:@data.select/*
+      .table
+      set-value:x:@.table
+         get-value:x:@.dp/#/*/name
+      data.select:"SELECT name FROM pragma_table_info(@table) WHERE upper(type) IN ('REAL', 'NUMERIC')"
+         @table:x:@.table
+      for-each:x:@data.select/*
+         .endpoint
+            data.connect:generator_eval
+               data.select
+               return-nodes:x:@data.select/*/*
+         set-value:x:@.endpoint/*/data.connect/*/data.select
+            strings.concat
+               .:"SELECT MIN("
+               get-value:x:@.dp/#/*/name
+               .:") AS min, MAX("
+               get-value:x:@.dp/#/*/name
+               .:") AS max, AVG("
+               get-value:x:@.dp/#/*/name
+               .:") AS avg FROM "
+               get-value:x:@.table
+         .file
+         set-value:x:@.file
+            strings.concat
+               .:/modules/fine-tune-hyperlambda/generator-eval/endpoints/
+               get-value:x:@.table
+               .:-
+               get-value:x:@.dp/#/*/name
+               .:-stats.get.hl
+         io.file.save:x:@.file
+            lambda2hyper:x:@.endpoint/*
+return
+   result:ok

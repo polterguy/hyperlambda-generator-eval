@@ -1,0 +1,8 @@
+/*
+ * Connect to the "generator_eval" database and return under [latest] the largest value of the "placed" column across
+ * all rows in the "purchase_orders" table, exactly as stored.
+ */
+data.connect:generator_eval
+   data.scalar:select max(placed) from purchase_orders
+   yield
+      latest:x:@data.scalar

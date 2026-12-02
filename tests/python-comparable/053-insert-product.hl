@@ -1,0 +1,18 @@
+/*
+ * Executable Hyperlambda file that takes a "string" argument named "title", a "decimal" argument named
+ * "price" and a "date" argument named "added", connects to the "generator_eval" database, and inserts a new row into
+ * the "products" table, returning the inserted primary key under [id].
+ */
+.arguments
+   title:string
+   price:decimal
+   added:date
+data.connect:generator_eval
+   data.create
+      table:products
+      values
+         title:x:@.arguments/*/title
+         price:x:@.arguments/*/price
+         added:x:@.arguments/*/added
+   yield
+      id:x:@data.create

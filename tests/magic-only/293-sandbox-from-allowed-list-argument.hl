@@ -1,0 +1,29 @@
+/*
+ * Executable Hyperlambda file that takes two mandatory arguments: "code", a string holding Hyperlambda,
+ * and "allowed", a list of slot names. It builds the sandbox's permitted vocabulary from the names in
+ * [allowed], one entry per name, evaluates [code] in that sandbox, and returns what the code returns as a
+ * plain value, or the text "denied" when the sandbox rejects the code.
+ */
+.arguments
+   code:string
+   allowed:*
+validators.mandatory:x:@.arguments/*/code
+validators.mandatory:x:@.arguments/*/allowed
+hyper2lambda:x:@.arguments/*/code
+.sandbox
+   whitelist
+      vocabulary
+      .lambda
+for-each:x:@.arguments/*/allowed/*
+   add:x:@.sandbox/*/whitelist/*/vocabulary
+      .
+         .
+   set-name:x:@.sandbox/*/whitelist/*/vocabulary/0/-
+      get-value:x:@.dp/#
+add:x:@.sandbox/*/whitelist/*/.lambda
+   get-nodes:x:@hyper2lambda/*
+try
+   eval:x:@.sandbox
+   return:x:@.sandbox/*/whitelist
+.catch
+   return:denied

@@ -1,0 +1,20 @@
+/*
+ * Create a stored task with the id "eval-sched-327" whose body writes the informational log entry
+ * "scheduled", and schedule it to run once at 2099-01-01T00:00:00. Read the task back including its
+ * schedules, delete the task, and return how many schedules it had under [schedules], and the due date of
+ * its schedule formatted as "yyyy-MM-dd" under [due].
+ */
+tasks.create:eval-sched-327
+   .lambda
+      log.info:scheduled
+tasks.schedule:eval-sched-327
+   due:date:"2099-01-01T00:00:00"
+tasks.get:eval-sched-327
+   schedules:true
+tasks.delete:eval-sched-327
+get-count:x:@tasks.get/*/schedules/*
+date.format:x:@tasks.get/*/schedules/0/*/due
+   format:yyyy-MM-dd
+yield
+   schedules:x:@get-count
+   due:x:@date.format

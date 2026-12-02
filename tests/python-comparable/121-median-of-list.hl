@@ -1,0 +1,66 @@
+
+/*
+ * Executable Hyperlambda file that takes one mandatory argument named numbers, a list of
+ * numeric values, and returns their median value (the middle value when sorted, or the
+ * average of the two middle values when the count is even).
+ * The result is returned as a plain value, not wrapped in an object.
+ */
+.arguments
+   numbers:*
+validators.mandatory:x:@.arguments/*/numbers
+sort:x:@.arguments/*/numbers/*
+   if
+      lt:x:@.lhs/#
+         get-value:x:@.rhs/#
+      .lambda
+         set-value:x:@.result
+            .:int:-1
+   else-if
+      mt:x:@.lhs/#
+         get-value:x:@.rhs/#
+      .lambda
+         set-value:x:@.result
+            .:int:1
+   else
+      set-value:x:@.result
+         .:int:0
+.n
+set-value:x:@.n
+   get-count:x:@sort/*
+.half
+set-value:x:@.half
+   math.divide:x:@.n
+      .:int:2
+.idx:int:0
+.lo
+.hi
+for-each:x:@sort/*
+   if
+      eq:x:@.idx
+         math.subtract:x:@.half
+            .:int:1
+      .lambda
+         set-value:x:@.lo
+            get-value:x:@.dp/#
+   if
+      eq:x:@.idx
+         get-value:x:@.half
+      .lambda
+         set-value:x:@.hi
+            get-value:x:@.dp/#
+   math.increment:x:@.idx
+math.modulo:x:@.n
+   .:int:2
+if
+   eq:x:@math.modulo
+      .:int:1
+   .lambda
+      return:x:@.hi
+math.add
+   convert:x:@.lo
+      type:decimal
+   convert:x:@.hi
+      type:decimal
+math.divide:x:@math.add
+   .:decimal:2
+return:x:@math.divide

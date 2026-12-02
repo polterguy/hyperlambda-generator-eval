@@ -1,0 +1,13 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "code". It removes every
+ * leading "0" character and every trailing "-" character from [code], and returns the result as a plain
+ * value, not wrapped in an object.
+ */
+.arguments
+   code:string
+validators.mandatory:x:@.arguments/*/code
+strings.trim-start:x:@.arguments/*/code
+   .:0
+strings.trim-end:x:-
+   .:-
+return:x:-

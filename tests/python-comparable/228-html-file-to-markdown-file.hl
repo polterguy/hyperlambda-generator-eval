@@ -1,0 +1,22 @@
+/*
+ * Load the HTML file "/modules/fine-tune-hyperlambda/generator-eval/workdir/article.html", convert its
+ * content to Markdown, and save the Markdown as the file "/modules/fine-tune-hyperlambda/generator-
+ * eval/workdir/article.md". Then load the saved Markdown file and return how many of its lines are not
+ * empty as a plain value, not wrapped in an object.
+ */
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/article.html
+html2markdown:x:-
+io.file.save:/modules/fine-tune-hyperlambda/generator-eval/workdir/article.md
+   get-value:x:@html2markdown
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/article.md
+strings.split:x:-
+   .:"\n"
+.count:int:0
+for-each:x:@strings.split/*
+   if
+      neq
+         strings.trim:x:@.dp/#
+         .:
+      .lambda
+         math.increment:x:@.count
+return:x:@.count

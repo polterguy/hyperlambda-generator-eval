@@ -1,0 +1,30 @@
+/*
+ * Executable Hyperlambda file that takes two mandatory "decimal" arguments named "a" and "b". It divides
+ * [a] by [b] and returns the quotient under [result]. When the division fails, it instead returns the
+ * error's message under [error]. Either way, it also returns [finished] as true, set in a block that always
+ * runs after the division, whether it failed or not.
+ */
+.arguments
+   a:decimal
+   b:decimal
+validators.mandatory:x:@.arguments/*/a
+validators.mandatory:x:@.arguments/*/b
+.result
+   finished:bool:false
+try
+   math.divide
+      get-value:x:@.arguments/*/a
+      get-value:x:@.arguments/*/b
+   unwrap:x:+/*/*
+   add:x:@.result
+      .
+         result:x:@math.divide
+.catch
+   unwrap:x:+/*/*
+   add:x:@.result
+      .
+         error:x:@.arguments/*/message
+.finally
+   set-value:x:@.result/*/finished
+      .:bool:true
+return-nodes:x:@.result/*

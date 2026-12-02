@@ -1,0 +1,18 @@
+/*
+ * Fetch the HTML page "https://quotes.toscrape.com/" and return, as a list, the author of every quote on
+ * the page, where each author is the text of a "small" element having the CSS class "author".
+ * The list is returned as a plain array of strings, not wrapped in an object.
+ */
+http.get:"https://quotes.toscrape.com/"
+html2lambda:x:@http.get/*/content
+.authors
+for-each:x:"@html2lambda/**/small/*/\\@class/=author/."
+   .author
+   set-value:x:@.author
+      strings.join:x:@.dp/#/**/#text
+         .:" "
+   unwrap:x:+/*/*
+   add:x:@.authors
+      .
+         .:x:@.author
+return-nodes:x:@.authors/*

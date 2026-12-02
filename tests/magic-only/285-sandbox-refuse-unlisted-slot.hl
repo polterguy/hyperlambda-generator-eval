@@ -1,0 +1,15 @@
+/*
+ * Try to evaluate code in a sandbox whose permitted vocabulary includes saving files and returning a value,
+ * where the code only returns the text "saved". Catch the error the sandbox throws, and return its message
+ * under [error].
+ */
+try
+   whitelist
+      vocabulary
+         io.file.save
+         return
+      .lambda
+         return:saved
+.catch
+   yield
+      error:x:@.arguments/*/message

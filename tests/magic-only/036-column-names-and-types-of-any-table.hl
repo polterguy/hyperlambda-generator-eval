@@ -1,0 +1,15 @@
+/*
+ * Executable Hyperlambda file that takes two mandatory "string" arguments named "database" and "table",
+ * validating both, then connects to the specified SQLite database, reads the table definition for the
+ * specified table, and returns one record per column holding only the column's [name] and its declared
+ * [type].
+ */
+.arguments
+   database:string
+   table:string
+validators.mandatory:x:@.arguments/*/database
+validators.mandatory:x:@.arguments/*/table
+data.connect:x:@.arguments/*/database
+   data.select:"SELECT name, type FROM pragma_table_info(@table)"
+      @table:x:@.arguments/*/table
+   return-nodes:x:@data.select/*

@@ -1,0 +1,9 @@
+/*
+ * Load the HTML file at "/modules/fine-tune-hyperlambda/generator-eval/workdir/catalog.html". Each product is a "div" element with the CSS class
+ * "product" and its name is the text of the "h4" element inside it. Return the name of the first product in
+ * document order under [first_product].
+ */
+io.file.load:/modules/fine-tune-hyperlambda/generator-eval/workdir/catalog.html
+html2lambda:x:@io.file.load
+yield
+   first_product:x:"@html2lambda/**/div/*/\\@class/=product/[0,1]/./**/h4/[0,1]/*/#text"

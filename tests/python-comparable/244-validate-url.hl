@@ -1,0 +1,10 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "website", which must be a
+ * valid URL. It returns [website] under [website].
+ */
+.arguments
+   website:string
+validators.mandatory:x:@.arguments/*/website
+validators.url:x:@.arguments/*/website
+yield
+   website:x:@.arguments/*/website

@@ -1,0 +1,14 @@
+
+/*
+ * Executable Hyperlambda file that takes one mandatory string argument named url and returns
+ * just the host/domain portion of that URL (the authority segment that appears after the
+ * scheme-and-double-slash and before the next slash, such as "example.com" from
+ * "https://example.com/path").
+ * The result is returned as a plain value, not wrapped in an object.
+ */
+.arguments
+   url:string
+validators.mandatory:x:@.arguments/*/url
+strings.split:x:@.arguments/*/url
+   .:/
+return:x:@strings.split/1

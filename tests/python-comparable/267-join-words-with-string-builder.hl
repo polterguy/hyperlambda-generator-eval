@@ -1,0 +1,18 @@
+/*
+ * Build the text "alpha-beta-gamma" by appending the words "alpha", "beta" and "gamma" from a list to a
+ * string builder, with a "-" between the words, and return the built text as a plain value, not wrapped in
+ * an object.
+ */
+.words
+   .:alpha
+   .:beta
+   .:gamma
+strings.builder
+   for-each:x:@.words/*
+      if
+         neq:x:@.dp/#
+            get-value:x:@.words/0
+         .lambda
+            strings.builder.append:"-"
+      strings.builder.append:x:@.dp/#
+return:x:@strings.builder

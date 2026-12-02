@@ -1,0 +1,24 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "string" argument named "database", validating it,
+ * then connects to the specified SQLite database and returns a single record holding the database's
+ * [journal-mode], its [page-size], and the total [size] of the database file in bytes computed as page size
+ * multiplied by page count.
+ */
+.arguments
+   database:string
+validators.mandatory:x:@.arguments/*/database
+data.connect:x:@.arguments/*/database
+   data.select:SELECT * FROM pragma_journal_mode
+   .page
+   set-value:x:@.page
+      data.scalar:PRAGMA page_size
+   .pages
+   set-value:x:@.pages
+      data.scalar:PRAGMA page_count
+   math.multiply
+      get-value:x:@.page
+      get-value:x:@.pages
+   yield
+      journal-mode:x:@data.select/*/journal-mode
+      page-size:x:@.page
+      size:x:@math.multiply

@@ -1,0 +1,10 @@
+/*
+ * Fetch the HTML page "https://quotes.toscrape.com/" and return, under [quote], the text of the first quote
+ * on the page, where the quote text is the content of the first "span" element having the CSS class "text".
+ */
+http.get:"https://quotes.toscrape.com/"
+html2lambda:x:@http.get/*/content
+strings.join:x:"@html2lambda/**/span/*/\\@class/=text/./[0,1]/**/#text"
+   .:" "
+yield
+   quote:x:@strings.join

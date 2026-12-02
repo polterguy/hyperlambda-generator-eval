@@ -1,0 +1,49 @@
+/*
+ * Remove the cache entry "eval.flaky.count". Create a dynamic slot named "eval.flaky" that adds 1 to the
+ * number cached under "eval.flaky.count", treating a missing entry as 0, stores the new number in the
+ * cache again, and throws an error with the message "not yet" while the new number is below 3. Invoke
+ * that slot up to 5 times, stopping after the first invocation that does not throw. Always delete the slot
+ * and remove the cache entry again at the end, and return how many invocations were made under [attempts]
+ * and whether one succeeded as a boolean under [succeeded].
+ */
+cache.set:eval.flaky.count
+slots.create:eval.flaky
+   .count:int:0
+   cache.get:eval.flaky.count
+   if
+      not-null:x:@cache.get
+      .lambda
+         set-value:x:@.count
+            convert:x:@cache.get
+               type:int
+   math.increment:x:@.count
+   cache.set:eval.flaky.count
+      value:x:@.count
+   if
+      lt:x:@.count
+         .:int:3
+      .lambda
+         throw:not yet
+.attempts:int:0
+.succeeded:bool:false
+try
+   while
+      and
+         lt:x:@.attempts
+            .:int:5
+         eq:x:@.succeeded
+            .:bool:false
+      .lambda
+         math.increment:x:@.attempts
+         try
+            signal:eval.flaky
+            set-value:x:@.succeeded
+               .:bool:true
+         .catch
+            log.info:Retrying
+.finally
+   slots.delete:eval.flaky
+   cache.set:eval.flaky.count
+yield
+   attempts:x:@.attempts
+   succeeded:x:@.succeeded

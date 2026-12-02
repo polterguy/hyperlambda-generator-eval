@@ -1,0 +1,20 @@
+/*
+ * Download the XML sitemap "https://crawler-test.com/test_sitemap.xml" and parse it. Count the page
+ * addresses in its [loc] elements that start with "https://crawler-test.com" under [internal], and the
+ * other page addresses under [external].
+ */
+http.get:"https://crawler-test.com/test_sitemap.xml"
+xml2lambda:x:@http.get/*/content
+.internal:int:0
+.external:int:0
+for-each:x:@xml2lambda/*/urlset/*/url/*/loc/*/\#text
+   if
+      strings.starts-with:x:@.dp/#
+         .:"https://crawler-test.com"
+      .lambda
+         math.increment:x:@.internal
+   else
+      math.increment:x:@.external
+yield
+   internal:x:@.internal
+   external:x:@.external

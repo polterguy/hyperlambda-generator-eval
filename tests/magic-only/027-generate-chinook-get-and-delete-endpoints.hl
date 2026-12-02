@@ -1,0 +1,111 @@
+/*
+ * Hyperlambda snippet that reads the names of all tables in the "chinook" database and loops through them,
+ * dynamically creating GET and DELETE HTTP endpoints for every table, saving endpoints named after each
+ * table in folder "/modules/fine-tune-hyperlambda/generator-eval/endpoints/". The GET endpoint is open to anyone, lists all rows, and takes one optional
+ * "string" argument per string column, named after the column with a ".like" suffix, filtering with SQL
+ * LIKE semantics. The DELETE endpoint requires the caller to be authenticated and authorized for one of the
+ * roles - editor or admin - validates that every primary key argument is supplied before deleting, writes
+ * the static informational log entry "Item deleted", and returns the number of affected records under
+ * [affected]. The snippet returns a success result.
+ */
+data.connect:chinook
+   data.select:"SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
+   for-each:x:@data.select/*
+      .table
+      set-value:x:@.table
+         get-value:x:@.dp/#/*/name
+      data.select:"SELECT name, pk, CASE WHEN upper(type) LIKE '%INT%' THEN 'long' WHEN upper(type) LIKE '%CHAR%' OR upper(type) LIKE '%TEXT%' OR upper(type) LIKE '%CLOB%' THEN 'string' WHEN upper(type) LIKE '%REAL%' OR upper(type) LIKE '%FLOA%' OR upper(type) LIKE '%DOUB%' THEN 'double' WHEN upper(type) LIKE '%DATE%' OR upper(type) LIKE '%TIME%' THEN 'date' WHEN upper(type) LIKE '%BLOB%' THEN 'bytes' ELSE 'decimal' END AS type FROM pragma_table_info(@table) ORDER BY pk, cid"
+         @table:x:@.table
+      .keys
+      .others
+      for-each:x:@data.select/*
+         if
+            eq:x:@.dp/#/*/pk
+               .:long:0
+            .lambda
+               add:x:@.others
+                  get-nodes:x:@.dp/#
+         else
+            add:x:@.keys
+               get-nodes:x:@.dp/#
+      .strings
+      add:x:@.strings
+         get-nodes:x:"@data.select/*/*/type/=string/."
+      .get-endpoint
+         .arguments
+         data.connect:chinook
+            add:x:./*/data.read/*/where/*/and
+               get-nodes:x:@.arguments/*
+            data.read
+               table
+               limit:-1
+               where
+                  and
+            return-nodes:x:@data.read/*
+      set-value:x:@.get-endpoint/*/data.connect/*/data.read/*/table
+         get-value:x:@.table
+      for-each:x:@.strings/*
+         unwrap:x:+/*/*
+         add:x:@.get-endpoint/*/.arguments
+            .
+               .:string
+         set-name:x:@.get-endpoint/*/.arguments/0/-
+            strings.concat
+               get-value:x:@.dp/#/*/name
+               .:.like
+      .file
+      set-value:x:@.file
+         strings.concat
+            .:/modules/fine-tune-hyperlambda/generator-eval/endpoints/
+            get-value:x:@.table
+            .:.get.hl
+      io.file.save:x:@.file
+         lambda2hyper:x:@.get-endpoint/*
+      if
+         exists:x:@.keys/*
+         .lambda
+            .delete-endpoint
+               .arguments
+               auth.ticket.verify:editor,admin
+               data.connect:chinook
+                  add:x:./*/data.delete/*/where/*/and
+                     get-nodes:x:@.arguments/*
+                  data.delete
+                     table
+                     where
+                        and
+                  log.info:Item deleted
+                  yield
+                     affected:x:@data.delete
+            set-value:x:@.delete-endpoint/*/data.connect/*/data.delete/*/table
+               get-value:x:@.table
+            for-each:x:@.keys/*
+               unwrap:x:+/*/*
+               add:x:@.delete-endpoint/*/.arguments
+                  .
+                     .:x:@.dp/#/*/type
+               set-name:x:@.delete-endpoint/*/.arguments/0/-
+                  get-value:x:@.dp/#/*/name
+            for-each:x:@.keys/*
+               .x
+               set-value:x:@.x
+                  strings.concat
+                     .:@.arguments/*/
+                     get-value:x:@.dp/#/*/name
+               .validator
+                  validators.mandatory
+               set-x:x:@.validator/*/validators.mandatory
+                  convert:x:@.x
+                     type:x
+               insert-before:x:@.delete-endpoint/*/data.connect
+                  get-nodes:x:@.validator/*
+            .file
+            set-value:x:@.file
+               strings.concat
+                  .:/modules/fine-tune-hyperlambda/generator-eval/endpoints/
+                  get-value:x:@.table
+                  .:.delete.hl
+            io.file.save:x:@.file
+               lambda2hyper:x:@.delete-endpoint/*
+return
+   result:success

@@ -1,0 +1,17 @@
+/*
+ * Executable Hyperlambda file that takes one mandatory "long" argument named "id". It sends an HTTP DELETE
+ * request to "http://localhost:5000/magic/modules/fine-tune-hyperlambda/generator-eval/fixtures/echo" with
+ * [id] as a query parameter named "id". The endpoint answers with status 200 when the item exists and 404
+ * when it does not. It returns [found] as true for a 200 status and as false for a 404 status, without
+ * throwing.
+ */
+.arguments
+   id:long
+validators.mandatory:x:@.arguments/*/id
+http.delete:"http://localhost:5000/magic/modules/fine-tune-hyperlambda/generator-eval/fixtures/echo"
+   query
+      id:x:@.arguments/*/id
+eq:x:@http.delete
+   .:int:200
+yield
+   found:x:@eq

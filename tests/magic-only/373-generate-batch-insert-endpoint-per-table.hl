@@ -1,0 +1,41 @@
+/*
+ * Hyperlambda snippet that, for each of the tables "suppliers" and "products" in the "generator_eval"
+ * database, creates the HTTP POST endpoint "modules/fine-tune-hyperlambda/generator-eval/endpoints/"
+ * followed by the table name and "-batch", whose folder already exists. Each endpoint takes one mandatory
+ * argument named "items", a list of objects whose fields are column names and values, validates that it
+ * is given, inserts one row per object into its table inside one database transaction, commits, and
+ * returns how many rows it inserted under [inserted]. The snippet returns [result] as "ok".
+ */
+.tables
+   .:suppliers
+   .:products
+for-each:x:@.tables/*
+   .endpoint
+      .arguments
+         items:*
+      validators.mandatory:x:@.arguments/*/items
+      data.connect:generator_eval
+         data.transaction.create
+            .count:int:0
+            for-each:x:@.arguments/*/items/*
+               add:x:+/*/values
+                  get-nodes:x:@.dp/#/*
+               data.create
+                  table
+                  values
+               math.increment:x:@.count
+            data.transaction.commit
+            yield
+               inserted:x:@.count
+   set-value:x:@.endpoint/**/data.create/*/table
+      get-value:x:@.dp/#
+   .file
+   set-value:x:@.file
+      strings.concat
+         .:/modules/fine-tune-hyperlambda/generator-eval/endpoints/
+         get-value:x:@.dp/#
+         .:-batch.post.hl
+   io.file.save:x:@.file
+      lambda2hyper:x:@.endpoint/*
+return
+   result:ok
