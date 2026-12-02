@@ -1,20 +1,24 @@
 #!/usr/bin/env python3
 """
-Asks the model under test for code, through any OpenAI compatible chat completions API, at temperature 0, with the
-system message in system-message.md. The judge calls generate() once per test, so you can simply run judge.py. To
+Asks the model under test for code. The judge calls generate() once per test, so you can simply run judge.py. To
 generate everything first, in parallel, run this file; judge.py then judges what is already generated.
 
-  EVAL_MODEL_URL=https://.../v1/chat/completions EVAL_MODEL=<name> EVAL_MODEL_KEY=<key> python3 model.py <run-id> [threads]
+Two kinds of model:
 
-  EVAL_MODEL_URL  the chat completions URL (required)
-  EVAL_MODEL      the model name the API expects (required)
-  EVAL_MODEL_KEY  the API key, sent as a bearer token (optional; never commit it)
+  EVAL_MODEL=magic python3 model.py <run-id> [threads]
+      Magic's own Hyperlambda generator, the service every Magic installation calls when it generates Hyperlambda
+      (MAGIC_GENERATOR below). It needs no key. It has its own instructions, so system-message.md is not sent.
+
+  EVAL_MODEL_URL=https://.../v1/chat/completions EVAL_MODEL=<name> EVAL_MODEL_KEY=<key> python3 model.py <run-id> [threads]
+      Any model behind an OpenAI compatible chat completions API, at temperature 0, with the system message in
+      system-message.md. EVAL_MODEL_KEY is optional and sent as a bearer token; never commit it.
 """
 import os, re, sys, json, time, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 import harness
 
 SYSTEM = open(os.path.join(harness.EVAL, "system-message.md")).read()
+MAGIC_GENERATOR = "https://ainiro.io/magic/modules/hyperlambda-generator/chat"
 
 
 def unfence(text):
@@ -25,19 +29,25 @@ def unfence(text):
 
 def generate(prompt):
     url, name = os.environ.get("EVAL_MODEL_URL"), os.environ.get("EVAL_MODEL")
-    if not url or not name:
-        raise SystemExit("set EVAL_MODEL_URL and EVAL_MODEL (see model.py)")
-    body = {"model": name, "temperature": 0, "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]}
-    headers = {"Content-Type": "application/json"}
-    if os.environ.get("EVAL_MODEL_KEY"):
-        headers["Authorization"] = "Bearer " + os.environ["EVAL_MODEL_KEY"]
+    # A named client: Cloudflare in front of Magic's generator refuses Python's default user agent
+    headers = {"Content-Type": "application/json", "User-Agent": "hyperlambda-generator-eval/1.0"}
+    if name == "magic":
+        # Magic's generator takes the prompt and answers {"result": "<code>", "finish_reason": "..."}
+        url, body, answer = MAGIC_GENERATOR, {"prompt": prompt}, lambda r: r["result"]
+    elif url and name:
+        body = {"model": name, "temperature": 0, "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]}
+        answer = lambda r: r["choices"][0]["message"]["content"]
+        if os.environ.get("EVAL_MODEL_KEY"):
+            headers["Authorization"] = "Bearer " + os.environ["EVAL_MODEL_KEY"]
+    else:
+        raise SystemExit("set EVAL_MODEL=magic, or EVAL_MODEL_URL and EVAL_MODEL (see model.py)")
     req = urllib.request.Request(url, json.dumps(body).encode(), method="POST", headers=headers)
     err = ""
     for i in range(4):
         t = time.time()
         try:
             with urllib.request.urlopen(req, timeout=300) as r:
-                text = json.loads(r.read())["choices"][0]["message"]["content"].replace("\r\n", "\n")
+                text = answer(json.loads(r.read())).replace("\r\n", "\n")
                 return unfence(text), round(time.time() - t, 1)
         except urllib.error.HTTPError as e:
             err = "HTTP %d %s" % (e.code, e.read()[:300].decode("utf-8", "replace"))

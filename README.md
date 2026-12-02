@@ -47,16 +47,28 @@ You need a Magic backend and Python 3 (standard library only).
    python3 judge.py reference
    ```
 
-4. **Judge a model.** Any model behind an OpenAI compatible chat completions API works:
+4. **Judge Magic's Hyperlambda generator.** No key needed:
+
+   ```bash
+   EVAL_MODEL=magic python3 judge.py my-run
+   ```
+
+   This sends each prompt to `https://ainiro.io/magic/modules/hyperlambda-generator/chat`, the generator every Magic
+   installation calls when it generates Hyperlambda, and judges what it answers. The service has its own
+   instructions, so `system-message.md` is not sent. It is a live service that we update, so a score measures the
+   generator as it was on the day of the run; write the date next to the score.
+
+5. **Or judge any other model.** Any model behind an OpenAI compatible chat completions API works:
 
    ```bash
    EVAL_MODEL_URL=https://your-host/v1/chat/completions EVAL_MODEL=your-model EVAL_MODEL_KEY=your-key python3 judge.py my-run
    ```
 
-   The model gets the system message in [`system-message.md`](system-message.md) and the prompt, at temperature 0,
-   once per test. To generate all answers first, in parallel, run `python3 model.py my-run 8` with the same variables;
-   `judge.py my-run` then judges what is already generated. Pass test numbers after the run name to judge only those,
-   e.g. `python3 judge.py my-run 1 2 101`.
+   The model gets the system message in [`system-message.md`](system-message.md) and the prompt, at temperature 0.
+
+Either way, the judge asks for each test's code once. To generate all answers first, in parallel, run
+`python3 model.py my-run 8` with the same variables; `judge.py my-run` then judges what is already generated. Pass
+test numbers after the run name to judge only those, e.g. `python3 judge.py my-run 1 2 101`.
 
 The generated code is kept in `runs/<run>/`, and the score, the score per block and every failed test with the reason
 it failed in `scores/<run>.json`. We report the average of three runs.
@@ -65,8 +77,8 @@ it failed in `scores/<run>.json`. We report the average of three runs.
 
 | Variable | Default | What it is |
 |---|---|---|
-| `EVAL_MODEL_URL` | | The chat completions URL of the model under test |
-| `EVAL_MODEL` | | The model name the API expects |
+| `EVAL_MODEL` | | `magic` for Magic's Hyperlambda generator, or the model name an OpenAI compatible API expects |
+| `EVAL_MODEL_URL` | | The chat completions URL of the model under test (not used with `magic`) |
 | `EVAL_MODEL_KEY` | | The API key, if the API needs one. Never commit it |
 | `EVAL_BACKEND` | `http://localhost:5000/magic` | The Magic backend's API root |
 | `EVAL_USERNAME`, `EVAL_PASSWORD` | `root`, `root` | The root user the judge logs in as |
@@ -97,7 +109,7 @@ being up and unchanged. Every other test only uses the backend, its databases an
 | [`expected-results.json`](expected-results.json) | Per test number: the arguments to send and the result to expect |
 | [`judge.py`](judge.py) | Generates, deploys, invokes and judges, and prints the scores |
 | [`harness.py`](harness.py) | Plumbing for the judge: finding tests, logging in, deploying and invoking endpoints |
-| [`model.py`](model.py) | Asks the model under test for code |
+| [`model.py`](model.py) | Asks the model under test for code: Magic's generator, or any OpenAI compatible API |
 | [`system-message.md`](system-message.md) | The system message every prompt is sent with |
 | [`execute.post.hl`](execute.post.hl) | The root-only endpoint the judge runs Hyperlambda through |
 | [`reset-fixtures.hl`](reset-fixtures.hl) | Recreates the `generator_eval` database and the files in `workdir/` before every run |
