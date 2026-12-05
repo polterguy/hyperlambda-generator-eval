@@ -1,8 +1,8 @@
 /*
  * Executable Hyperlambda file that takes one mandatory "string" argument named "code" holding Hyperlambda.
  * It evaluates [code] in a sandbox that permits only connecting to the SQLite database "generator_eval"
- * through the SQLite-specific connection, running scalar SQL through the SQLite-specific scalar query, and
- * returning a value. It returns what the sandboxed code returns as a plain value.
+ * through the SQLite-specific connection, reading records through the SQLite-specific read, and returning
+ * a value. It returns what the sandboxed code returns as a plain value.
  */
 .arguments
    code:string
@@ -13,7 +13,7 @@ add:x:+/*/.lambda
 whitelist
    vocabulary
       sqlite.connect:generator_eval
-      sqlite.scalar
+      sqlite.read
       return
    .lambda
 return:x:@whitelist

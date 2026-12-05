@@ -4,6 +4,21 @@ Every change to a test, an oracle or the judge, with the reason. A score is only
 earlier score when both were judged with the same version of these files, so every model we compare
 (old rounds included) is judged again after a change.
 
+## 2026-12-05: tests 282 and 292 grant reading instead of raw SQL
+
+Magic no longer lets a `[whitelist]` grant the raw SQL slots (`select`, `scalar` and `execute`, for `data` and every
+dialect; polterguy/magic#475). Pinning the database a sandbox may connect to does not confine raw SQL, which reaches
+any other database the login can, for instance through `ATTACH` in SQLite. Both tests granted it, so their reference
+solutions would now fail with "can never be used inside a [whitelist]".
+
+Test 282's sandbox now permits connecting to "generator_eval", reading records and returning nodes, and test 292's
+permits the SQLite-specific connection to "generator_eval", the SQLite-specific read and returning a value. Their
+prompts say "reading records" where they said "running SELECT statements" and "running scalar SQL". The cases ask
+the same questions with a read instead of SQL text: the three German suppliers sorted by name, a refusal for the
+chinook database, the supplier count of 8, and a refusal for the generic connection.
+
+Scores judged before this change are not comparable with scores judged after it.
+
 ## 2026-11-24: block F prompts say "Executable Hyperlambda file"
 
 In Hyperlambda, only a prompt that says "Executable Hyperlambda file" asks for a file with an `.arguments`

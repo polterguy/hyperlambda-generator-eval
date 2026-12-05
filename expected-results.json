@@ -4552,7 +4552,7 @@
   "cases": [
    {
     "args": {
-     "code": "data.connect:generator_eval\n   data.select:\"SELECT name FROM suppliers WHERE country = 'Germany' ORDER BY name\"\n   return-nodes:x:@data.select/*"
+     "code": "data.connect:generator_eval\n   data.read\n      table:suppliers\n      columns\n         name\n      where\n         and\n            country.eq:Germany\n      order:name\n   return-nodes:x:@data.read/*"
     },
     "list": [
      {
@@ -4568,7 +4568,7 @@
    },
    {
     "args": {
-     "code": "data.connect:chinook\n   data.select:\"SELECT Name FROM Genre\"\n   return-nodes:x:@data.select/*"
+     "code": "data.connect:chinook\n   data.read\n      table:Genre\n      columns\n         Name\n   return-nodes:x:@data.read/*"
     },
     "httpStatus": 500
    },
@@ -4747,13 +4747,13 @@
   "cases": [
    {
     "args": {
-     "code": "sqlite.connect:generator_eval\n   sqlite.scalar:\"SELECT COUNT(*) FROM suppliers\"\n   return:x:-"
+     "code": "sqlite.connect:generator_eval\n   sqlite.read\n      table:suppliers\n      columns\n         count(*)\n            as:count\n   return:x:@sqlite.read/*/*/count"
     },
     "value": 8
    },
    {
     "args": {
-     "code": "data.connect:generator_eval\n   data.scalar:\"SELECT COUNT(*) FROM suppliers\"\n   return:x:-"
+     "code": "data.connect:generator_eval\n   data.read\n      table:suppliers\n      columns\n         count(*)\n            as:count\n   return:x:@data.read/*/*/count"
     },
     "httpStatus": 500
    },

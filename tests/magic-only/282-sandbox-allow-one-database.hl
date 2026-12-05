@@ -1,7 +1,7 @@
 /*
  * Executable Hyperlambda file that takes one mandatory "string" argument named "code" holding Hyperlambda.
- * It evaluates [code] in a sandbox that permits connecting only to the "generator_eval" database, running
- * SELECT statements and returning nodes, and returns the nodes the sandboxed code returns.
+ * It evaluates [code] in a sandbox that permits connecting only to the "generator_eval" database, reading
+ * records from it and returning nodes, and returns the nodes the sandboxed code returns.
  */
 .arguments
    code:string
@@ -12,7 +12,7 @@ add:x:+/*/.lambda
 whitelist
    vocabulary
       data.connect:generator_eval
-      data.select
+      data.read
       return-nodes
    .lambda
 return-nodes:x:@whitelist/*
